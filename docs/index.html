@@ -1,6 +1,7 @@
 <title>La Rose 订花演示</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.3.3/dist/email.min.js"></script>
 <style>
 /* Layout: 沿用店里《订花指南》的样子——粉到雾蓝的渐变底、标题下一道雾蓝色条、圆圈步骤号。
    电脑：左边一步步填单，右边一张实时更新的订花单；手机：单列，底部固定合计和下一步。
@@ -275,15 +276,6 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
       <p class="lead">店面概念图里的气氛——白色铁艺窗、喷泉、鲜花和一张小圆桌，是这次网站视觉想对上的感觉。</p>
     </div>
   </div>
-  <div class="howto">
-    <b>怎么看这个演示</b>
-    <ol>
-      <li>在这一页像顾客一样走一遍下单。</li>
-      <li>在地址栏加上 <code>#owner</code> 打开店主后台，看店主会收到什么、要点什么（这个入口客户看不到，是单独给店主用的）。</li>
-      <li>回到「查订单」，看顾客那边收到的回复。</li>
-    </ol>
-  </div>
-
   <div class="order-grid">
     <div class="flow">
       <ol class="steps" id="steps">
@@ -552,6 +544,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
       <label class="fld"><span>卡片内容（选填，80 字以内）</span><textarea id="cc-card" maxlength="80"></textarea></label>
       <label class="fld"><span>你的姓名</span><input type="text" id="cc-cname"></label>
       <label class="fld"><span>你的电话</span><input type="tel" id="cc-cphone"></label>
+      <label class="fld"><span>邮箱（选填，发确认邮件用）</span><input type="email" id="cc-cemail" maxlength="60" autocomplete="off"></label>
     </div>
     <div class="block">
       <h3>付款</h3>
@@ -576,7 +569,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 <!-- ============ 店主后台 ============ -->
 <section id="view-owner" hidden>
   <h1 class="h"><span>店主后台</span></h1>
-  <p class="lead">正式上线后这一页要登录，只有店主能看。带“示例”的是演示用的假订单。</p>
+  <p class="lead">正式上线后这一页要登录，只有店主能看。带“示例”的是演示用的假订单。新订单的通知邮件会发到 <b>xiaokangkang2005@qq.com</b>（需要先在 EmailJS 配好才会真的发出去）。</p>
   <div class="subtabs">
     <button type="button" class="chip" data-otab="orders" aria-pressed="true">订单</button>
     <button type="button" class="chip" data-otab="works" aria-pressed="false">作品管理</button>
@@ -629,6 +622,36 @@ function pad(n){return String(n).padStart(2,'0')}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function addDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return iso(d)}
 function fmt(s){if(!s)return '';var p=s.split('-').map(Number);var dt=new Date(p[0],p[1]-1,p[2]);return p[1]+'月'+p[2]+'日 周'+'日一二三四五六'[dt.getDay()]}
+
+/* ---------- 邮件通知（EmailJS，纯前端，免后端）----------
+   店主邮箱已填好；要真正发出邮件，去 emailjs.com 免费注册账号，建一个 Email Service
+   （可以直接连这个店主邮箱）和两个 Email Template（店主通知 / 顾客确认，模板里用
+   {{order_no}}、{{order_summary}}、{{to_email}}、{{to_name}} 这几个变量），
+   然后把下面四个 YOUR_... 换成你的 Public Key / Service ID / 两个 Template ID 即可，
+   不用改别的代码。没填之前这里什么都不会发，也不会报错。 */
+var OWNER_EMAIL='xiaokangkang2005@qq.com';
+var OWNER_PHONE='4258007503'; // 店主测试手机号，演示用；真正短信通知需要额外接一个短信服务
+var EMAILJS_PUBLIC_KEY='YOUR_PUBLIC_KEY';
+var EMAILJS_SERVICE_ID='YOUR_SERVICE_ID';
+var EMAILJS_TEMPLATE_OWNER='YOUR_OWNER_TEMPLATE_ID';
+var EMAILJS_TEMPLATE_CUSTOMER='YOUR_CUSTOMER_TEMPLATE_ID';
+function emailjsReady(){return typeof emailjs!=='undefined' && EMAILJS_PUBLIC_KEY.indexOf('YOUR_')!==0}
+if(emailjsReady()){try{emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}catch(e){}}
+function orderSummaryText(o){
+  var items=o.cartItems?o.cartItems.map(function(it){return it.name+' x'+it.qty}).join('，'):((o.occasion||'')+' '+(o.style||'')+(o.size?' '+SIZE_NAMES[o.size]+'束':'')).trim();
+  var lines=['订单号：'+o.no,'内容：'+items,'日期：'+o.date+(o.slot?'（'+o.slot+'）':''),
+    '方式：'+(o.method==='delivery'?('配送 · 收花人 '+(o.rname||'')+' '+(o.rphone||'')+'，地址 '+(o.addr||'')):'到店自提'),
+    '订花人：'+(o.cname||'')+'，'+(o.cphone||''),'金额：$'+o.total,'状态：'+o.status];
+  return lines.join('\n');
+}
+function sendOrderEmails(o){
+  if(!emailjsReady())return;
+  var summary=orderSummaryText(o);
+  emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_OWNER,{to_email:OWNER_EMAIL,order_no:o.no,order_summary:summary})['catch'](function(e){console.warn('owner email failed',e)});
+  if(o.cemail){
+    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_CUSTOMER,{to_email:o.cemail,to_name:o.cname||'',order_no:o.no,order_summary:summary})['catch'](function(e){console.warn('customer email failed',e)});
+  }
+}
 
 /* ---------- 规则（来自订花指南；标“待定”的是演示用的临时值） ---------- */
 var PRICES={rose:[98,128,158,188],mix:[128,168,198,228]};
@@ -998,9 +1021,11 @@ function submit(){
   var no=needsOwner(D);
   o.status=no?'await_owner':(D.pay==='card'?'paid':'await_zelle'); if(no)o.pay='';
   ORDERS.push(o);
+  sendOrderEmails(o);
   var box=$('#done');
   var head=no?'已提交给店主':(o.status==='paid'?'订单成立':'订单已提交');
-  var txt=no?'店主会看你的参考图并回复能不能做。回复后你会收到短信，里面有付款链接。':(o.status==='paid'?'付款成功（演示）。确认短信会发到 '+esc(o.cphone)+'。':'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。');
+  var emailNote=o.cemail?'确认邮件已发到 '+esc(o.cemail)+'。':'';
+  var txt=no?'店主会看你的参考图并回复能不能做，回复后这里会出现付款按钮。'+emailNote:(o.status==='paid'?'付款成功（演示）。'+emailNote:'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。'+emailNote);
   box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#orders">查订单</a><button type="button" class="btn ghost" id="again">再订一单</button></div>';
   form.hidden=true; box.hidden=false;
   renderOwner();renderMine();
@@ -1025,13 +1050,15 @@ function submitCartOrder(){
     base:base, fee:fee, total:base+fee,
     date:$('#cc-date').value||addDays(0), slot:$('#cc-slot').value,
     method:method, rname:$('#cc-rname').value, rphone:$('#cc-rphone').value, addr:$('#cc-addr').value, zip:'',
-    card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value,
+    card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value, cemail:$('#cc-cemail').value,
     pay:pay, status:pay==='card'?'paid':'await_zelle'
   };
   ORDERS.push(o);
+  sendOrderEmails(o);
   var box=$('#cart-done');
   var head=o.status==='paid'?'订单成立':'订单已提交';
-  var txt=o.status==='paid'?'付款成功（演示）。确认短信会发到 '+esc(o.cphone)+'。':'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。';
+  var emailNote=o.cemail?'确认邮件已发到 '+esc(o.cemail)+'。':'';
+  var txt=o.status==='paid'?'付款成功（演示）。'+emailNote:'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。'+emailNote;
   box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#orders">查订单</a></div>';
   $('#cart-list').hidden=true;$('#cart-summary').hidden=true;$('#cart-form-wrap').hidden=true;box.hidden=false;
   CART=[];saveCart();updateCartBadge();
