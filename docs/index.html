@@ -1,0 +1,1298 @@
+<title>La Rose 订花演示</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+/* Layout: 沿用店里《订花指南》的样子——粉到雾蓝的渐变底、标题下一道雾蓝色条、圆圈步骤号。
+   电脑：左边一步步填单，右边一张实时更新的订花单；手机：单列，底部固定合计和下一步。
+   单一浅色主题（跟随店铺现有视觉），所有颜色显式设定。 */
+:root{
+  color-scheme:light;
+  --blush:#FBE3EC; --mist:#CCD2EE; --card:#FFFCFD; --sel:#EEF0FA;
+  --ink:#25263A; --muted:#5F6180; --line:#C3C6DF; --pill:#D9D7ED; --bar:#AEB7E2;
+  --accent:#4F5CA3; --accent-ink:#FFFFFF;
+  --ok:#1F6648; --ok-bg:#DCF0E5; --warn:#7F5200; --warn-bg:#FBEFD2; --bad:#9C2C46; --bad-bg:#FADFE6; --mute-bg:#E6E6F0;
+  --tbd:#6B5200; --tbd-bg:#FFF1BF; --scrim:rgba(37,38,58,.5);
+  --f-display:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --f-body:'Noto Sans SC','PingFang SC','Microsoft YaHei','Heiti SC',sans-serif;
+  --f-latin:'Cormorant Garamond','Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{min-height:100%;background:var(--blush) linear-gradient(180deg,var(--blush),var(--mist));color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.demo-strip{background:var(--ink);color:var(--card);font-size:13px;line-height:1.5}
+.demo-strip .wrap{padding-block:8px}
+.tbd{display:inline-block;background:var(--tbd-bg);color:var(--tbd);font-size:12px;line-height:1.5;padding:0 6px;border-radius:4px;font-weight:500;white-space:nowrap}
+
+.top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-block:20px 12px}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-family:var(--f-latin);font-size:28px;font-weight:600;letter-spacing:.04em}
+.brand-sub{font-family:var(--f-latin);font-size:13px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;font-size:14px}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--card)}
+
+main{padding-block:8px 48px}
+.h{font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1.4;text-wrap:balance}
+.h span{background:linear-gradient(transparent 62%,var(--bar) 62%);padding:0 4px}
+.lead{color:var(--muted);margin-top:6px;max-width:36em}
+.hint{color:var(--muted);font-size:13px}
+
+.hero{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;flex-wrap:wrap}
+.hero img{width:140px;border-radius:10px;flex:none;display:block;box-shadow:0 2px 10px rgba(37,38,58,.12)}
+.hero-body{flex:1 1 220px;min-width:0}
+.hero-tag{font-family:var(--f-latin);font-style:italic;font-size:15px;letter-spacing:.06em;color:var(--accent)}
+.hero .lead{margin-top:4px}
+@media (max-width:480px){.hero img{width:100px}}
+.land-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:22px}
+.land-hero-left{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.land-hero-left img{width:120px;border-radius:10px;flex:none;box-shadow:0 2px 10px rgba(37,38,58,.12)}
+.land-cta{display:block;border-radius:16px;overflow:hidden;border:1.5px solid var(--accent);text-decoration:none;color:inherit;position:relative;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+.land-cta-banner{position:absolute;inset:0;background-size:cover;background-position:center 30%}
+.land-cta-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,15,20,.78),rgba(15,15,20,.1) 70%)}
+.land-cta-body{position:relative;padding:16px 18px;color:#fff;display:flex;flex-direction:column;gap:4px}
+.land-cta-body b{font-family:var(--f-display);font-size:21px}
+.land-cta-body .btn-like{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);font-weight:600;border-radius:999px;padding:7px 16px;width:fit-content;font-size:14px}
+@media (max-width:760px){.land-hero{grid-template-columns:1fr}.land-hero-left{flex-direction:column;text-align:center}.land-hero-left img{width:140px}}
+.land-foot-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:26px}
+.land-foot-cta b{font-family:var(--f-display);font-size:17px}
+.land-foot-cta .hint{margin-top:2px}
+@media (max-width:600px){.land-foot-cta{justify-content:center;text-align:center}}
+.car{position:relative;max-width:460px;margin:0 auto 20px;-webkit-user-select:none;user-select:none}
+.car-frame{position:relative;border-radius:18px;overflow:hidden;background:var(--blush)}
+.car-track{display:flex;transition:transform .45s ease}
+.car-slide{flex:0 0 100%;aspect-ratio:4/5;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:var(--blush);cursor:pointer;min-width:0}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.88);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2}
+.car-arrow.prev{left:10px}
+.car-arrow.next{right:10px}
+.car-arrow:hover{background:#fff}
+.car-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.car-dot{width:7px;height:7px;border-radius:50%;background:var(--line);border:none;padding:0;cursor:pointer}
+.car-dot.on{background:var(--accent)}
+.car-caption{text-align:center;margin-top:10px;min-height:1px}
+.car-caption p{font-family:var(--f-display);font-size:15.5px;color:var(--ink);line-height:1.5}
+.car-caption .btn{margin-top:8px}
+@media (min-width:641px){
+  .car{max-width:860px}
+  .car-slide{aspect-ratio:12/5}
+}
+.sort-row{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+.sort-row .fld{max-width:220px}
+.cart-link{position:relative}
+.cart-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;margin-left:4px;vertical-align:2px}
+.cart-badge[hidden]{display:none}
+.howto{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.howto ol{margin:4px 0 0;padding-left:1.4em}
+
+.order-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.flow{min-width:0}
+.steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 14px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding-right:8px}
+.steps .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.steps li.on{color:var(--ink);font-weight:500}
+.steps li.on .n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.steps li.past .n{background:var(--pill);border-color:var(--pill);color:var(--ink)}
+
+.step,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.block{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.block[hidden]{display:none}
+.block h3{font-size:15px;font-weight:700}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:14px}
+.note{background:var(--sel);border-radius:8px;padding:8px 12px;font-size:14px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.chip .dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);flex:none}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld>span{font-size:13px;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;min-width:0;font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px}
+textarea{resize:vertical;min-height:72px}
+
+.opts{display:grid;gap:10px}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--card)}
+.opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){border-color:var(--accent);background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.opt b{font-weight:700}
+.opt small{color:var(--muted);font-size:13px;line-height:1.45}
+.opt .price{font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.size .fig{background:var(--pill);border-radius:6px;display:grid;place-items:center;margin-bottom:6px;overflow:hidden}
+.size .fig img{display:block;height:120px;width:auto}
+.size{text-align:center;align-items:stretch}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--accent)}
+
+.upload{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.upload input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.upload input[type=file]:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.thumb{width:72px;height:90px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+#ref-preview{display:flex;align-items:center;gap:10px}
+
+.works-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.work-mini{flex:none;width:132px;display:flex;flex-direction:column;gap:6px}
+.work-mini img{width:132px;height:165px;object-fit:cover;border-radius:8px;display:block}
+.work-mini span{font-size:13px;line-height:1.35}
+
+.btn{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent);border-radius:8px;padding:9px 18px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13px}
+
+.stepbar{position:sticky;bottom:0;z-index:5;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px}
+.sb-price{margin-right:auto;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.sb-price span{font-size:12px;color:var(--muted)}
+.sb-price b{font-size:20px;font-variant-numeric:tabular-nums}
+
+.ticket{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.ticket-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:10px}
+.ticket-h b{font-family:var(--f-display);font-size:18px}
+.ticket-h i{font-family:var(--f-latin);font-style:normal;letter-spacing:.24em;font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px 10px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.kv .empty{color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.total b{font-size:22px;font-variant-numeric:tabular-nums}
+
+.grid-works{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px 18px;margin-top:16px}
+.work{display:flex;flex-direction:column;gap:6px;min-width:0}
+.work img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+.work b{font-family:var(--f-display);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{background:var(--pill);border-radius:4px;padding:0 6px;font-size:12px;line-height:1.7}
+.filters{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.pprice{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;margin-top:2px}
+.grad-pick{background:var(--sel);border:1.5px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.grad-pick img{width:72px;height:90px;object-fit:cover;border-radius:8px;flex:none}
+.grad-pick .body{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 160px}
+.grad-note{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:4px}
+.coll{margin-bottom:30px}
+.coll-banner{position:relative;border-radius:14px;overflow:hidden;background-size:cover;background-position:center;aspect-ratio:16/6;display:flex;align-items:flex-end}
+.coll-fade{background:linear-gradient(0deg,rgba(20,20,20,.62),rgba(20,20,20,0) 75%);width:100%;padding:14px 18px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.coll-fade b{font-family:var(--f-display);font-size:19px}
+.coll-fade i{font-style:normal;font-size:12px;letter-spacing:.18em}
+.coll-sub{margin-top:8px}
+.coll-sub i{font-family:var(--f-latin);font-style:normal;letter-spacing:.12em;color:var(--muted)}
+@media (max-width:640px){.coll-banner{aspect-ratio:16/9}}
+.series{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
+.series-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.series-h b{font-family:var(--f-display);font-size:19px}
+.series-h i{font-family:var(--f-latin);font-style:normal;letter-spacing:.2em;font-size:12px;color:var(--muted);text-transform:uppercase}
+.series .lead{margin-top:4px}
+.series .works-row{margin-top:12px}
+#grad-picks-row.works-row{gap:14px}
+#grad-picks-row .work-mini{width:170px}
+#grad-picks-row .work-mini img{width:170px;height:96px;object-fit:cover;border-radius:10px}
+#grad-picks-row .work-mini span{margin-top:2px}
+
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:500;line-height:1.7;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.mute{background:var(--mute-bg);color:var(--muted)}
+.counts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:14px}
+.counts b{font-size:20px;font-variant-numeric:tabular-nums;margin-right:4px}
+.group{margin-top:22px}
+.group>h3{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:.08em;margin-bottom:8px}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;margin-bottom:10px}
+.ocard.noimg{grid-template-columns:minmax(0,1fr)}
+.ocard .head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ocard .head b{font-variant-numeric:tabular-nums}
+.ocard .body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ocard .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.ocard .acts input{flex:1 1 200px}
+.empty-state{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
+.empty-state .btn{margin-top:12px}
+.done-box{text-align:center;padding:32px 20px}
+.done-box .h{font-size:24px}
+.done-box .no{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:10px 0 4px}
+.done-box .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;margin-bottom:10px}
+.wcard .thumb{width:96px;height:120px}
+.wcard .body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wcard .body .chips{margin-top:4px}
+.wcard .acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.wcard.off .thumb{opacity:.45}
+.addwork{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.addwork .chips{margin-top:4px}
+@media (max-width:640px){.wcard{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+footer{color:var(--muted);font-size:13px;padding-block:0 32px}
+
+@media (max-width:899px){
+  .order-grid{grid-template-columns:minmax(0,1fr)}
+  .ticket{display:none}
+}
+@media (max-width:640px){
+  .brand-name{font-size:24px}
+  .step,.panel{padding:16px}
+  .h{font-size:20px}
+  .row2,.opts.c2{grid-template-columns:1fr}
+  .opts.c4,.opts.c5{grid-template-columns:1fr 1fr}
+  .steps li:not(.on) .lbl{display:none}
+  .grid-works{grid-template-columns:1fr 1fr;gap:18px 12px}
+  .size .fig img{height:104px}
+  .ocard{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.opt,.chip,.btn{transition:background-color .15s,border-color .15s}}
+</style>
+
+<div class="demo-strip"><div class="wrap">演示样板：给 La Rose Boutique 确认流程用，不会真的下单或扣款。标着 <span class="tbd">待定</span> 的地方是等店主补充的信息。</div></div>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="brand-name">La Rose Boutique</span><span class="brand-sub">"Bloom in Brilliance" · 订花</span></div>
+  <nav class="nav" aria-label="页面">
+    <a href="#order" data-nav="order">下单</a>
+    <a href="#grad" data-nav="grad">毕业季</a>
+    <a href="#gallery" data-nav="gallery">作品</a>
+    <a href="#orders" data-nav="orders">查订单</a>
+    <a href="#owner" data-nav="owner">店主后台</a>
+    <a href="#cart" data-nav="cart" class="cart-link">🛒 购物车<span class="cart-badge" id="cart-badge" hidden>0</span></a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- ============ 下单 ============ -->
+<section id="view-order" hidden>
+  <div class="hero">
+    <img src="img/brand-poster.jpg" alt="La Rose Boutique 店面概念图：白色铁艺橱窗，中央喷泉和鲜花，门口一张小圆桌">
+    <div class="hero-body">
+      <span class="hero-tag">“Bloom in Brilliance”</span>
+      <p class="lead">店面概念图里的气氛——白色铁艺窗、喷泉、鲜花和一张小圆桌，是这次网站视觉想对上的感觉。</p>
+    </div>
+  </div>
+  <div class="howto">
+    <b>怎么看这个演示</b>
+    <ol>
+      <li>在这一页像顾客一样走一遍下单。</li>
+      <li>点上面的「店主后台」，看店主会收到什么、要点什么。</li>
+      <li>回到「查订单」，看顾客那边收到的回复。</li>
+    </ol>
+  </div>
+
+  <div class="order-grid">
+    <div class="flow">
+      <ol class="steps" id="steps">
+        <li data-s="1"><span class="n">1</span><span class="lbl">想要什么样的</span></li>
+        <li data-s="2"><span class="n">2</span><span class="lbl">款式和尺寸</span></li>
+        <li data-s="3"><span class="n">3</span><span class="lbl">日期和取花</span></li>
+        <li data-s="4"><span class="n">4</span><span class="lbl">卡片和联系方式</span></li>
+        <li data-s="5"><span class="n">5</span><span class="lbl">核对并付款</span></li>
+      </ol>
+
+      <form id="wizard" novalidate>
+        <!-- 1 -->
+        <section class="step" data-step="1">
+          <h2 class="h"><span>想要什么样的花</span></h2>
+          <p class="lead">下面三样填一样就行，也可以都填。说得越清楚，花艺师越知道怎么做。</p>
+
+          <div class="block">
+            <h3>送花的场合</h3>
+            <div class="chips" id="occ-chips"></div>
+            <p class="hint" id="occ-hint">选一个场合，可以看到店里做过的同类作品。</p>
+            <div class="works-row" id="occ-works" hidden></div>
+            <p class="note" id="like-note" hidden></p>
+          </div>
+
+          <div class="block">
+            <h3>颜色和感觉</h3>
+            <div class="chips" id="color-chips"></div>
+            <div class="row2">
+              <label class="fld"><span>关键词（选填）</span><input id="f-keywords" name="keywords" type="text" maxlength="60" placeholder="例：温柔、清新、不要太满"></label>
+              <label class="fld"><span>对方的星座（选填）</span>
+                <select id="f-zodiac" name="zodiac"><option value="">不填</option><option>白羊座</option><option>金牛座</option><option>双子座</option><option>巨蟹座</option><option>狮子座</option><option>处女座</option><option>天秤座</option><option>天蝎座</option><option>射手座</option><option>摩羯座</option><option>水瓶座</option><option>双鱼座</option></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3>参考图</h3>
+            <p class="hint">有喜欢的图片就传上来，花艺师会照着这个感觉做。</p>
+            <div class="upload">
+              <input type="file" id="f-ref" accept="image/*">
+              <label for="f-ref" class="btn ghost">选一张图片</label>
+              <div id="ref-preview" hidden><img class="thumb" id="ref-img" alt="你上传的参考图"><button type="button" class="link" id="ref-clear">移除</button></div>
+            </div>
+            <div class="opts c2" id="ref-mode" hidden>
+              <label class="opt"><input type="radio" name="refMode" id="f-ref-swap" value="swap" checked><b>花材可以用相近的替换</b><small>按图里的感觉做，现在就能付款。</small></label>
+              <label class="opt"><input type="radio" name="refMode" id="f-ref-exact" value="exact"><b>必须和图一样</b><small>店主先看图确认能不能做，确认后再付款。最早 3 天后取花。</small></label>
+            </div>
+          </div>
+          <p class="err" id="err-1" hidden></p>
+        </section>
+
+        <!-- 2 -->
+        <section class="step" data-step="2" hidden>
+          <h2 class="h"><span>款式、尺寸和花材</span></h2>
+          <p class="lead">选完就能看到价格，价格来自店里的订花指南。</p>
+
+          <div class="block" id="grad-spec" hidden>
+            <h3>毕业季固定款</h3>
+            <div class="grad-pick" id="grad-pick-box"></div>
+            <button type="button" class="link" id="grad-clear">换一款，不用固定款了</button>
+          </div>
+
+          <div class="block" id="std-style">
+            <h3>款式</h3>
+            <div class="opts c4">
+              <label class="opt"><input type="radio" name="style" id="f-style-1" value="花束" checked><b>花束</b><small>包装纸手捧花</small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-2" value="抱抱桶"><b>抱抱桶</b><small>带提手的花桶 <span class="tbd">价格待定</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-3" value="立式花篮"><b>立式花篮</b><small>开业、庆典 <span class="tbd">价格待定</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-4" value="永生花"><b>永生花</b><small>可以长期保存 <span class="tbd">价格待定</span></small></label>
+            </div>
+            <p class="note warn" id="style-note" hidden>这个款式的价格还没定，演示里暂时按花束的价格计算。</p>
+          </div>
+
+          <div class="block" id="std-material">
+            <h3>花材</h3>
+            <div class="opts c2">
+              <label class="opt"><input type="radio" name="material" id="f-mat-rose" value="rose"><b>纯玫瑰</b><small>整束只用玫瑰，$98 起</small></label>
+              <label class="opt"><input type="radio" name="material" id="f-mat-mix" value="mix"><b>多花材</b><small>玫瑰搭配绣球等其他花材，$128 起</small></label>
+            </div>
+            <label class="check" id="ecuador-row" hidden><input type="checkbox" name="ecuador" id="f-ecuador"><span>换成厄瓜多尔玫瑰，每个尺寸 +$20</span></label>
+            <label class="check"><input type="checkbox" name="specify" id="f-specify"><span>我要指定花材（需要提前 3 天以上订）</span></label>
+            <label class="fld" id="specify-row" hidden><span>想要哪些花</span><input type="text" name="specifyText" id="f-specify-text" maxlength="60" placeholder="例：一定要有白色蝴蝶兰"></label>
+          </div>
+
+          <div class="block" id="std-size">
+            <h3>尺寸</h3>
+            <div class="opts c5" id="size-opts">
+              <label class="opt size"><input type="radio" name="size" id="f-size-0" value="0"><span class="fig"><img src="img/s1.jpg" alt="小花束抱在手里的大小示意"></span><b>小</b><small>直径 20–30cm</small><span class="price" data-size-price="0"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b>中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b>大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b>巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b>更高预算</b><small>告诉我们金额，花艺师按这个预算做</small><span class="price">$230 起</span></label>
+            </div>
+            <label class="fld" id="budget-row" hidden><span>你的预算（美元，230 以上）</span><input type="number" name="budget" id="f-budget" min="230" step="10" inputmode="numeric" placeholder="例：300"></label>
+          </div>
+          <p class="err" id="err-2" hidden></p>
+        </section>
+
+        <!-- 3 -->
+        <section class="step" data-step="3" hidden>
+          <h2 class="h"><span>日期和取花方式</span></h2>
+          <div class="block">
+            <h3>哪天要</h3>
+            <div class="row2">
+              <label class="fld"><span>日期</span><input type="date" name="date" id="f-date"></label>
+              <label class="fld"><span>时段 <span class="tbd">时段待定</span></span>
+                <select name="slot" id="f-slot"><option value="">请选择</option><option>上午 10–12 点</option><option>下午 12–4 点</option><option>傍晚 4–7 点</option></select>
+              </label>
+            </div>
+            <p class="note" id="date-note"></p>
+          </div>
+          <div class="block">
+            <h3>怎么拿</h3>
+            <div class="opts c2">
+              <label class="opt"><input type="radio" name="method" id="f-m-pickup" value="pickup" checked><b>到店自提</b><small>圣路易斯（St. Louis），近 WashU <span class="tbd">门牌号待定</span></small></label>
+              <label class="opt"><input type="radio" name="method" id="f-m-delivery" value="delivery"><b>配送</b><small>全城可送</small></label>
+            </div>
+          </div>
+          <div class="block" id="delivery-block" hidden>
+            <h3>送到哪里</h3>
+            <div class="row2">
+              <label class="fld"><span>收花人姓名</span><input type="text" name="rname" id="f-rname" maxlength="30" autocomplete="off"></label>
+              <label class="fld"><span>收花人电话</span><input type="tel" name="rphone" id="f-rphone" maxlength="20" autocomplete="off"></label>
+            </div>
+            <div class="row2">
+              <label class="fld"><span>地址</span><input type="text" name="addr" id="f-addr" maxlength="100" autocomplete="off"></label>
+              <label class="fld"><span>邮编</span><input type="text" name="zip" id="f-zip" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+            </div>
+            <p class="note" id="ship-note"></p>
+            <label class="check" id="damage-row" hidden><input type="checkbox" name="damageAck" id="f-damage"><span>我知道这一档由第三方配送，路上造成的花损由我自己负责。</span></label>
+          </div>
+          <p class="err" id="err-3" hidden></p>
+        </section>
+
+        <!-- 4 -->
+        <section class="step" data-step="4" hidden>
+          <h2 class="h"><span>卡片和联系方式</span></h2>
+          <div class="block">
+            <h3>卡片上写什么</h3>
+            <label class="fld"><span>卡片内容（选填，80 字以内）</span><textarea name="card" id="f-card" maxlength="80" placeholder="例：生日快乐，天天开心！"></textarea></label>
+            <p class="hint">每一单都会配 La Rose 签名丝带、烫金名片和品牌包装纸包好，附一张养护手册，装进法式信封和手拎袋里。</p>
+          </div>
+          <div class="block">
+            <h3>订花人</h3>
+            <p class="hint">订单进度会发到这个手机号。</p>
+            <div class="row2">
+              <label class="fld"><span>怎么称呼你</span><input type="text" name="cname" id="f-cname" maxlength="30" autocomplete="off"></label>
+              <label class="fld"><span>手机号</span><input type="tel" name="cphone" id="f-cphone" maxlength="20" autocomplete="off"></label>
+            </div>
+            <div class="row2">
+              <label class="fld"><span>邮箱（选填）</span><input type="email" name="cemail" id="f-cemail" maxlength="60" autocomplete="off"></label>
+              <label class="fld"><span>微信号（选填，店主需要时联系你）</span><input type="text" name="cwechat" id="f-cwechat" maxlength="40" autocomplete="off"></label>
+            </div>
+          </div>
+          <p class="err" id="err-4" hidden></p>
+        </section>
+
+        <!-- 5 -->
+        <section class="step" data-step="5" hidden>
+          <h2 class="h"><span>核对并付款</span></h2>
+          <div class="block"><dl class="kv" id="summary"></dl></div>
+          <div class="block" id="pay-block">
+            <h3>付款方式</h3>
+            <div class="opts c2">
+              <label class="opt"><input type="radio" name="pay" id="f-pay-card" value="card" checked><b>信用卡 / Apple Pay</b><small>付完订单自动成立。演示里不会让你填卡号。</small></label>
+              <label class="opt"><input type="radio" name="pay" id="f-pay-zelle" value="zelle"><b>Zelle</b><small>转账时备注订单号，店主收到后确认。</small></label>
+            </div>
+          </div>
+          <p class="note warn" id="owner-first" hidden>你选了“必须和图一样”。这张单先发给店主看图确认，现在不用付款；店主回复后你会收到付款链接。</p>
+          <p class="note">鲜花一经制作不支持退换。如果收到的花有品质问题，请在收到后第一时间联系店主。</p>
+          <p class="err" id="err-5" hidden></p>
+        </section>
+
+        <div class="stepbar">
+          <div class="sb-price"><span id="sb-label">合计</span><b id="sb-total">—</b></div>
+          <button type="button" class="btn ghost" id="btn-back" hidden>上一步</button>
+          <button type="button" class="btn" id="btn-next">下一步</button>
+        </div>
+      </form>
+
+      <div class="panel done-box" id="done" hidden></div>
+    </div>
+
+    <aside class="ticket" aria-label="订花单">
+      <div class="ticket-h"><b>订花单</b><i>ORDER SLIP</i></div>
+      <dl class="kv" id="ticket-body"></dl>
+      <div class="total"><span>合计</span><b id="ticket-total">—</b></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 毕业季 ============ -->
+<section id="view-grad" hidden>
+  <h1 class="h"><span>毕业花束系列</span></h1>
+  <p class="lead">WINTER2026 毕业季，三个系列、$108 起。固定款式、固定价格，有尺寸的直接点对应的价格进入订花单，也可以先加购物车。</p>
+  <div class="car car-sm" id="grad-carousel"></div>
+  <div id="grad-grid"></div>
+</section>
+
+<!-- ============ 作品 ============ -->
+<section id="view-gallery">
+  <div class="car" id="hero-carousel"></div>
+
+  <div class="series" id="grad-picks">
+    <div class="series-h"><b>我们毕业了</b><i>GRADUATION DAYS</i></div>
+    <div class="works-row" id="grad-picks-row"></div>
+  </div>
+
+  <p class="grad-note">下面几个系列是按现有照片的场合、色系先分的组，名字和具体收哪几张图，店主可以再调整。</p>
+  <div id="series-wrap"></div>
+
+  <h2 class="h" style="margin-top:28px"><span>按场合或颜色找</span></h2>
+  <div class="filters">
+    <div class="sort-row">
+      <label class="fld"><span>排序</span>
+        <select id="g-sort">
+          <option value="rec">推荐排序</option>
+          <option value="price-asc">价格从低到高</option>
+          <option value="price-desc">价格从高到低</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="g-occ"></div>
+    <div class="chips" id="g-color"></div>
+  </div>
+  <div class="grid-works" id="g-grid"></div>
+
+  <div class="land-foot-cta">
+    <div>
+      <b>都没有想要的款？</b>
+      <p class="hint">上传参考图，或者直接写颜色和关键词，花艺师按预算现场搭配。</p>
+    </div>
+    <a href="#order" class="btn">开始自己描述 →</a>
+  </div>
+</section>
+
+<!-- ============ 购物车 ============ -->
+<section id="view-cart" hidden>
+  <h1 class="h"><span>购物车</span></h1>
+  <div id="cart-list"></div>
+  <div id="cart-summary"></div>
+
+  <div id="cart-form-wrap" hidden>
+    <div class="block">
+      <h3>日期和取花方式</h3>
+      <label class="fld"><span>日期</span><input type="date" id="cc-date"></label>
+      <label class="fld"><span>时段</span>
+        <select id="cc-slot">
+          <option>上午 10–12 点</option>
+          <option>下午 12–4 点</option>
+          <option>傍晚 4–7 点</option>
+        </select>
+      </label>
+      <div class="opts c2">
+        <label class="opt"><input type="radio" name="cc-method" id="cc-m-pickup" value="pickup" checked><b>到店自提</b><small>圣路易斯（St. Louis），近 WashU <span class="tbd">门牌号待定</span></small></label>
+        <label class="opt"><input type="radio" name="cc-method" id="cc-m-delivery" value="delivery"><b>配送</b><small>满 $168 免配送费，以下按平台实时计价</small></label>
+      </div>
+      <div id="cc-addr-wrap" hidden>
+        <label class="fld"><span>收花人姓名</span><input type="text" id="cc-rname"></label>
+        <label class="fld"><span>收花人电话</span><input type="tel" id="cc-rphone"></label>
+        <label class="fld"><span>地址</span><input type="text" id="cc-addr"></label>
+      </div>
+    </div>
+    <div class="block">
+      <h3>卡片和联系方式</h3>
+      <label class="fld"><span>卡片内容（选填，80 字以内）</span><textarea id="cc-card" maxlength="80"></textarea></label>
+      <label class="fld"><span>你的姓名</span><input type="text" id="cc-cname"></label>
+      <label class="fld"><span>你的电话</span><input type="tel" id="cc-cphone"></label>
+    </div>
+    <div class="block">
+      <h3>付款</h3>
+      <div class="opts c2">
+        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-card" value="card" checked><b>刷卡 / Apple Pay</b><small>演示里点了就当付款成功</small></label>
+        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-zelle" value="zelle"><b>Zelle</b><small>转账后店主确认收款</small></label>
+      </div>
+    </div>
+    <button type="button" class="btn" id="cc-submit">确认下单</button>
+  </div>
+
+  <div id="cart-done" class="panel done-box" hidden></div>
+</section>
+
+<!-- ============ 查订单 ============ -->
+<section id="view-orders" hidden>
+  <h1 class="h"><span>我的订单</span></h1>
+  <p class="lead">正式上线后，顾客用订单号加手机号查单。演示里直接列出你刚才下的单。</p>
+  <div id="my-orders" class="group"></div>
+</section>
+
+<!-- ============ 店主后台 ============ -->
+<section id="view-owner" hidden>
+  <h1 class="h"><span>店主后台</span></h1>
+  <p class="lead">正式上线后这一页要登录，只有店主能看。带“示例”的是演示用的假订单。</p>
+  <div class="subtabs">
+    <button type="button" class="chip" data-otab="orders" aria-pressed="true">订单</button>
+    <button type="button" class="chip" data-otab="works" aria-pressed="false">作品管理</button>
+  </div>
+  <div id="o-orders">
+    <div class="counts" id="o-counts"></div>
+    <div id="o-list"></div>
+  </div>
+  <div id="o-works" hidden>
+    <div class="panel" style="margin-top:16px">
+      <h2 class="h"><span>添加作品</span></h2>
+      <p class="lead">传一张照片，标上场合和颜色，顾客在「作品」页和下单第一步就能看到。</p>
+      <div class="addwork">
+        <div class="upload">
+          <input type="file" id="nw-file" accept="image/*">
+          <label for="nw-file" class="btn ghost">选照片</label>
+          <div id="nw-preview" hidden><img class="thumb" id="nw-img" alt="新作品的照片"></div>
+        </div>
+        <div class="row2">
+          <label class="fld"><span>名称</span><input type="text" id="nw-title" maxlength="30" placeholder="例：香槟玫瑰花篮"></label>
+          <label class="fld"><span>花材</span><select id="nw-mat"><option value="rose">纯玫瑰</option><option value="mix">多花材</option></select></label>
+        </div>
+        <div><span class="hint">适合的场合（可多选）</span><div class="chips" id="nw-occ"></div></div>
+        <div><span class="hint">色系（可多选）</span><div class="chips" id="nw-color"></div></div>
+        <p class="err" id="nw-err" hidden></p>
+        <div><button type="button" class="btn" id="nw-add">添加到作品</button></div>
+      </div>
+    </div>
+    <div class="group">
+      <h3 id="w-count"></h3>
+      <p class="hint" style="margin-bottom:10px">点场合或色系就能改标签，改完马上生效。标错的（比如应该是毕业却标成了生日）直接点掉、再点对的。</p>
+      <div id="w-list"></div>
+      <button type="button" class="link" id="w-reset">恢复成最初的示例作品</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">这是流程演示，照片来自店里的作品。价格依据《订花指南》：纯玫瑰 $98 / 128 / 158 / 188，多花材 $128 / 168 / 198 / 228；满 $168、店铺 15 分钟车程内免费配送。鲜花制作完成后不支持退换，质量问题请收到后立即联系店主。</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return String(n).padStart(2,'0')}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function addDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return iso(d)}
+function fmt(s){if(!s)return '';var p=s.split('-').map(Number);var dt=new Date(p[0],p[1]-1,p[2]);return p[1]+'月'+p[2]+'日 周'+'日一二三四五六'[dt.getDay()]}
+
+/* ---------- 规则（来自订花指南；标“待定”的是演示用的临时值） ---------- */
+var PRICES={rose:[98,128,158,188],mix:[128,168,198,228]};
+var SIZE_NAMES=['小','中','大','巨型'];
+var ECUADOR=20, FREE_SHIP_FROM=168, SHIP_RADIUS_MIN=15, CUTOFF_HOUR=14 /* 待定 */, LEAD_DAYS=3, MIN_BUDGET=230;
+var OCCASIONS=['生日','纪念日','表白','母亲节','毕业','开业','探望','道歉'];
+var COLORS=[{n:'红',h:'#C8243B'},{n:'粉',h:'#F3A9BE'},{n:'白',h:'#FFFFFF'},{n:'蓝',h:'#7FA8E0'},{n:'香槟',h:'#E8D2B0'},{n:'紫',h:'#A78BD0'},{n:'黄',h:'#F1C744'}];
+var WORKS=[
+ {id:'b08',t:'粉玫瑰',colors:['粉'],m:'rose',occ:['生日','表白','纪念日']},
+ {id:'b14',t:'粉玫瑰，黑白包装',colors:['粉'],m:'rose',occ:['表白','纪念日','生日']},
+ {id:'b10',t:'白玫瑰',colors:['白'],m:'rose',occ:['纪念日','道歉','探望']},
+ {id:'b09',t:'深蓝配白玫瑰',colors:['蓝','白'],m:'rose',occ:['生日','毕业']},
+ {id:'b15',t:'红玫瑰提篮',colors:['红'],m:'rose',occ:['表白','纪念日','开业']},
+ {id:'b06',t:'粉与白，两束',colors:['粉','白'],m:'rose',occ:['纪念日','母亲节']},
+ {id:'b16',t:'粉玫瑰与白玫瑰',colors:['粉','白'],m:'rose',occ:['母亲节','生日']},
+ {id:'b02',t:'蓝白绣球玫瑰',colors:['蓝','白'],m:'mix',occ:['生日','毕业','探望']},
+ {id:'b13',t:'浅蓝花束',colors:['蓝'],m:'mix',occ:['生日','探望','毕业']},
+ {id:'b12',t:'粉蓝混色',colors:['粉','蓝'],m:'mix',occ:['生日','毕业']}
+];
+var SERIES=[
+ {id:'sakura',name:'秒速五厘米',sub:'CHERRY PINK HOUR',desc:'粉色系花束，温柔告白、纪念日常用的配色。',color:'粉'},
+ {id:'venice',name:'威尼斯蓝调时刻',sub:'VENICE BLUE HOUR',desc:'蓝紫色系花束，安静内敛的夜色浪漫。',color:'蓝'}
+];
+function renderGradPicks(){
+  var el=$('#grad-picks-row'); if(!el)return;
+  el.innerHTML=COLLECTIONS.map(function(c){
+    return '<button type="button" class="work-mini" style="border:none;background:none;text-align:left;cursor:pointer;padding:0" data-grad-jump="'+c.id+'">'+
+      '<img src="'+esc(c.banner)+'" alt="'+esc(c.name)+'"><span><b style="font-weight:700">'+esc(c.cn)+'</b><br>'+esc(c.tagline)+'</span></button>';
+  }).join('');
+}
+function seriesWorks(s){return shown().filter(function(w){return s.occ?w.occ.indexOf(s.occ)>=0:w.colors.indexOf(s.color)>=0})}
+function renderSeries(){
+  $('#series-wrap').innerHTML=SERIES.map(function(s){
+    var ws=seriesWorks(s); if(!ws.length)return '';
+    return '<div class="series"><div class="series-h"><b>'+esc(s.name)+'</b><i>'+esc(s.sub)+'</i></div><p class="lead">'+esc(s.desc)+'</p>'+
+      '<div class="works-row">'+ws.slice(0,6).map(function(w){return '<div class="work-mini"><img src="'+esc(w.src)+'" alt="'+esc(w.t)+'" loading="lazy"><span>'+esc(w.t)+'</span></div>'}).join('')+'</div>'+
+      '<button type="button" class="link" data-series-view="'+s.id+'" style="margin-top:10px">看这个系列的全部作品</button></div>';
+  }).join('');
+}
+var COLLECTIONS=[
+ {id:'green',name:"THE GRADUATION PHOTO EDIT",cn:'学士照系列 · 绿',tagline:'野心，是另一种盛开的方式',sub:'THE ART OF AMBITION',banner:'img/banner_green.jpg'},
+ {id:'blue',name:"THE GENTLEMAN'S EDIT",cn:'先生系列 · 蓝',tagline:'心有所向，自有远方',sub:'THE ART OF BECOMING',banner:'img/banner_blue.jpg'},
+ {id:'pink',name:"THE LADIES' EDIT",cn:'女士系列 · 粉',tagline:'因相遇而美好，因陪伴而盛放',sub:'THE ART OF CONNECTION',banner:'img/banner_pink.jpg'}
+];
+var GRAD_PRODUCTS=[
+ {id:'g1',col:'green',t:'斯莱特林抱抱桶花礼',style:'抱抱桶',m:'mix',price:248,src:'img/g1_baobaotong.jpg'},
+ {id:'g2',col:'green',t:'斯莱特林学院花束',style:'花束',m:'mix',price:188,src:'img/g2_xueyuan.jpg'},
+ {id:'g3',col:'green',t:'斯莱特林特别设计花束',style:'花束',m:'mix',sizes:[{l:'小号',p:138},{l:'中号',p:168},{l:'大号',p:198}],src:'img/g3_teshe.jpg'},
+ {id:'g4',col:'green',t:'斯莱特林厄玫绣球花束',style:'花束',m:'mix',price:188,src:'img/g4_xiuqiu.jpg'},
+ {id:'b1',col:'blue',t:'星途璀璨渐变厄玫花束',style:'花束',m:'rose',sizes:[{l:'小号',p:138},{l:'中号',p:198},{l:'大号',p:258}],src:'img/b1_jianbian.jpg'},
+ {id:'b2',col:'blue',t:'星途璀璨品牌厄玫花束',style:'花束',m:'rose',sizes:[{l:'小号',p:128},{l:'中号',p:188},{l:'大号',p:248}],src:'img/b2_pinpai.jpg'},
+ {id:'b3',col:'blue',t:'星途璀璨繁花花束',style:'花束',m:'mix',sizes:[{l:'小号',p:138},{l:'中号',p:168},{l:'大号',p:198},{l:'巨型',p:228}],src:'img/b3_fanhua.jpg'},
+ {id:'b4',col:'blue',t:'星途璀璨花盒',style:'花盒',m:'mix',price:118,src:'img/b4_hebox.jpg'},
+ {id:'p1',col:'pink',t:'星河入梦厄玫花束',style:'花束',m:'rose',sizes:[{l:'小号',p:128},{l:'中号',p:188},{l:'大号',p:248}],src:'img/p1_xinghe.jpg'},
+ {id:'p2',col:'pink',t:'毕业小熊永生花',style:'永生花',m:'mix',price:108,src:'img/p2_xiaoxiong.jpg'},
+ {id:'p3',col:'pink',t:'星河入梦繁花花束',style:'花束',m:'mix',sizes:[{l:'小号',p:138},{l:'中号',p:168},{l:'大号',p:198},{l:'巨型',p:228}],src:'img/p3_fanhua.jpg'},
+ {id:'p4',col:'pink',t:'星河入梦特别设计款花束',style:'花束',m:'mix',sizes:[{l:'小号',p:138},{l:'中号',p:168},{l:'大号',p:198}],src:'img/p4_teshe.jpg'}
+];
+function gradTiers(g){return g.sizes?g.sizes.map(function(s){return s.p}):[g.price]}
+function gradMin(g){return Math.min.apply(null,gradTiers(g))}
+function gradPriceLabel(g){return g.sizes?('$'+g.sizes[0].p+' - $'+g.sizes[g.sizes.length-1].p):('$'+g.price)}
+var DEFAULT_WORKS=JSON.stringify(WORKS), WKEY='lr-demo-works';
+function normWorks(){WORKS.forEach(function(w){if(!w.src)w.src='img/'+w.id+'.jpg';w.hidden=!!w.hidden;if(!Array.isArray(w.occ))w.occ=[];if(!Array.isArray(w.colors))w.colors=[]})}
+function loadWorks(){try{var s=localStorage.getItem(WKEY);if(s){var a=JSON.parse(s);if(Array.isArray(a)&&a.length)WORKS=a}}catch(e){}normWorks()}
+function saveWorks(){try{localStorage.setItem(WKEY,JSON.stringify(WORKS))}catch(e){}}
+loadWorks();
+function shown(){return WORKS.filter(function(w){return !w.hidden})}
+function workById(id){return WORKS.filter(function(w){return w.id===id})[0]}
+function workTitle(id){var w=workById(id);return w?w.t:'已下架的作品'}
+var MAT={rose:'纯玫瑰',mix:'多花材'};
+var STATUS={await_owner:['等店主确认','warn'],await_pay:['店主已回复，待付款','warn'],declined:['店主做不了','bad'],await_zelle:['待确认收款','warn'],paid:['已付款，待制作','ok'],made:['已做好','ok'],done:['已完成','mute'],cancelled:['已取消','mute']};
+
+/* ---------- 草稿 ---------- */
+function blank(){return {occasion:'',colors:[],likeId:'',keywords:'',zodiac:'',refImg:'',refMode:'swap',style:'花束',material:'',ecuador:false,specify:false,specifyText:'',size:'',budget:'',date:'',slot:'',method:'pickup',rname:'',rphone:'',addr:'',zip:'',damageAck:false,card:'',cname:'',cphone:'',cemail:'',cwechat:'',pay:'card',gradId:'',gradSizeIdx:0}}
+function gradById(id){return GRAD_PRODUCTS.filter(function(g){return g.id===id})[0]}
+function pickGrad(id,sizeIdx){
+  var g=gradById(id); if(!g)return;
+  D.gradId=id; D.gradSizeIdx=(sizeIdx!=null)?sizeIdx:0; D.style=g.style; D.material=g.m; D.occasion=D.occasion||'毕业';
+}
+var D=blank(), cur=1;
+var form=$('#wizard');
+
+function basePrice(d){
+  if(d.gradId){var g=gradById(d.gradId);if(!g)return null;return g.sizes?(g.sizes[d.gradSizeIdx]?g.sizes[d.gradSizeIdx].p:null):g.price}
+  if(d.size==='c'){var b=parseInt(d.budget,10);return b>=MIN_BUDGET?b:null}
+  if(d.size===''||!d.material)return null;
+  return PRICES[d.material][+d.size]+(d.material==='rose'&&d.ecuador?ECUADOR:0);
+}
+var SHIP_FEE_EST=12; /* 演示用的估算值，实际由第三方实时配送平台按距离计价 */
+function shipFee(d){var b=basePrice(d);if(d.method!=='delivery'||b==null)return 0;return b>=FREE_SHIP_FROM?0:SHIP_FEE_EST}
+function total(d){var b=basePrice(d);return b==null?null:b+shipFee(d)}
+function needsOwner(d){return !!d.refImg&&d.refMode==='exact'}
+function lead(d){return (needsOwner(d)||d.specify)?LEAD_DAYS:0}
+function minDate(d){var l=lead(d);if(l)return addDays(l);return new Date().getHours()>=CUTOFF_HOUR?addDays(1):addDays(0)}
+function sizeLabel(d){return d.size==='c'?'更高预算':(d.size===''?'':SIZE_NAMES[+d.size])}
+
+/* ---------- 第 1 步的选项 ---------- */
+function chip(label,pressed,attrs,dot){return '<button type="button" class="chip" aria-pressed="'+(pressed?'true':'false')+'" '+attrs+'>'+(dot?'<span class="dot" style="background:'+dot+'"></span>':'')+esc(label)+'</button>'}
+function renderStep1(){
+  $('#occ-chips').innerHTML=OCCASIONS.map(function(o){return chip(o,D.occasion===o,'data-occ="'+o+'"')}).join('');
+  $('#color-chips').innerHTML=COLORS.map(function(c){return chip(c.n,D.colors.indexOf(c.n)>=0,'data-color="'+c.n+'"',c.h)}).join('');
+  var row=$('#occ-works');
+  if(D.occasion){
+    var ws=shown().filter(function(w){return w.occ.indexOf(D.occasion)>=0});
+    row.innerHTML=ws.map(function(w){return '<div class="work-mini"><img src="'+esc(w.src)+'" alt="'+esc(w.t)+'" loading="lazy"><span>'+esc(w.t)+'</span><button type="button" class="btn sm '+(D.likeId===w.id?'on':'ghost')+'" data-like="'+w.id+'">'+(D.likeId===w.id?'已选这个':'照这个感觉做')+'</button></div>'}).join('');
+    row.hidden=!ws.length; $('#occ-hint').hidden=true;
+  }else{row.hidden=true;$('#occ-hint').hidden=false}
+  var ln=$('#like-note');
+  if(D.likeId){ln.innerHTML='已选：照「'+esc(workTitle(D.likeId))+'」的感觉做。<button type="button" class="link" id="like-clear">不照这个了</button>';ln.hidden=false}else ln.hidden=true;
+}
+function setLike(id){
+  var w=workById(id);D.likeId=id;
+  w.colors.forEach(function(c){if(D.colors.indexOf(c)<0)D.colors.push(c)});
+  if(!D.material){D.material=w.m;var r=$('#f-mat-'+w.m);if(r)r.checked=true}
+}
+
+/* ---------- 汇总 ---------- */
+function rows(d,full){
+  var r=[];
+  var insp=[];
+  if(d.occasion)insp.push(d.occasion);
+  if(d.colors.length)insp.push(d.colors.join('、')+'色系');
+  if(d.keywords)insp.push('“'+esc(d.keywords)+'”');
+  if(d.zodiac)insp.push(d.zodiac);
+  if(d.likeId)insp.push('照「'+esc(workTitle(d.likeId))+'」');
+  if(d.refImg)insp.push(needsOwner(d)?'有参考图，必须一样':'有参考图，可替换花材');
+  r.push(['想要的',insp.length?insp.join(' · '):'<span class="empty">还没填</span>']);
+  var spec=[];
+  if(d.gradId){var gp=gradById(d.gradId);var szl=gp&&gp.sizes?('，'+gp.sizes[d.gradSizeIdx].l):'';spec.push('毕业季固定款「'+esc(gp?gp.t:'')+'」'+szl)}
+  else{
+    if(d.style)spec.push(d.style);
+    if(d.material)spec.push(MAT[d.material]+(d.material==='rose'&&d.ecuador?'（厄瓜多尔）':''));
+    if(d.size!=='')spec.push(sizeLabel(d));
+  }
+  r.push(['规格',spec.join(' · ')||'<span class="empty">还没选</span>']);
+  if(d.specify)r.push(['指定花材',esc(d.specifyText)||'（未写）']);
+  var b=basePrice(d);
+  r.push(['花礼',b==null?'<span class="empty">选完尺寸和花材后显示</span>':'$'+b]);
+  if(d.date||full)r.push(['日期',d.date?fmt(d.date)+(d.slot?'，'+esc(d.slot):''):'<span class="empty">还没选</span>']);
+  if(d.method==='delivery'){
+    r.push(['配送',(esc(d.rname)||'收花人')+(d.rphone?'，'+esc(d.rphone):'')+(d.addr?'<br>'+esc(d.addr)+' '+esc(d.zip):'')]);
+    if(b!=null)r.push(['配送费',shipFee(d)?'约 $'+shipFee(d)+'，按实时配送平台计价':'免费，15 分钟车程内']);
+  }else r.push(['取花','到店自提']);
+  if(full){
+    r.push(['卡片',d.card?esc(d.card):'<span class="empty">不写卡片</span>']);
+    r.push(['订花人',esc(d.cname)+'，'+esc(d.cphone)+(d.cwechat?'，微信 '+esc(d.cwechat):'')]);
+  }
+  return r.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+}
+
+/* ---------- 刷新界面 ---------- */
+function update(){
+  var gp=D.gradId?gradById(D.gradId):null;
+  $('#grad-spec').hidden=!gp;
+  $('#std-style').hidden=!!gp; $('#std-material').hidden=!!gp; $('#std-size').hidden=!!gp;
+  if(gp){
+    var gpPrice=gp.sizes?gp.sizes[D.gradSizeIdx].p:gp.price;
+    var gpSizeTxt=gp.sizes?'（'+gp.sizes[D.gradSizeIdx].l+'）':'';
+    var gpChips=gp.sizes?('<div class="chips" style="margin-top:6px">'+gp.sizes.map(function(s,i){return chip(s.l+' $'+s.p,i===D.gradSizeIdx,'data-gsize="'+i+'"')}).join('')+'</div>'):'';
+    $('#grad-pick-box').innerHTML='<img src="'+esc(gp.src)+'" alt="'+esc(gp.t)+'"><div class="body"><b>'+esc(gp.t)+'</b><span class="pprice">$'+gpPrice+esc(gpSizeTxt)+'</span>'+gpChips+'</div>';
+  }
+  $('#ref-mode').hidden=!D.refImg;
+  $('#ref-preview').hidden=!D.refImg; if(D.refImg)$('#ref-img').src=D.refImg;
+  $('#style-note').hidden=D.style==='花束';
+  $('#ecuador-row').hidden=D.material!=='rose';
+  $('#specify-row').hidden=!D.specify;
+  $('#budget-row').hidden=D.size!=='c';
+  $$('[data-size-price]').forEach(function(el){
+    var i=+el.getAttribute('data-size-price');
+    if(D.material){el.textContent='$'+(PRICES[D.material][i]+(D.material==='rose'&&D.ecuador?ECUADOR:0))}
+    else el.textContent='$'+PRICES.rose[i]+' / $'+PRICES.mix[i];
+  });
+  var md=minDate(D), fd=$('#f-date'); fd.min=md;
+  var dn=$('#date-note'), l=lead(D);
+  if(l){dn.className='note warn';dn.textContent=(needsOwner(D)?'你要求和参考图一样':'你指定了花材')+'，需要提前 '+LEAD_DAYS+' 天订，最早可选 '+fmt(md)+'。'}
+  else if(D.date&&D.date<addDays(LEAD_DAYS)){dn.className='note';dn.textContent=LEAD_DAYS+' 天内的订单用店里现有的花材制作，由花艺师搭配。'}
+  else{dn.className='note';dn.innerHTML='当天单下午 '+(CUTOFF_HOUR-12)+' 点前可订 <span class="tbd">截单时间待定</span>。'+LEAD_DAYS+' 天内用店里现有花材制作。'}
+  var deliv=D.method==='delivery'; $('#delivery-block').hidden=!deliv;
+  var b=basePrice(D), sn=$('#ship-note'), third=deliv&&b!=null&&b<FREE_SHIP_FROM;
+  if(b==null)sn.textContent='选好尺寸和花材后显示配送费。';
+  else if(b>=FREE_SHIP_FROM)sn.textContent='订单满 $'+FREE_SHIP_FROM+'，店铺 15 分钟车程范围内免费配送。';
+  else sn.innerHTML='低于 $'+FREE_SHIP_FROM+' 由第三方实时配送平台配送，费用按距离现算，演示里按约 $'+SHIP_FEE_EST+' 估算 <span class="tbd">以实际下单时为准</span>。';
+  $('#damage-row').hidden=!third;
+  var no=needsOwner(D);
+  $('#pay-block').hidden=no; $('#owner-first').hidden=!no;
+  var t=total(D), ts=t==null?'—':'$'+t;
+  $('#sb-total').textContent=ts; $('#ticket-total').textContent=ts;
+  $('#ticket-body').innerHTML=rows(D,false);
+  $('#summary').innerHTML=rows(D,true)+'<dt>合计</dt><dd><b>'+ts+'</b></dd>';
+  $$('#steps li').forEach(function(li){var s=+li.getAttribute('data-s');li.className=s===cur?'on':(s<cur?'past':'')});
+  $$('.step').forEach(function(s){s.hidden=+s.getAttribute('data-step')!==cur});
+  $('#btn-back').hidden=cur===1;
+  $('#btn-next').textContent=cur<5?'下一步':(no?'提交给店主确认':(D.pay==='card'?'付款（演示）':'我已转账，提交订单'));
+}
+
+/* ---------- 校验 ---------- */
+function check(step){
+  if(step===1){
+    if(!D.occasion&&!D.colors.length&&!D.keywords.trim()&&!D.refImg&&!D.likeId)return '场合、颜色、关键词、参考图，至少填一样。';
+  }
+  if(step===2){
+    if(D.gradId)return '';
+    if(!D.material)return '请选花材：纯玫瑰还是多花材。';
+    if(D.size==='')return '请选一个尺寸。';
+    if(D.size==='c'&&!(parseInt(D.budget,10)>=MIN_BUDGET))return '预算请填 '+MIN_BUDGET+' 以上的金额；低于这个数可以直接选“巨型”。';
+    if(D.specify&&!D.specifyText.trim())return '请写一下想指定哪些花，或者取消勾选“指定花材”。';
+  }
+  if(step===3){
+    var md=minDate(D);
+    if(!D.date)return '请选日期。';
+    if(D.date<md)return lead(D)?'这张单需要提前 '+LEAD_DAYS+' 天，最早可选 '+fmt(md)+'。':'这个日期订不了了，最早可选 '+fmt(md)+'。';
+    if(!D.slot)return '请选时段。';
+    if(D.method==='delivery'){
+      if(!D.rname.trim()||!D.rphone.trim()||!D.addr.trim()||!D.zip.trim())return '配送需要收花人姓名、电话、地址和邮编。';
+      if(basePrice(D)<FREE_SHIP_FROM&&!D.damageAck)return '第三方配送需要先勾选花损说明。';
+    }
+  }
+  if(step===4){
+    if(!D.cname.trim())return '请填一下怎么称呼你。';
+    if(D.cphone.replace(/\D/g,'').length<7)return '请填一个能收到短信的手机号。';
+  }
+  return '';
+}
+function showErr(step,msg){var e=$('#err-'+step);e.textContent=msg;e.hidden=!msg}
+
+/* ---------- 订单 ---------- */
+/* ---------- 购物车 ---------- */
+var CKEY='lr-demo-cart';
+function loadCart(){try{var s=localStorage.getItem(CKEY);if(s){var a=JSON.parse(s);if(Array.isArray(a))return a}}catch(e){}return []}
+function saveCart(){try{localStorage.setItem(CKEY,JSON.stringify(CART))}catch(e){}}
+var CART=loadCart();
+function cartCount(){return CART.reduce(function(n,i){return n+i.qty},0)}
+function cartTotal(){return CART.reduce(function(n,i){return n+i.qty*i.price},0)}
+function addToCart(item){
+  var ex=CART.filter(function(i){return i.key===item.key})[0];
+  if(ex)ex.qty+=1;else CART.push(item);
+  saveCart();updateCartBadge();renderCart();toast('已加入购物车：'+item.name);
+}
+function removeFromCart(key){CART=CART.filter(function(i){return i.key!==key});saveCart();updateCartBadge();renderCart()}
+function setCartQty(key,qty){
+  qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));
+  var it=CART.filter(function(i){return i.key===key})[0]; if(it)it.qty=qty;
+  saveCart();updateCartBadge();renderCart();
+}
+function updateCartBadge(){
+  var n=cartCount(), b=$('#cart-badge');
+  b.hidden=n===0; b.textContent=n;
+}
+function renderCart(){
+  var list=$('#cart-list'), sum=$('#cart-summary');
+  list.hidden=false; sum.hidden=false;
+  $('#cart-form-wrap').hidden=true; $('#cart-done').hidden=true;
+  if(!CART.length){
+    list.innerHTML='<div class="empty-state">购物车还是空的。<br><a class="btn" href="#grad">去看毕业季系列</a> <a class="btn ghost" href="#gallery">去看作品</a></div>';
+    sum.innerHTML=''; return;
+  }
+  list.innerHTML=CART.map(function(i){
+    return '<article class="ocard"><img class="thumb" src="'+esc(i.img)+'" alt="'+esc(i.name)+'"><div class="body"><div class="head"><b>'+esc(i.name)+'</b>'+(i.size?'<span class="pill mute">'+esc(i.size)+'</span>':'')+'</div>'+
+      '<div class="hint">$'+i.price+' × <input type="number" min="1" max="20" value="'+i.qty+'" data-cart-qty="'+esc(i.key)+'" style="width:56px"> = $'+(i.price*i.qty)+'</div>'+
+      '<div class="acts"><button type="button" class="btn sm ghost" data-cart-remove="'+esc(i.key)+'">移除</button></div></div></article>';
+  }).join('');
+  sum.innerHTML='<div class="block"><div><b>合计</b>　$'+cartTotal()+'</div><button type="button" class="btn" id="cart-go">去结算</button></div>';
+}
+var ORDERS=[
+ {no:'LR-1041',sample:true,status:'paid',occasion:'生日',colors:['蓝','白'],keywords:'清新，不要太满',style:'花束',material:'mix',size:'1',base:168,fee:0,total:168,date:addDays(0),slot:'下午 12–4 点',method:'delivery',rname:'示例收花人',rphone:'555-0142',addr:'示例地址 100 号',zip:'00000',card:'生日快乐，天天开心！',cname:'示例顾客 A',cphone:'555-0118',pay:'card'},
+ {no:'LR-1042',sample:true,status:'await_zelle',occasion:'纪念日',colors:['粉'],keywords:'',style:'花束',material:'rose',size:'2',base:158,fee:0,total:158,date:addDays(1),slot:'傍晚 4–7 点',method:'pickup',card:'',cname:'示例顾客 B',cphone:'555-0163',pay:'zelle'},
+ {no:'LR-1043',sample:true,status:'await_owner',occasion:'毕业',colors:['粉','蓝'],keywords:'和图里一样的粉蓝配色',refImg:'img/b12.jpg',refMode:'exact',style:'花束',material:'mix',size:'1',base:168,fee:0,total:168,date:addDays(4),slot:'上午 10–12 点',method:'pickup',card:'毕业快乐！',cname:'示例顾客 C',cphone:'555-0177',pay:''}
+];
+var nextNo=1044;
+function byNo(no){return ORDERS.filter(function(o){return o.no===no})[0]}
+function pill(o){var s=STATUS[o.status];return '<span class="pill '+s[1]+'">'+s[0]+'</span>'}
+function orderBody(o){
+  if(o.cartItems){
+    var h2='<div>'+o.cartItems.map(function(i){return esc(i.name)+(i.size?'（'+esc(i.size)+'）':'')+' × '+i.qty+' = $'+(i.price*i.qty)}).join('<br>')+'</div>';
+    h2+='<div><b>合计</b>　$'+o.total+(o.fee?'（含配送 $'+o.fee+'）':'')+'</div>';
+    h2+='<div class="hint">'+fmt(o.date)+'，'+esc(o.slot)+' · '+(o.method==='delivery'?'配送给 '+esc(o.rname)+'，'+esc(o.rphone)+'，'+esc(o.addr)+' '+esc(o.zip)+(o.fee?'（第三方配送）':'（免配送费）'):'到店自提')+'</div>';
+    if(o.card)h2+='<div class="hint">卡片：'+esc(o.card)+'</div>';
+    return h2;
+  }
+  var insp=[];
+  if(o.occasion)insp.push(o.occasion);
+  if(o.colors&&o.colors.length)insp.push(o.colors.join('、')+'色系');
+  if(o.keywords)insp.push('“'+esc(o.keywords)+'”');
+  if(o.zodiac)insp.push(o.zodiac);
+  if(o.likeId)insp.push('照「'+esc(workTitle(o.likeId))+'」');
+  if(o.specify)insp.push('指定花材：'+esc(o.specifyText));
+  var h='<div><b>'+esc(o.style)+' · '+MAT[o.material]+(o.ecuador?'（厄瓜多尔）':'')+' · '+(o.size==='c'?'预算':SIZE_NAMES[+o.size])+'</b>　$'+o.total+(o.fee?'（含配送 $'+o.fee+'）':'')+'</div>';
+  if(insp.length)h+='<div class="hint">'+insp.join(' · ')+'</div>';
+  h+='<div class="hint">'+fmt(o.date)+'，'+esc(o.slot)+' · '+(o.method==='delivery'?'配送给 '+esc(o.rname)+'，'+esc(o.rphone)+'，'+esc(o.addr)+' '+esc(o.zip)+(o.fee?'（第三方配送）':'（专人专车）'):'到店自提')+'</div>';
+  if(o.card)h+='<div class="hint">卡片：'+esc(o.card)+'</div>';
+  return h;
+}
+function img(o){var src=o.refImg||(o.cartItems&&o.cartItems[0]&&o.cartItems[0].img);return src?'<img class="thumb" src="'+src+'" alt="'+(o.refImg?'顾客的参考图':'订单图片')+'">':''}
+
+function renderOwner(){
+  var pend=ORDERS.filter(function(o){return o.status==='await_owner'});
+  var zel=ORDERS.filter(function(o){return o.status==='await_zelle'});
+  var todo=ORDERS.filter(function(o){return o.status==='paid'});
+  $('#o-counts').innerHTML='<span><b>'+pend.length+'</b>等你确认</span><span><b>'+zel.length+'</b>待确认收款</span><span><b>'+todo.length+'</b>待制作</span>';
+  var h='';
+  h+='<div class="group"><h3>等你确认 · 顾客要求和参考图一样</h3>';
+  if(!pend.length)h+='<div class="empty-state">没有等确认的单。顾客选“必须和图一样”时会出现在这里。</div>';
+  pend.forEach(function(o){
+    h+='<article class="ocard">'+img(o)+'<div class="body"><div class="head"><b>'+o.no+'</b>'+pill(o)+(o.sample?'<span class="pill mute">示例</span>':'')+'</div>'+orderBody(o)+
+      '<div class="acts"><input type="text" id="note-'+o.no+'" maxlength="60" placeholder="给顾客留一句话（换花材时写换成什么）" aria-label="给顾客的留言">'+
+      '<button type="button" class="btn sm" data-act="yes" data-no="'+o.no+'">能做</button><button type="button" class="btn sm ghost" data-act="swap" data-no="'+o.no+'">要换花材</button><button type="button" class="btn sm ghost" data-act="no" data-no="'+o.no+'">做不了</button></div></div></article>';
+  });
+  h+='</div>';
+  var rest=ORDERS.filter(function(o){return o.status!=='await_owner'}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+  var t0=addDays(0),t1=addDays(1);
+  [['今天',function(o){return o.date<=t0}],['明天',function(o){return o.date===t1}],['之后',function(o){return o.date>t1}]].forEach(function(g){
+    var list=rest.filter(g[1]); if(!list.length)return;
+    h+='<div class="group"><h3>'+g[0]+'</h3>';
+    list.forEach(function(o){
+      var a='';
+      if(o.status==='await_zelle')a='<button type="button" class="btn sm" data-act="zelle-ok" data-no="'+o.no+'">确认已收到 Zelle $'+o.total+'</button>';
+      if(o.status==='paid')a='<button type="button" class="btn sm" data-act="made" data-no="'+o.no+'">标记已做好</button>';
+      if(o.status==='made')a='<button type="button" class="btn sm" data-act="done" data-no="'+o.no+'">'+(o.method==='delivery'?'标记已送达':'标记已取走')+'</button>';
+      h+='<article class="ocard '+(o.refImg?'':'noimg')+'">'+img(o)+'<div class="body"><div class="head"><b>'+o.no+'</b>'+pill(o)+(o.sample?'<span class="pill mute">示例</span>':'')+'</div>'+orderBody(o)+
+        '<div class="hint">订花人：'+esc(o.cname)+'，'+esc(o.cphone)+(o.cwechat?'，微信 '+esc(o.cwechat):'')+(o.pay?' · '+(o.pay==='card'?'刷卡':'Zelle'):'')+'</div>'+
+        (o.ownerNote?'<div class="hint">你的回复：'+esc(o.ownerNote)+'</div>':'')+(a?'<div class="acts">'+a+'</div>':'')+'</div></article>';
+    });
+    h+='</div>';
+  });
+  $('#o-list').innerHTML=h;
+}
+
+function renderMine(){
+  var mine=ORDERS.filter(function(o){return !o.sample});
+  var el=$('#my-orders');
+  if(!mine.length){el.innerHTML='<div class="empty-state">这次演示里你还没有下过单。<br><a class="btn" href="#order">去下一单</a></div>';return}
+  el.innerHTML=mine.map(function(o){
+    var a='', msg='';
+    if(o.status==='await_owner')msg='店主正在看你的参考图，回复后这里会出现付款按钮。演示里可以去「店主后台」自己点一下。';
+    if(o.status==='await_pay'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="pay-card" data-no="'+o.no+'">刷卡付款 $'+o.total+'（演示）</button><button type="button" class="btn sm ghost" data-act="pay-zelle" data-no="'+o.no+'">我已用 Zelle 转账</button>'}
+    if(o.status==='declined'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="to-free" data-no="'+o.no+'">改成花艺师发挥</button><button type="button" class="btn sm ghost" data-act="cancel" data-no="'+o.no+'">取消订单</button>'}
+    if(o.status==='await_zelle')msg='转账时请备注订单号 '+o.no+'，店主收到后会确认。';
+    if(o.status==='paid')msg='订单已成立，店主会在 '+fmt(o.date)+' 为你制作。';
+    if(o.status==='made')msg=o.method==='delivery'?'花已做好，正在安排配送。':'花已做好，可以来取了。';
+    if(o.status==='done')msg=o.method==='delivery'?'已送达。':'已取走。';
+    return '<article class="ocard '+(o.refImg?'':'noimg')+'">'+img(o)+'<div class="body"><div class="head"><b>'+o.no+'</b>'+pill(o)+'</div>'+orderBody(o)+(msg?'<div class="note">'+msg+'</div>':'')+(a?'<div class="acts">'+a+'</div>':'')+'</div></article>';
+  }).join('');
+}
+
+var toastTimer;
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},2600)}
+
+function act(a,no){
+  var o=byNo(no); if(!o)return;
+  var noteEl=$('#note-'+no), note=noteEl?noteEl.value.trim():'';
+  if(a==='yes'){o.status='await_pay';o.ownerNote='能做。'+note;toast('已回复顾客：能做')}
+  if(a==='swap'){o.status='await_pay';o.ownerNote='能做，但要换花材。'+(note||'会用相近的花材代替。');toast('已回复顾客：要换花材')}
+  if(a==='no'){o.status='declined';o.ownerNote=note||'这款暂时做不了。';toast('已回复顾客：做不了')}
+  if(a==='zelle-ok'){o.status='paid';toast(no+' 已确认收款')}
+  if(a==='made'){o.status='made';toast(no+' 已标记做好，顾客会收到提醒')}
+  if(a==='done'){o.status='done';toast(no+' 已完成')}
+  if(a==='pay-card'){o.status='paid';o.pay='card';toast('付款成功（演示）')}
+  if(a==='pay-zelle'){o.status='await_zelle';o.pay='zelle';toast('已提交，等店主确认收款')}
+  if(a==='to-free'){o.refMode='swap';o.status='await_pay';o.ownerNote='已改成花艺师按参考图的感觉发挥。';toast('已改成花艺师发挥')}
+  if(a==='cancel'){o.status='cancelled';toast('订单已取消')}
+  renderOwner();renderMine();
+}
+
+function submit(){
+  var o=JSON.parse(JSON.stringify(D));
+  o.no='LR-'+(nextNo++); o.base=basePrice(D); o.fee=shipFee(D); o.total=total(D);
+  var no=needsOwner(D);
+  o.status=no?'await_owner':(D.pay==='card'?'paid':'await_zelle'); if(no)o.pay='';
+  ORDERS.push(o);
+  var box=$('#done');
+  var head=no?'已提交给店主':(o.status==='paid'?'订单成立':'订单已提交');
+  var txt=no?'店主会看你的参考图并回复能不能做。回复后你会收到短信，里面有付款链接。':(o.status==='paid'?'付款成功（演示）。确认短信会发到 '+esc(o.cphone)+'。':'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。');
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#owner">去店主后台看这张单</a><a class="btn ghost" href="#orders">查订单</a><button type="button" class="btn ghost" id="again">再订一单</button></div>';
+  form.hidden=true; box.hidden=false;
+  renderOwner();renderMine();
+  window.scrollTo(0,0);
+}
+function reset(){
+  D=blank();cur=1;form.reset();$('#f-ref').value='';
+  form.hidden=false;$('#done').hidden=true;
+  [1,2,3,4,5].forEach(function(s){showErr(s,'')});
+  renderStep1();update();
+}
+
+function submitCartOrder(){
+  if(!CART.length)return;
+  var method=$('#cc-m-delivery').checked?'delivery':'pickup';
+  var pay=$('#cc-pay-zelle').checked?'zelle':'card';
+  var base=cartTotal();
+  var fee=(method==='delivery'&&base<FREE_SHIP_FROM)?SHIP_FEE_EST:0;
+  var o={
+    no:'LR-'+(nextNo++),
+    cartItems:JSON.parse(JSON.stringify(CART)),
+    base:base, fee:fee, total:base+fee,
+    date:$('#cc-date').value||addDays(0), slot:$('#cc-slot').value,
+    method:method, rname:$('#cc-rname').value, rphone:$('#cc-rphone').value, addr:$('#cc-addr').value, zip:'',
+    card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value,
+    pay:pay, status:pay==='card'?'paid':'await_zelle'
+  };
+  ORDERS.push(o);
+  var box=$('#cart-done');
+  var head=o.status==='paid'?'订单成立':'订单已提交';
+  var txt=o.status==='paid'?'付款成功（演示）。确认短信会发到 '+esc(o.cphone)+'。':'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。';
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#owner">去店主后台看这张单</a><a class="btn ghost" href="#orders">查订单</a></div>';
+  $('#cart-list').hidden=true;$('#cart-summary').hidden=true;$('#cart-form-wrap').hidden=true;box.hidden=false;
+  CART=[];saveCart();updateCartBadge();
+  renderOwner();renderMine();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 事件 ---------- */
+form.addEventListener('submit',function(e){e.preventDefault()});
+function onField(e){
+  var t=e.target, n=t.name; if(!n||!(n in D))return;
+  D[n]=t.type==='checkbox'?t.checked:t.value;
+  if(n==='material'&&D.material!=='rose'){D.ecuador=false;$('#f-ecuador').checked=false}
+  update();
+}
+form.addEventListener('input',onField);
+form.addEventListener('change',onField);
+form.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  if(b.hasAttribute('data-occ')){var o=b.getAttribute('data-occ');D.occasion=D.occasion===o?'':o;renderStep1();update()}
+  else if(b.hasAttribute('data-color')){var c=b.getAttribute('data-color'),i=D.colors.indexOf(c);if(i>=0)D.colors.splice(i,1);else D.colors.push(c);renderStep1();update()}
+  else if(b.hasAttribute('data-like')){var id=b.getAttribute('data-like');if(D.likeId===id)D.likeId='';else setLike(id);renderStep1();update()}
+  else if(b.id==='like-clear'){D.likeId='';renderStep1();update()}
+  else if(b.id==='ref-clear'){D.refImg='';D.refMode='swap';$('#f-ref').value='';$('#f-ref-swap').checked=true;update()}
+  else if(b.hasAttribute('data-gsize')){D.gradSizeIdx=+b.getAttribute('data-gsize');update()}
+});
+$('#f-ref').addEventListener('change',function(){
+  var f=this.files&&this.files[0]; if(!f)return;
+  if(!/^image\//.test(f.type)){showErr(1,'请选一张图片文件。');return}
+  var r=new FileReader();
+  r.onload=function(){D.refImg=String(r.result);showErr(1,'');update()};
+  r.readAsDataURL(f);
+});
+$('#btn-next').addEventListener('click',function(){
+  var m=check(cur); showErr(cur,m); if(m)return;
+  if(cur<5){cur++;update();$('#steps').scrollIntoView({block:'start'})}
+  else{for(var s=1;s<=4;s++){var e=check(s);if(e){cur=s;update();showErr(s,e);return}}submit()}
+});
+$('#btn-back').addEventListener('click',function(){if(cur>1){cur--;update();$('#steps').scrollIntoView({block:'start'})}});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(b){act(b.getAttribute('data-act'),b.getAttribute('data-no'));return}
+  if(e.target.id==='again'){reset();return}
+  var g=e.target.closest('[data-g-like]');
+  if(g){if(form.hidden)reset();setLike(g.getAttribute('data-g-like'));cur=1;renderStep1();update();location.hash='order';toast('已选好，接着填订花单');return}
+  var go=e.target.closest('[data-g-occ]'); if(go){var v=go.getAttribute('data-g-occ');G.occ=G.occ===v?'':v;renderGallery();return}
+  var gc=e.target.closest('[data-g-color]'); if(gc){var v2=gc.getAttribute('data-g-color');G.color=G.color===v2?'':v2;renderGallery();return}
+  var gp=e.target.closest('[data-grad-pick]');
+  if(gp){if(form.hidden)reset();var gsz=gp.hasAttribute('data-grad-size')?+gp.getAttribute('data-grad-size'):null;pickGrad(gp.getAttribute('data-grad-pick'),gsz);cur=2;renderStep1();update();location.hash='order';toast('已选好这款，接着填日期和联系方式');return}
+  if(e.target.id==='grad-clear'){D.gradId='';D.gradSizeIdx=0;D.material='';D.size='';update()}
+  var sv=e.target.closest('[data-series-view]');
+  if(sv){var s=SERIES.filter(function(x){return x.id===sv.getAttribute('data-series-view')})[0];if(s){G.occ=s.occ||'';G.color=s.color||'';renderGallery();$('#g-grid').scrollIntoView({block:'start',behavior:'smooth'})}return}
+  var caw=e.target.closest('[data-cart-add-work]');
+  if(caw){var w=workById(caw.getAttribute('data-cart-add-work'));if(w)addToCart({key:'w-'+w.id,name:w.t,size:'',price:PRICES[w.m][0],img:w.src,qty:1});return}
+  var cag=e.target.closest('[data-cart-add-grad]');
+  if(cag){
+    var gid=cag.getAttribute('data-cart-add-grad'), g=gradById(gid);
+    if(g){
+      var szi=cag.hasAttribute('data-cart-add-size')?+cag.getAttribute('data-cart-add-size'):null;
+      var price=g.sizes?(szi!=null?g.sizes[szi].p:g.sizes[0].p):g.price;
+      var sizeLbl=g.sizes?(szi!=null?g.sizes[szi].l:g.sizes[0].l):'';
+      addToCart({key:'g-'+gid+'-'+(sizeLbl||'flat'),name:g.t,size:sizeLbl,price:price,img:g.src,qty:1});
+    }
+    return;
+  }
+  var crm=e.target.closest('[data-cart-remove]');
+  if(crm){removeFromCart(crm.getAttribute('data-cart-remove'));return}
+  if(e.target.id==='cart-go'){$('#cart-form-wrap').hidden=false;$('#cart-form-wrap').scrollIntoView({block:'start',behavior:'smooth'});return}
+  var gj=e.target.closest('[data-grad-jump]');
+  if(gj){var cid=gj.getAttribute('data-grad-jump');location.hash='grad';setTimeout(function(){var el=document.getElementById('coll-'+cid);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
+});
+$('#g-sort').addEventListener('change',function(){G.sort=this.value;renderGallery()});
+document.addEventListener('input',function(e){
+  var q=e.target.closest('[data-cart-qty]'); if(q)setCartQty(q.getAttribute('data-cart-qty'),q.value);
+});
+document.addEventListener('change',function(e){
+  if(e.target.name==='cc-method'){$('#cc-addr-wrap').hidden=!$('#cc-m-delivery').checked}
+});
+var ccSubmitBtn=$('#cc-submit'); if(ccSubmitBtn)ccSubmitBtn.addEventListener('click',submitCartOrder);
+
+/* ---------- 作品 ---------- */
+var G={occ:'',color:'',sort:'rec'};
+function renderGallery(){
+  $('#g-occ').innerHTML=OCCASIONS.map(function(o){return chip(o,G.occ===o,'data-g-occ="'+o+'"')}).join('');
+  $('#g-color').innerHTML=COLORS.filter(function(c){return shown().some(function(w){return w.colors.indexOf(c.n)>=0})}).map(function(c){return chip(c.n,G.color===c.n,'data-g-color="'+c.n+'"',c.h)}).join('');
+  var ws=shown().filter(function(w){return (!G.occ||w.occ.indexOf(G.occ)>=0)&&(!G.color||w.colors.indexOf(G.color)>=0)});
+  if(G.sort==='price-asc')ws=ws.slice().sort(function(a,b){return PRICES[a.m][0]-PRICES[b.m][0]});
+  else if(G.sort==='price-desc')ws=ws.slice().sort(function(a,b){return PRICES[b.m][0]-PRICES[a.m][0]});
+  $('#g-grid').innerHTML=ws.length?ws.map(function(w){
+    return '<article class="work"><img src="'+esc(w.src)+'" alt="'+esc(w.t)+'" loading="lazy"><b>'+esc(w.t)+'</b><div class="tags"><span class="tag">'+MAT[w.m]+' $'+PRICES[w.m][0]+' 起</span>'+w.occ.map(function(o){return '<span class="tag">'+o+'</span>'}).join('')+'</div><div class="acts"><button type="button" class="btn sm ghost" data-g-like="'+w.id+'">照这个感觉做</button><button type="button" class="btn sm" data-cart-add-work="'+w.id+'">🛒 加入购物车</button></div></article>';
+  }).join(''):'<div class="empty-state" style="grid-column:1/-1">这个组合下还没有作品图。换一个场合或颜色，或者直接下单告诉花艺师你的想法。</div>';
+}
+
+function renderGrad(){
+  $('#grad-grid').innerHTML=COLLECTIONS.map(function(c){
+    var items=GRAD_PRODUCTS.filter(function(g){return g.col===c.id});
+    var minp=Math.min.apply(null,items.map(gradMin));
+    return '<div class="coll" id="coll-'+c.id+'">'+
+      '<div class="coll-banner" style="background-image:url(\''+esc(c.banner)+'\')"><div class="coll-fade"><b>'+esc(c.name)+'</b><i>'+esc(c.cn)+'</i></div></div>'+
+      '<div class="coll-sub"><span>'+esc(c.tagline)+'</span>　<i>'+esc(c.sub)+'</i>　<span class="hint">从 <b>$'+minp+'</b> 起</span></div>'+
+      '<div class="grid-works">'+items.map(function(g){
+        var tiers=g.sizes?('<div class="chips">'+g.sizes.map(function(s,i){return '<button type="button" class="chip" data-grad-pick="'+g.id+'" data-grad-size="'+i+'">'+s.l+' $'+s.p+'</button>'}).join('')+'</div>')
+          :('<button type="button" class="btn sm ghost" data-grad-pick="'+g.id+'">就订这款 $'+g.price+'</button>');
+        var cartBtn=g.sizes?('<button type="button" class="btn sm" data-cart-add-grad="'+g.id+'" data-cart-add-size="0">🛒 加入购物车（'+g.sizes[0].l+'）</button>')
+          :('<button type="button" class="btn sm" data-cart-add-grad="'+g.id+'">🛒 加入购物车</button>');
+        return '<article class="work"><img src="'+esc(g.src)+'" alt="'+esc(g.t)+'" loading="lazy"><b>'+esc(g.t)+'</b>'+
+          '<span class="pprice">'+gradPriceLabel(g)+'</span>'+
+          '<div class="tags"><span class="tag">'+esc(g.style)+'</span></div>'+tiers+
+          '<div class="acts" style="margin-top:8px">'+cartBtn+'</div></article>';
+      }).join('')+'</div></div>';
+  }).join('');
+}
+
+/* ---------- 作品管理（店主后台） ---------- */
+var NEW={src:'',colors:[],occ:[]}, delArm='';
+function tog(a,v){var i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)}
+function setOTab(n){$('#o-orders').hidden=n!=='orders';$('#o-works').hidden=n!=='works';$$('[data-otab]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-otab')===n?'true':'false')})}
+function refreshWorks(msg){
+  var lw=D.likeId?workById(D.likeId):null; if(D.likeId&&(!lw||lw.hidden))D.likeId='';
+  saveWorks();renderWorksAdmin();renderGallery();renderSeries();renderStep1();update();if(msg)toast(msg);
+}
+function renderWorksAdmin(){
+  $('#nw-occ').innerHTML=OCCASIONS.map(function(o){return chip(o,NEW.occ.indexOf(o)>=0,'data-nw-occ="'+o+'"')}).join('');
+  $('#nw-color').innerHTML=COLORS.map(function(c){return chip(c.n,NEW.colors.indexOf(c.n)>=0,'data-nw-color="'+c.n+'"',c.h)}).join('');
+  $('#nw-preview').hidden=!NEW.src; if(NEW.src)$('#nw-img').src=NEW.src;
+  $('#w-count').textContent='已有作品 · 共 '+WORKS.length+' 件，'+shown().length+' 件在作品页显示';
+  $('#w-list').innerHTML=WORKS.length?WORKS.map(function(w){
+    var id=esc(w.id);
+    return '<article class="wcard'+(w.hidden?' off':'')+'" data-w="'+id+'"><img class="thumb" src="'+esc(w.src)+'" alt="'+esc(w.t)+'"><div class="body">'+
+      '<div class="row2"><label class="fld"><span>名称</span><input type="text" id="wt-'+id+'" maxlength="30" data-w-title value="'+esc(w.t)+'"></label>'+
+      '<label class="fld"><span>花材</span><select id="wm-'+id+'" data-w-mat><option value="rose"'+(w.m==='rose'?' selected':'')+'>纯玫瑰</option><option value="mix"'+(w.m==='mix'?' selected':'')+'>多花材</option></select></label></div>'+
+      '<div><span class="hint">适合的场合</span><div class="chips">'+OCCASIONS.map(function(o){return chip(o,w.occ.indexOf(o)>=0,'data-w-occ="'+o+'"')}).join('')+'</div></div>'+
+      '<div><span class="hint">色系</span><div class="chips">'+COLORS.map(function(c){return chip(c.n,w.colors.indexOf(c.n)>=0,'data-w-color="'+c.n+'"',c.h)}).join('')+'</div></div>'+
+      '<div class="acts"><label class="check"><input type="checkbox" id="ws-'+id+'" data-w-show'+(w.hidden?'':' checked')+'><span>在作品页显示</span></label>'+
+      '<button type="button" class="btn sm ghost" data-w-del>'+(delArm===w.id?'再点一次，确认删除':'删除')+'</button></div></div></article>';
+  }).join(''):'<div class="empty-state">还没有作品。用上面的「添加作品」传第一张。</div>';
+}
+function readImage(f,cb){
+  if(!f||!/^image\//.test(f.type)){cb('');return}
+  var r=new FileReader();
+  r.onload=function(){
+    var raw=String(r.result), im=new Image();
+    im.onload=function(){try{var k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.82))}catch(e){cb(raw)}};
+    im.onerror=function(){cb('')};
+    im.src=raw;
+  };
+  r.onerror=function(){cb('')};
+  r.readAsDataURL(f);
+}
+function addWork(){
+  var t=$('#nw-title').value.trim(), err='';
+  if(!NEW.src)err='请先选一张照片。';
+  else if(!t)err='请给作品起个名称。';
+  else if(!NEW.occ.length)err='至少选一个适合的场合，顾客按场合才能找到它。';
+  var e=$('#nw-err');e.textContent=err;e.hidden=!err;if(err)return;
+  WORKS.unshift({id:'u'+Date.now(),t:t,colors:NEW.colors.slice(),m:$('#nw-mat').value,occ:NEW.occ.slice(),src:NEW.src,hidden:false});
+  NEW={src:'',colors:[],occ:[]};$('#nw-title').value='';$('#nw-file').value='';
+  refreshWorks('已添加，作品页已经能看到');
+}
+var OV=$('#view-owner');
+OV.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  if(b.hasAttribute('data-otab')){setOTab(b.getAttribute('data-otab'));return}
+  if(b.hasAttribute('data-nw-occ')){tog(NEW.occ,b.getAttribute('data-nw-occ'));renderWorksAdmin();return}
+  if(b.hasAttribute('data-nw-color')){tog(NEW.colors,b.getAttribute('data-nw-color'));renderWorksAdmin();return}
+  if(b.id==='nw-add'){addWork();return}
+  if(b.id==='w-reset'){WORKS=JSON.parse(DEFAULT_WORKS);normWorks();delArm='';refreshWorks('已恢复成最初的示例作品');return}
+  var card=b.closest('[data-w]'), w=card?workById(card.getAttribute('data-w')):null; if(!w)return;
+  if(b.hasAttribute('data-w-occ')){tog(w.occ,b.getAttribute('data-w-occ'));delArm='';refreshWorks('已保存');return}
+  if(b.hasAttribute('data-w-color')){tog(w.colors,b.getAttribute('data-w-color'));delArm='';refreshWorks('已保存');return}
+  if(b.hasAttribute('data-w-del')){
+    if(delArm===w.id){WORKS=WORKS.filter(function(x){return x!==w});delArm='';refreshWorks('已删除「'+w.t+'」')}
+    else{delArm=w.id;renderWorksAdmin()}
+  }
+});
+OV.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='nw-file'){readImage(t.files&&t.files[0],function(src){NEW.src=src;var er=$('#nw-err');er.textContent=src?'':'这个文件不是能用的图片，请换一张。';er.hidden=!!src;renderWorksAdmin()});return}
+  var card=t.closest('[data-w]'), w=card?workById(card.getAttribute('data-w')):null; if(!w)return;
+  if(t.hasAttribute('data-w-title')){var v=t.value.trim();if(!v){t.value=w.t;return}w.t=v;refreshWorks('已保存')}
+  else if(t.hasAttribute('data-w-mat')){w.m=t.value;refreshWorks('已保存')}
+  else if(t.hasAttribute('data-w-show')){w.hidden=!t.checked;refreshWorks(w.hidden?'已从作品页隐藏':'已在作品页显示')}
+});
+
+/* ---------- 路由 ---------- */
+var VIEWS=['order','grad','gallery','cart','orders','owner'];
+function route(){
+  var v=(location.hash||'').replace('#',''); if(VIEWS.indexOf(v)<0)v='gallery';
+  VIEWS.forEach(function(n){$('#view-'+n).hidden=n!==v});
+  $$('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='cart')renderCart();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- 轮播 ---------- */
+function initCarousel(id,slides,interval){
+  var root=$('#'+id); if(!root||!slides||!slides.length)return;
+  var idx=0, timer;
+  root.innerHTML='<div class="car-frame"><div class="car-track">'+slides.map(function(s){
+    return '<div class="car-slide" style="background-image:url(\''+esc(s.img)+'\')"></div>';
+  }).join('')+'</div>'+
+    (slides.length>1?'<button type="button" class="car-arrow prev" aria-label="上一张">‹</button><button type="button" class="car-arrow next" aria-label="下一张">›</button>':'')+
+    '</div>'+
+    '<div class="car-dots">'+slides.map(function(_,i){return '<button type="button" class="car-dot'+(i===0?' on':'')+'" data-dot="'+i+'"></button>'}).join('')+'</div>'+
+    '<div class="car-caption"></div>';
+  var track=root.querySelector('.car-track'), dots=root.querySelectorAll('.car-dot'), slideEls=root.querySelectorAll('.car-slide'), cap=root.querySelector('.car-caption');
+  var prevBtn=root.querySelector('.car-arrow.prev'), nextBtn=root.querySelector('.car-arrow.next');
+  function navigateSlide(s){
+    var cur=(location.hash||'').replace('#','');
+    if(s.href&&s.href!==cur)location.hash=s.href;
+    if(s.anchor){setTimeout(function(){var el=document.getElementById(s.anchor);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},s.href&&s.href!==cur?60:0)}
+  }
+  function renderCaption(i){
+    var s=slides[i], h='';
+    if(s.desc)h+='<p>'+esc(s.desc)+'</p>';
+    if(s.cta)h+='<button type="button" class="btn sm ghost" data-car-cta>'+esc(s.cta)+'</button>';
+    cap.innerHTML=h;
+    var b=cap.querySelector('[data-car-cta]'); if(b)b.addEventListener('click',function(){navigateSlide(s)});
+  }
+  function go(i){
+    idx=(i+slides.length)%slides.length;
+    track.style.transform='translateX(-'+(idx*100)+'%)';
+    dots.forEach(function(d,j){d.classList.toggle('on',j===idx)});
+    renderCaption(idx);
+  }
+  function start(){stop();timer=setInterval(function(){go(idx+1)},interval||5000)}
+  function stop(){clearInterval(timer)}
+  dots.forEach(function(d){d.addEventListener('click',function(){go(+d.getAttribute('data-dot'));start()})});
+  if(prevBtn)prevBtn.addEventListener('click',function(e){e.stopPropagation();go(idx-1);start()});
+  if(nextBtn)nextBtn.addEventListener('click',function(e){e.stopPropagation();go(idx+1);start()});
+  slideEls.forEach(function(el,i){el.addEventListener('click',function(){navigateSlide(slides[i])})});
+  var sx=null, dx=0, dragging=false;
+  function dragStart(x){sx=x;dx=0;dragging=true;stop()}
+  function dragMove(x){if(sx==null)return;dx=x-sx}
+  function dragEnd(){
+    if(dragging&&Math.abs(dx)>36)go(dx<0?idx+1:idx-1);
+    sx=null;dx=0;dragging=false;start();
+  }
+  root.addEventListener('touchstart',function(e){dragStart(e.touches[0].clientX)},{passive:true});
+  root.addEventListener('touchmove',function(e){dragMove(e.touches[0].clientX)},{passive:true});
+  root.addEventListener('touchend',dragEnd);
+  track.addEventListener('mousedown',function(e){dragStart(e.clientX);e.preventDefault()});
+  window.addEventListener('mousemove',function(e){if(dragging)dragMove(e.clientX)});
+  window.addEventListener('mouseup',function(){if(dragging)dragEnd()});
+  root.addEventListener('mouseenter',stop);
+  root.addEventListener('mouseleave',function(){if(!dragging)start()});
+  go(0);start();
+}
+initCarousel('hero-carousel',[
+  {img:'img/brand-poster.jpg',desc:'圣路易斯本地花艺工作室 · 近 WashU，鲜花设计与定制礼赠',cta:'去看作品',href:'gallery'},
+  {img:'img/banner_green.jpg',desc:'野心，是另一种盛开的方式',cta:'看这个系列',href:'grad',anchor:'coll-green'},
+  {img:'img/banner_blue.jpg',desc:'心有所向，自有远方',cta:'看这个系列',href:'grad',anchor:'coll-blue'},
+  {img:'img/banner_pink.jpg',desc:'因相遇而美好，因陪伴而盛放',cta:'看这个系列',href:'grad',anchor:'coll-pink'}
+],5000);
+initCarousel('grad-carousel',[
+  {img:'img/banner_green.jpg',desc:'野心，是另一种盛开的方式',cta:'看这个系列',anchor:'coll-green'},
+  {img:'img/banner_blue.jpg',desc:'心有所向，自有远方',cta:'看这个系列',anchor:'coll-blue'},
+  {img:'img/banner_pink.jpg',desc:'因相遇而美好，因陪伴而盛放',cta:'看这个系列',anchor:'coll-pink'}
+],4500);
+
+renderStep1();update();renderGrad();renderGallery();renderSeries();renderGradPicks();renderOwner();renderMine();renderWorksAdmin();renderCart();updateCartBadge();route();
+})();
+</script>
