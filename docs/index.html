@@ -260,7 +260,6 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <a href="#grad" data-nav="grad">毕业季</a>
     <a href="#gallery" data-nav="gallery">作品</a>
     <a href="#orders" data-nav="orders">查订单</a>
-    <a href="#owner" data-nav="owner">店主后台</a>
     <a href="#cart" data-nav="cart" class="cart-link">🛒 购物车<span class="cart-badge" id="cart-badge" hidden>0</span></a>
   </nav>
 </div></header>
@@ -280,7 +279,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <b>怎么看这个演示</b>
     <ol>
       <li>在这一页像顾客一样走一遍下单。</li>
-      <li>点上面的「店主后台」，看店主会收到什么、要点什么。</li>
+      <li>在地址栏加上 <code>#owner</code> 打开店主后台，看店主会收到什么、要点什么（这个入口客户看不到，是单独给店主用的）。</li>
       <li>回到「查订单」，看顾客那边收到的回复。</li>
     </ol>
   </div>
@@ -963,7 +962,7 @@ function renderMine(){
   if(!mine.length){el.innerHTML='<div class="empty-state">这次演示里你还没有下过单。<br><a class="btn" href="#order">去下一单</a></div>';return}
   el.innerHTML=mine.map(function(o){
     var a='', msg='';
-    if(o.status==='await_owner')msg='店主正在看你的参考图，回复后这里会出现付款按钮。演示里可以去「店主后台」自己点一下。';
+    if(o.status==='await_owner')msg='店主正在看你的参考图，回复后这里会出现付款按钮。演示里可以打开 #owner 自己点一下。';
     if(o.status==='await_pay'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="pay-card" data-no="'+o.no+'">刷卡付款 $'+o.total+'（演示）</button><button type="button" class="btn sm ghost" data-act="pay-zelle" data-no="'+o.no+'">我已用 Zelle 转账</button>'}
     if(o.status==='declined'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="to-free" data-no="'+o.no+'">改成花艺师发挥</button><button type="button" class="btn sm ghost" data-act="cancel" data-no="'+o.no+'">取消订单</button>'}
     if(o.status==='await_zelle')msg='转账时请备注订单号 '+o.no+'，店主收到后会确认。';
@@ -1002,7 +1001,7 @@ function submit(){
   var box=$('#done');
   var head=no?'已提交给店主':(o.status==='paid'?'订单成立':'订单已提交');
   var txt=no?'店主会看你的参考图并回复能不能做。回复后你会收到短信，里面有付款链接。':(o.status==='paid'?'付款成功（演示）。确认短信会发到 '+esc(o.cphone)+'。':'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。');
-  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#owner">去店主后台看这张单</a><a class="btn ghost" href="#orders">查订单</a><button type="button" class="btn ghost" id="again">再订一单</button></div>';
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#orders">查订单</a><button type="button" class="btn ghost" id="again">再订一单</button></div>';
   form.hidden=true; box.hidden=false;
   renderOwner();renderMine();
   window.scrollTo(0,0);
@@ -1033,7 +1032,7 @@ function submitCartOrder(){
   var box=$('#cart-done');
   var head=o.status==='paid'?'订单成立':'订单已提交';
   var txt=o.status==='paid'?'付款成功（演示）。确认短信会发到 '+esc(o.cphone)+'。':'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。';
-  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#owner">去店主后台看这张单</a><a class="btn ghost" href="#orders">查订单</a></div>';
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#orders">查订单</a></div>';
   $('#cart-list').hidden=true;$('#cart-summary').hidden=true;$('#cart-form-wrap').hidden=true;box.hidden=false;
   CART=[];saveCart();updateCartBadge();
   renderOwner();renderMine();
