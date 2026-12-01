@@ -569,7 +569,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 <!-- ============ 店主后台 ============ -->
 <section id="view-owner" hidden>
   <h1 class="h"><span>店主后台</span></h1>
-  <p class="lead">正式上线后这一页要登录，只有店主能看。带“示例”的是演示用的假订单。新订单的通知邮件会发到 <b>xiaokangkang2005@qq.com</b>（需要先在 EmailJS 配好才会真的发出去）。</p>
+  <p class="lead">正式上线后这一页要登录，只有店主能看。带“示例”的是演示用的假订单。新订单的通知邮件会实时发到 <b>xiaokangkang2005@qq.com</b>。</p>
   <div class="subtabs">
     <button type="button" class="chip" data-otab="orders" aria-pressed="true">订单</button>
     <button type="button" class="chip" data-otab="works" aria-pressed="false">作品管理</button>
@@ -624,17 +624,16 @@ function addDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+
 function fmt(s){if(!s)return '';var p=s.split('-').map(Number);var dt=new Date(p[0],p[1]-1,p[2]);return p[1]+'月'+p[2]+'日 周'+'日一二三四五六'[dt.getDay()]}
 
 /* ---------- 邮件通知（EmailJS，纯前端，免后端）----------
-   店主邮箱已填好；要真正发出邮件，去 emailjs.com 免费注册账号，建一个 Email Service
-   （可以直接连这个店主邮箱）和两个 Email Template（店主通知 / 顾客确认，模板里用
-   {{order_no}}、{{order_summary}}、{{to_email}}、{{to_name}} 这几个变量），
-   然后把下面四个 YOUR_... 换成你的 Public Key / Service ID / 两个 Template ID 即可，
-   不用改别的代码。没填之前这里什么都不会发，也不会报错。 */
+   已经接通 EmailJS：新订单会邮件通知店主（xiaokangkang2005@qq.com），
+   顾客填了邮箱的话也会收到一封确认邮件。发件账号是 Gmail（通过 EmailJS 的
+   OAuth 连接，没有密码存在这里）。免费版每月 200 封，演示阶段够用；
+   真正上线量大了可以在 emailjs.com 升级套餐。 */
 var OWNER_EMAIL='xiaokangkang2005@qq.com';
 var OWNER_PHONE='4258007503'; // 店主测试手机号，演示用；真正短信通知需要额外接一个短信服务
-var EMAILJS_PUBLIC_KEY='YOUR_PUBLIC_KEY';
-var EMAILJS_SERVICE_ID='YOUR_SERVICE_ID';
-var EMAILJS_TEMPLATE_OWNER='YOUR_OWNER_TEMPLATE_ID';
-var EMAILJS_TEMPLATE_CUSTOMER='YOUR_CUSTOMER_TEMPLATE_ID';
+var EMAILJS_PUBLIC_KEY='FxRfP_pCTy-HNmJWo';
+var EMAILJS_SERVICE_ID='service_eetl04h';
+var EMAILJS_TEMPLATE_OWNER='template_341pv2s';
+var EMAILJS_TEMPLATE_CUSTOMER='template_zmid9qm';
 function emailjsReady(){return typeof emailjs!=='undefined' && EMAILJS_PUBLIC_KEY.indexOf('YOUR_')!==0}
 if(emailjsReady()){try{emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}catch(e){}}
 function orderSummaryText(o){
