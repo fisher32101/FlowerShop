@@ -638,12 +638,34 @@ var EMAILJS_TEMPLATE_OWNER='template_341pv2s';
 var EMAILJS_TEMPLATE_CUSTOMER='template_zmid9qm';
 function emailjsReady(){return typeof emailjs!=='undefined' && EMAILJS_PUBLIC_KEY.indexOf('YOUR_')!==0}
 if(emailjsReady()){try{emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}catch(e){}}
+function nowStr(){var d=new Date();return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function orderSummaryText(o){
-  var items=o.cartItems?o.cartItems.map(function(it){return it.name+' x'+it.qty}).join('，'):((o.occasion||'')+' '+(o.style||'')+(o.size?' '+SIZE_NAMES[o.size]+'束':'')).trim();
-  var lines=['订单号：'+o.no,'内容：'+items,'日期：'+o.date+(o.slot?'（'+o.slot+'）':''),
-    '方式：'+(o.method==='delivery'?('配送 · 收花人 '+(o.rname||'')+' '+(o.rphone||'')+'，地址 '+(o.addr||'')):'到店自提'),
-    '订花人：'+(o.cname||'')+'，'+(o.cphone||''),'金额：$'+o.total,'状态：'+o.status];
-  return lines.join('\n');
+  var lines=[];
+  lines.push('订单号：'+o.no);
+  lines.push('下单时间：'+(o.createdAt||nowStr()));
+  if(o.cartItems){
+    lines.push('内容：');
+    o.cartItems.forEach(function(it){lines.push('  · '+it.name+(it.size?'（'+it.size+'）':'')+' × '+it.qty+' = $'+(it.price*it.qty))});
+  }else{
+    lines.push('款式：'+(o.style||'')+' · '+(MAT[o.material]||o.material||'')+(o.ecuador?'（厄瓜多尔玫瑰）':''));
+    if(o.size)lines.push('尺寸：'+(o.size==='c'?'按预算 $'+o.budget:(SIZE_NAMES[+o.size]||o.size)));
+    if(o.occasion)lines.push('场合：'+o.occasion);
+    if(o.colors&&o.colors.length)lines.push('颜色：'+o.colors.join('、'));
+    if(o.keywords)lines.push('顾客描述：“'+o.keywords+'”');
+    if(o.zodiac)lines.push('星座：'+o.zodiac);
+    if(o.likeId)lines.push('参考作品：照「'+workTitle(o.likeId)+'」');
+    if(o.refImg)lines.push('参考图：顾客上传了参考图（'+(o.refMode==='exact'?'要求和图一样':'花艺师可按感觉发挥')+'）');
+    if(o.specify&&o.specifyText)lines.push('指定花材：'+o.specifyText);
+  }
+  lines.push('日期：'+o.date+(o.slot?'（'+o.slot+'）':''));
+  lines.push('方式：'+(o.method==='delivery'?('配送 · 收花人 '+(o.rname||'')+'，电话 '+(o.rphone||'')+'，地址 '+(o.addr||'')+' '+(o.zip||'')):'到店自提'));
+  if(o.card)lines.push('卡片内容：'+o.card);
+  lines.push('订花人：'+(o.cname||'')+'，电话 '+(o.cphone||'')+(o.cwechat?'，微信 '+o.cwechat:''));
+  if(o.cemail)lines.push('订花人邮箱：'+o.cemail);
+  lines.push('金额：$'+o.total+(o.fee?'（含配送费 $'+o.fee+'）':''));
+  lines.push('付款：'+(o.pay==='card'?'已刷卡':o.pay==='zelle'?'Zelle（待店主确认收款）':'（等店主确认款式后再付款）'));
+  lines.push('状态：'+(STATUS[o.status]?STATUS[o.status][0]:(o.status||'')));
+  return lines.map(esc).join('\n');
 }
 function sendOrderEmails(o){
   if(!emailjsReady())return;
@@ -1018,7 +1040,7 @@ function act(a,no){
 
 function submit(){
   var o=JSON.parse(JSON.stringify(D));
-  o.no='LR-'+(nextNo++); o.base=basePrice(D); o.fee=shipFee(D); o.total=total(D);
+  o.no='LR-'+(nextNo++); o.base=basePrice(D); o.fee=shipFee(D); o.total=total(D); o.createdAt=nowStr();
   var no=needsOwner(D);
   o.status=no?'await_owner':(D.pay==='card'?'paid':'await_zelle'); if(no)o.pay='';
   ORDERS.push(o);
@@ -1052,7 +1074,7 @@ function submitCartOrder(){
     date:$('#cc-date').value||addDays(0), slot:$('#cc-slot').value,
     method:method, rname:$('#cc-rname').value, rphone:$('#cc-rphone').value, addr:$('#cc-addr').value, zip:'',
     card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value, cemail:$('#cc-cemail').value,
-    pay:pay, status:pay==='card'?'paid':'await_zelle'
+    pay:pay, status:pay==='card'?'paid':'await_zelle', createdAt:nowStr()
   };
   ORDERS.push(o);
   sendOrderEmails(o);
