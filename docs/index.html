@@ -1,4 +1,4 @@
-<title>La Rose 订花演示</title>
+<title>La Rose Boutique 订花</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -28,8 +28,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.demo-strip{background:var(--ink);color:var(--card);font-size:13px;line-height:1.5}
-.demo-strip .wrap{padding-block:8px}
 .tbd{display:inline-block;background:var(--tbd-bg);color:var(--tbd);font-size:12px;line-height:1.5;padding:0 6px;border-radius:4px;font-weight:500;white-space:nowrap}
 
 .top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding-block:20px 12px}
@@ -263,8 +261,6 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 @media (prefers-reduced-motion:no-preference){.opt,.chip,.btn{transition:background-color .15s,border-color .15s}}
 </style>
 
-<div class="demo-strip"><div class="wrap" data-i18n="demoStrip">演示样板：给 La Rose Boutique 确认流程用，不会真的下单或扣款。标着 <span class="tbd" data-i18n="tbd">待定</span> 的地方是等店主补充的信息。</div></div>
-
 <header class="top"><div class="wrap">
   <div class="brand"><span class="brand-name">La Rose Boutique</span><span class="brand-sub">"Bloom in Brilliance" · <span data-i18n="brandSub">订花</span></span></div>
   <nav class="nav" aria-label="页面">
@@ -358,7 +354,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
               <label class="opt"><input type="radio" name="style" id="f-style-3" value="立式花篮"><b data-i18n="styleBasket">立式花篮</b><small data-i18n="styleBasketHint">开业、庆典 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
               <label class="opt"><input type="radio" name="style" id="f-style-4" value="永生花"><b data-i18n="styleEverlasting">永生花</b><small data-i18n="styleEverlastingHint">可以长期保存 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
             </div>
-            <p class="note warn" id="style-note" hidden data-i18n="s2StyleNote">这个款式的价格还没定，演示里暂时按花束的价格计算。</p>
+            <p class="note warn" id="style-note" hidden data-i18n="s2StyleNote">这个款式的价格还没最终定，目前暂时按花束的价格计算。</p>
           </div>
 
           <div class="block" id="std-material">
@@ -580,14 +576,14 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 <!-- ============ 查订单 ============ -->
 <section id="view-orders" hidden>
   <h1 class="h"><span data-i18n="ordersTitle">我的订单</span></h1>
-  <p class="lead" data-i18n="ordersLead">正式上线后，顾客用订单号加手机号查单。演示里直接列出你刚才下的单。</p>
+  <p class="lead" data-i18n="ordersLead">这里列出你这次访问里下的订单；确认邮件里也有完整的订单号和详情，可以随时核对。</p>
   <div id="my-orders" class="group"></div>
 </section>
 
 <!-- ============ 店主后台 ============ -->
 <section id="view-owner" hidden>
   <h1 class="h"><span>店主后台</span></h1>
-  <p class="lead">正式上线后这一页要登录，只有店主能看。带“示例”的是演示用的假订单。新订单的通知邮件会实时发到 <b>xiaokangkang2005@qq.com</b>。</p>
+  <p class="lead">新订单的通知邮件会实时发到 <b>xiaokangkang2005@qq.com</b>。这一页目前还没有加登录保护，知道网址的人都能打开，请先只把这个链接给店主自己用。</p>
   <div class="subtabs">
     <button type="button" class="chip" data-otab="orders" aria-pressed="true">订单</button>
     <button type="button" class="chip" data-otab="works" aria-pressed="false">作品管理</button>
@@ -620,14 +616,14 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
       <h3 id="w-count"></h3>
       <p class="hint" style="margin-bottom:10px">点场合或色系就能改标签，改完马上生效。标错的（比如应该是毕业却标成了生日）直接点掉、再点对的。</p>
       <div id="w-list"></div>
-      <button type="button" class="link" id="w-reset">恢复成最初的示例作品</button>
+      <button type="button" class="link" id="w-reset">恢复成最初的默认作品</button>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer><div class="wrap">这是流程演示，照片来自店里的作品。价格依据《订花指南》：纯玫瑰 $98 / 128 / 158 / 188，多花材 $128 / 168 / 198 / 228；满 $168、店铺 15 分钟车程内免费配送。鲜花制作完成后不支持退换，质量问题请收到后立即联系店主。</div></footer>
+<footer><div class="wrap">照片来自店里的作品。价格依据《订花指南》：纯玫瑰 $98 / 128 / 158 / 188，多花材 $128 / 168 / 198 / 228；满 $168、店铺 15 分钟车程内免费配送。鲜花制作完成后不支持退换，质量问题请收到后立即联系店主。</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -645,7 +641,6 @@ function fmt(s){if(!s)return '';var p=s.split('-').map(Number);var dt=new Date(p
 var LKEY='lr-demo-lang';
 var LANG=(function(){try{return localStorage.getItem(LKEY)==='en'?'en':'zh'}catch(e){return 'zh'}})();
 var I18N={
-  demoStrip:{zh:'演示样板：给 La Rose Boutique 确认流程用，不会真的下单或扣款。标着 <span class="tbd" data-i18n="tbd">待定</span> 的地方是等店主补充的信息。',en:'Demo preview for La Rose Boutique — no real orders or charges happen here. Spots marked <span class="tbd" data-i18n="tbd">TBD</span> are waiting on details from the shop owner.'},
   tbd:{zh:'待定',en:'TBD'},
   brandSub:{zh:'订花',en:'Order Flowers'},
   navOrder:{zh:'下单',en:'Order'},
@@ -690,7 +685,7 @@ var I18N={
   styleEverlasting:{zh:'永生花',en:'Preserved flowers'},
   styleEverlastingHint:{zh:'可以长期保存 <span class="tbd" data-i18n="priceTbd">价格待定</span>',en:'Keeps for a long time <span class="tbd" data-i18n="priceTbd">price TBD</span>'},
   priceTbd:{zh:'价格待定',en:'price TBD'},
-  s2StyleNote:{zh:'这个款式的价格还没定，演示里暂时按花束的价格计算。',en:'Pricing for this style isn’t set yet — this demo uses bouquet pricing for now.'},
+  s2StyleNote:{zh:'这个款式的价格还没最终定，目前暂时按花束的价格计算。',en:'Pricing for this style isn’t finalized yet — it’s calculated using bouquet pricing for now.'},
   s2MaterialTitle:{zh:'花材',en:'Flowers'},
   materialRose:{zh:'纯玫瑰',en:'Roses only'},
   materialRoseHint:{zh:'整束只用玫瑰，$98 起',en:'All-rose bouquet, from $98'},
@@ -772,7 +767,7 @@ var I18N={
   cartPayZelleHint:{zh:'转账时备注姓名和订单号，店主确认收款',en:'Note your name and order number when sending; owner confirms receipt'},
   cartSubmit:{zh:'确认下单',en:'Confirm order'},
   ordersTitle:{zh:'我的订单',en:'My Orders'},
-  ordersLead:{zh:'正式上线后，顾客用订单号加手机号查单。演示里直接列出你刚才下的单。',en:'Once live, customers look up orders with their order number and phone. This demo just lists what you’ve ordered.'},
+  ordersLead:{zh:'这里列出你这次访问里下的订单；确认邮件里也有完整的订单号和详情，可以随时核对。',en:'This lists orders you’ve placed during this visit; your confirmation email also has the full order number and details to check anytime.'},
   errS1:{zh:'场合、颜色、关键词、参考图，至少填一样。',en:'Please fill in at least one: occasion, colors, keywords, or a reference photo.'},
   errMaterial:{zh:'请选花材：纯玫瑰还是多花材。',en:'Please choose flowers: roses only or mixed.'},
   errSize:{zh:'请选一个尺寸。',en:'Please choose a size.'},
@@ -794,7 +789,7 @@ var I18N={
   cutoffTbd:{zh:'截单时间待定',en:'cutoff TBD'},
   snNoPrice:{zh:'选好尺寸和花材后显示配送费。',en:'The delivery fee shows once you pick a size and flowers.'},
   snFree:{zh:'订单满 ${amt}，店铺 15 分钟车程范围内免费配送。',en:'Free delivery within 15 minutes of the shop on orders of ${amt}+.'},
-  snEstimate:{zh:'低于 ${amt} 由第三方实时配送平台配送，费用按距离现算，演示里按约 ${fee} 估算',en:'Under ${amt}, a third-party courier delivers at live, distance-based rates — this demo estimates about ${fee}'},
+  snEstimate:{zh:'低于 ${amt} 由第三方实时配送平台配送，费用按距离现算，这里仅按约 ${fee} 做参考估算',en:'Under ${amt}, a third-party courier delivers at live, distance-based rates — shown here is just a rough estimate of about ${fee}'},
   snEstimateTbd:{zh:'以实际下单时为准',en:'actual fee confirmed at order time'},
   colorSeries:{zh:'色系',en:' tones'},
   rowLike:{zh:'照「{title}」',en:'Like "{title}"'},
@@ -834,9 +829,9 @@ var I18N={
   headSubmitted:{zh:'订单已提交',en:'Order submitted'},
   emailNoteSent:{zh:'确认邮件已发到 {email}。',en:'A confirmation email has been sent to {email}.'},
   doneAwaitOwner:{zh:'店主会看你的参考图并回复能不能做，回复后这里会出现付款信息。',en:'The owner will review your reference photo and reply whether it’s possible — payment info will appear here once she does.'},
-  noOrdersYet:{zh:'这次演示里你还没有下过单。',en:'You haven’t placed an order in this demo yet.'},
+  noOrdersYet:{zh:'你还没有下过单。',en:'You haven’t placed an order yet.'},
   goOrder:{zh:'去下一单',en:'Place an order'},
-  msgAwaitOwner:{zh:'店主正在看你的参考图，回复后这里会出现付款按钮。演示里可以打开 #owner 自己点一下。',en:'The owner is reviewing your reference photo — a payment button will appear once she replies. In this demo you can open #owner to try it yourself.'},
+  msgAwaitOwner:{zh:'店主正在看你的参考图，回复后这里会出现付款按钮。',en:'The owner is reviewing your reference photo — a payment button will appear once she replies.'},
   msgOwnerReplied:{zh:'店主回复：{note}',en:'Owner replied: {note}'},
   payRmbShort:{zh:'RMB 支付（微信/支付宝）',en:'RMB payment (WeChat/Alipay)'},
   chooseZelle:{zh:'我选 Zelle 转账',en:'I’ll pay with Zelle'},
@@ -882,10 +877,9 @@ function setLang(l){
 /* ---------- 邮件通知（EmailJS，纯前端，免后端）----------
    已经接通 EmailJS：新订单会邮件通知店主（xiaokangkang2005@qq.com），
    顾客填了邮箱的话也会收到一封确认邮件。发件账号是 Gmail（通过 EmailJS 的
-   OAuth 连接，没有密码存在这里）。免费版每月 200 封，演示阶段够用；
-   真正上线量大了可以在 emailjs.com 升级套餐。 */
+   OAuth 连接，没有密码存在这里）。免费版每月 200 封，目前流量够用；
+   量大了可以在 emailjs.com 升级套餐。 */
 var OWNER_EMAIL='xiaokangkang2005@qq.com';
-var OWNER_PHONE='4258007503'; // 店主测试手机号，演示用；真正短信通知需要额外接一个短信服务
 var EMAILJS_PUBLIC_KEY='FxRfP_pCTy-HNmJWo';
 var EMAILJS_SERVICE_ID='service_eetl04h';
 var EMAILJS_TEMPLATE_OWNER='template_341pv2s';
@@ -956,7 +950,7 @@ function sendOrderEmails(o){
   }
 }
 
-/* ---------- 规则（来自订花指南；标“待定”的是演示用的临时值） ---------- */
+/* ---------- 规则（来自订花指南；标“待定”的是等店主确认的真实信息） ---------- */
 var PRICES={rose:[98,128,158,188],mix:[128,168,198,228]};
 var SIZE_NAMES=['小','中','大','巨型'];
 var ECUADOR=20, FREE_SHIP_FROM=168, SHIP_RADIUS_MIN=15, CUTOFF_HOUR=14 /* 待定 */, LEAD_DAYS=3, MIN_BUDGET=230;
@@ -1043,7 +1037,7 @@ function basePrice(d){
   if(d.size===''||!d.material)return null;
   return PRICES[d.material][+d.size]+(d.material==='rose'&&d.ecuador?ECUADOR:0);
 }
-var SHIP_FEE_EST=12; /* 演示用的估算值，实际由第三方实时配送平台按距离计价 */
+var SHIP_FEE_EST=12; /* 仅供页面上的参考估算，实际配送费由第三方实时配送平台按距离计价 */
 function shipFee(d){var b=basePrice(d);if(d.method!=='delivery'||b==null)return 0;return b>=FREE_SHIP_FROM?0:SHIP_FEE_EST}
 function total(d){var b=basePrice(d);return b==null?null:b+shipFee(d)}
 function needsOwner(d){return !!d.refImg&&d.refMode==='exact'}
@@ -1218,11 +1212,7 @@ function renderCart(){
   }).join('');
   sum.innerHTML='<div class="block"><div><b>合计</b>　$'+cartTotal()+'</div><button type="button" class="btn" id="cart-go">去结算</button></div>';
 }
-var ORDERS=[
- {no:'LR-1041',sample:true,status:'paid',occasion:'生日',colors:['蓝','白'],keywords:'清新，不要太满',style:'花束',material:'mix',size:'1',base:168,fee:0,total:168,date:addDays(0),slot:'下午 12–4 点',method:'delivery',rname:'示例收花人',rphone:'555-0142',addr:'示例地址 100 号',zip:'00000',card:'生日快乐，天天开心！',cname:'示例顾客 A',cphone:'555-0118',pay:'rmb'},
- {no:'LR-1042',sample:true,status:'await_zelle',occasion:'纪念日',colors:['粉'],keywords:'',style:'花束',material:'rose',size:'2',base:158,fee:0,total:158,date:addDays(1),slot:'傍晚 4–7 点',method:'pickup',card:'',cname:'示例顾客 B',cphone:'555-0163',pay:'zelle'},
- {no:'LR-1043',sample:true,status:'await_owner',occasion:'毕业',colors:['粉','蓝'],keywords:'和图里一样的粉蓝配色',refImg:'img/b12.jpg',refMode:'exact',style:'花束',material:'mix',size:'1',base:168,fee:0,total:168,date:addDays(4),slot:'上午 10–12 点',method:'pickup',card:'毕业快乐！',cname:'示例顾客 C',cphone:'555-0177',pay:''}
-];
+var ORDERS=[];
 var nextNo=1044;
 function byNo(no){return ORDERS.filter(function(o){return o.no===no})[0]}
 function pill(o){var s=STATUS[o.status];return '<span class="pill '+s[1]+'">'+s[0]+'</span>'}
@@ -1552,7 +1542,7 @@ OV.addEventListener('click',function(e){
   if(b.hasAttribute('data-nw-occ')){tog(NEW.occ,b.getAttribute('data-nw-occ'));renderWorksAdmin();return}
   if(b.hasAttribute('data-nw-color')){tog(NEW.colors,b.getAttribute('data-nw-color'));renderWorksAdmin();return}
   if(b.id==='nw-add'){addWork();return}
-  if(b.id==='w-reset'){WORKS=JSON.parse(DEFAULT_WORKS);normWorks();delArm='';refreshWorks('已恢复成最初的示例作品');return}
+  if(b.id==='w-reset'){WORKS=JSON.parse(DEFAULT_WORKS);normWorks();delArm='';refreshWorks('已恢复成最初的默认作品');return}
   var card=b.closest('[data-w]'), w=card?workById(card.getAttribute('data-w')):null; if(!w)return;
   if(b.hasAttribute('data-w-occ')){tog(w.occ,b.getAttribute('data-w-occ'));delArm='';refreshWorks('已保存');return}
   if(b.hasAttribute('data-w-color')){tog(w.colors,b.getAttribute('data-w-color'));delArm='';refreshWorks('已保存');return}
