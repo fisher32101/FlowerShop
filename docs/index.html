@@ -108,6 +108,15 @@ main{padding-block:8px 48px}
 .err{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:8px 12px;margin-top:14px;font-size:14px}
 .note{background:var(--sel);border-radius:8px;padding:8px 12px;font-size:14px}
 .note.warn{background:var(--warn-bg);color:var(--warn)}
+.pay-note{background:var(--sel);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:14px}
+.pay-note b{display:block;margin-bottom:2px}
+.pay-qr{margin-top:12px;text-align:center}
+.pay-qr img{width:170px;max-width:60%;border-radius:10px;border:1px solid var(--line)}
+.pay-qr.two{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pay-qr.two>div{text-align:center}
+.owner-contact{background:var(--sel);border-radius:8px;padding:12px 14px;margin-top:12px;font-size:14px}
+.owner-contact b{display:block;margin-bottom:6px}
+.pay-qr-single{width:140px;border-radius:10px;border:1px solid var(--line);display:block;margin:8px 0}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -384,7 +393,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
             <div class="row2">
               <label class="fld"><span>日期</span><input type="date" name="date" id="f-date"></label>
               <label class="fld"><span>时段 <span class="tbd">时段待定</span></span>
-                <select name="slot" id="f-slot"><option value="">请选择</option><option>上午 10–12 点</option><option>下午 12–4 点</option><option>傍晚 4–7 点</option></select>
+                <select name="slot" id="f-slot"><option value="">请选择</option><option>上午 8–10 点</option><option>上午 10–12 点</option><option>下午 12–4 点</option><option>傍晚 4–7 点</option><option>晚上 7–10 点</option></select>
               </label>
             </div>
             <p class="note" id="date-note"></p>
@@ -442,8 +451,8 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
           <div class="block" id="pay-block">
             <h3>付款方式</h3>
             <div class="opts c2">
-              <label class="opt"><input type="radio" name="pay" id="f-pay-card" value="card" checked><b>信用卡 / Apple Pay</b><small>付完订单自动成立。演示里不会让你填卡号。</small></label>
-              <label class="opt"><input type="radio" name="pay" id="f-pay-zelle" value="zelle"><b>Zelle</b><small>转账时备注订单号，店主收到后确认。</small></label>
+              <label class="opt"><input type="radio" name="pay" id="f-pay-rmb" value="rmb" checked><b>RMB 支付（微信 / 支付宝）</b><small>扫码转账，备注姓名和订单号，店主确认收款后订单成立。</small></label>
+              <label class="opt"><input type="radio" name="pay" id="f-pay-zelle" value="zelle"><b>Zelle</b><small>转账时备注姓名和订单号，店主收到后确认。</small></label>
             </div>
           </div>
           <p class="note warn" id="owner-first" hidden>你选了“必须和图一样”。这张单先发给店主看图确认，现在不用付款；店主回复后你会收到付款链接。</p>
@@ -512,6 +521,10 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     </div>
     <a href="#order" class="btn">开始自己描述 →</a>
   </div>
+
+  <div class="about-us" style="margin-top:28px">
+    <img src="img/about_services.jpg" alt="关于 La Rose Boutique：礼卡定制、艺术包装、专人配送、售后保障" style="width:100%;border-radius:14px;display:block">
+  </div>
 </section>
 
 <!-- ============ 购物车 ============ -->
@@ -526,9 +539,11 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
       <label class="fld"><span>日期</span><input type="date" id="cc-date"></label>
       <label class="fld"><span>时段</span>
         <select id="cc-slot">
+          <option>上午 8–10 点</option>
           <option>上午 10–12 点</option>
           <option>下午 12–4 点</option>
           <option>傍晚 4–7 点</option>
+          <option>晚上 7–10 点</option>
         </select>
       </label>
       <div class="opts c2">
@@ -551,8 +566,8 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <div class="block">
       <h3>付款</h3>
       <div class="opts c2">
-        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-card" value="card" checked><b>刷卡 / Apple Pay</b><small>演示里点了就当付款成功</small></label>
-        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-zelle" value="zelle"><b>Zelle</b><small>转账后店主确认收款</small></label>
+        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-rmb" value="rmb" checked><b>RMB 支付（微信 / 支付宝）</b><small>扫码转账，备注姓名和订单号，店主确认收款</small></label>
+        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-zelle" value="zelle"><b>Zelle</b><small>转账时备注姓名和订单号，店主确认收款</small></label>
       </div>
     </div>
     <button type="button" class="btn" id="cc-submit">确认下单</button>
@@ -663,7 +678,7 @@ function orderSummaryText(o){
   lines.push('订花人：'+(o.cname||'')+'，电话 '+(o.cphone||'')+(o.cwechat?'，微信 '+o.cwechat:''));
   if(o.cemail)lines.push('订花人邮箱：'+o.cemail);
   lines.push('金额：$'+o.total+(o.fee?'（含配送费 $'+o.fee+'）':''));
-  lines.push('付款：'+(o.pay==='card'?'已刷卡':o.pay==='zelle'?'Zelle（待店主确认收款）':'（等店主确认款式后再付款）'));
+  lines.push('付款：'+(o.pay==='rmb'?'RMB 支付（微信/支付宝，待确认）':o.pay==='zelle'?'Zelle（待店主确认收款）':'（等店主确认款式后再付款）'));
   lines.push('状态：'+(STATUS[o.status]?STATUS[o.status][0]:(o.status||'')));
   return lines.map(esc).join('\n');
 }
@@ -748,7 +763,7 @@ var MAT={rose:'纯玫瑰',mix:'多花材'};
 var STATUS={await_owner:['等店主确认','warn'],await_pay:['店主已回复，待付款','warn'],declined:['店主做不了','bad'],await_zelle:['待确认收款','warn'],paid:['已付款，待制作','ok'],made:['已做好','ok'],done:['已完成','mute'],cancelled:['已取消','mute']};
 
 /* ---------- 草稿 ---------- */
-function blank(){return {occasion:'',colors:[],likeId:'',keywords:'',zodiac:'',refImg:'',refMode:'swap',style:'花束',material:'',ecuador:false,specify:false,specifyText:'',size:'',budget:'',date:'',slot:'',method:'pickup',rname:'',rphone:'',addr:'',zip:'',damageAck:false,card:'',cname:'',cphone:'',cemail:'',cwechat:'',pay:'card',gradId:'',gradSizeIdx:0}}
+function blank(){return {occasion:'',colors:[],likeId:'',keywords:'',zodiac:'',refImg:'',refMode:'swap',style:'花束',material:'',ecuador:false,specify:false,specifyText:'',size:'',budget:'',date:'',slot:'',method:'pickup',rname:'',rphone:'',addr:'',zip:'',damageAck:false,card:'',cname:'',cphone:'',cemail:'',cwechat:'',pay:'rmb',gradId:'',gradSizeIdx:0}}
 function gradById(id){return GRAD_PRODUCTS.filter(function(g){return g.id===id})[0]}
 function pickGrad(id,sizeIdx){
   var g=gradById(id); if(!g)return;
@@ -867,7 +882,7 @@ function update(){
   $$('#steps li').forEach(function(li){var s=+li.getAttribute('data-s');li.className=s===cur?'on':(s<cur?'past':'')});
   $$('.step').forEach(function(s){s.hidden=+s.getAttribute('data-step')!==cur});
   $('#btn-back').hidden=cur===1;
-  $('#btn-next').textContent=cur<5?'下一步':(no?'提交给店主确认':(D.pay==='card'?'付款（演示）':'我已转账，提交订单'));
+  $('#btn-next').textContent=cur<5?'下一步':(no?'提交给店主确认':'我已转账，提交订单');
 }
 
 /* ---------- 校验 ---------- */
@@ -939,7 +954,7 @@ function renderCart(){
   sum.innerHTML='<div class="block"><div><b>合计</b>　$'+cartTotal()+'</div><button type="button" class="btn" id="cart-go">去结算</button></div>';
 }
 var ORDERS=[
- {no:'LR-1041',sample:true,status:'paid',occasion:'生日',colors:['蓝','白'],keywords:'清新，不要太满',style:'花束',material:'mix',size:'1',base:168,fee:0,total:168,date:addDays(0),slot:'下午 12–4 点',method:'delivery',rname:'示例收花人',rphone:'555-0142',addr:'示例地址 100 号',zip:'00000',card:'生日快乐，天天开心！',cname:'示例顾客 A',cphone:'555-0118',pay:'card'},
+ {no:'LR-1041',sample:true,status:'paid',occasion:'生日',colors:['蓝','白'],keywords:'清新，不要太满',style:'花束',material:'mix',size:'1',base:168,fee:0,total:168,date:addDays(0),slot:'下午 12–4 点',method:'delivery',rname:'示例收花人',rphone:'555-0142',addr:'示例地址 100 号',zip:'00000',card:'生日快乐，天天开心！',cname:'示例顾客 A',cphone:'555-0118',pay:'rmb'},
  {no:'LR-1042',sample:true,status:'await_zelle',occasion:'纪念日',colors:['粉'],keywords:'',style:'花束',material:'rose',size:'2',base:158,fee:0,total:158,date:addDays(1),slot:'傍晚 4–7 点',method:'pickup',card:'',cname:'示例顾客 B',cphone:'555-0163',pay:'zelle'},
  {no:'LR-1043',sample:true,status:'await_owner',occasion:'毕业',colors:['粉','蓝'],keywords:'和图里一样的粉蓝配色',refImg:'img/b12.jpg',refMode:'exact',style:'花束',material:'mix',size:'1',base:168,fee:0,total:168,date:addDays(4),slot:'上午 10–12 点',method:'pickup',card:'毕业快乐！',cname:'示例顾客 C',cphone:'555-0177',pay:''}
 ];
@@ -969,6 +984,33 @@ function orderBody(o){
 }
 function img(o){var src=o.refImg||(o.cartItems&&o.cartItems[0]&&o.cartItems[0].img);return src?'<img class="thumb" src="'+src+'" alt="'+(o.refImg?'顾客的参考图':'订单图片')+'">':''}
 
+/* ---------- 付款信息（RMB 微信/支付宝、Zelle 都是手动转账，店主确认收款后订单才成立） ---------- */
+var PAY_CONTACT_PHONE='816-517-7319';
+function payNoteHTML(o){
+  return '<div class="pay-note"><b>付款时请备注：'+esc(o.cname||'')+' · '+esc(o.no)+'</b>'+
+    '<div class="hint">预约时间：'+fmt(o.date)+'，'+esc(o.slot||'')+'</div></div>';
+}
+function paymentInfoHTML(o){
+  var h=payNoteHTML(o);
+  if(o.pay==='zelle'){
+    h+='<div class="pay-qr"><img src="img/pay_zelle.jpg" alt="Zelle 收款码"><div class="hint">Yifan Wang · '+PAY_CONTACT_PHONE+'</div></div>';
+  }else{
+    h+='<div class="pay-qr two"><div><img src="img/pay_wechat.jpg" alt="微信收款码"><div class="hint">微信支付</div></div>'+
+       '<div><img src="img/pay_alipay.jpg" alt="支付宝收款码"><div class="hint">支付宝</div></div></div>'+
+       '<p class="hint">微信或支付宝任选一个，按当前汇率支付对应人民币金额。</p>';
+  }
+  h+='<p class="hint">店主确认收款后订单成立。</p>';
+  return h;
+}
+function contactOwnerHTML(){
+  return '<div class="owner-contact"><b>下单后如何联系店主</b>'+
+    '<div class="hint">中国顾客可以扫下面的码加店主微信：</div>'+
+    '<img class="pay-qr-single" src="img/pay_wechat.jpg" alt="店主微信">'+
+    '<div class="hint">International customers can text the shop at '+PAY_CONTACT_PHONE+'.</div>'+
+    '<div class="hint">Instagram: <a href="https://instagram.com/larose_826" target="_blank" rel="noopener">@larose_826</a></div>'+
+    '<img class="pay-qr-single" src="img/instagram.jpg" alt="店主 Instagram"></div>';
+}
+
 function renderOwner(){
   var pend=ORDERS.filter(function(o){return o.status==='await_owner'});
   var zel=ORDERS.filter(function(o){return o.status==='await_zelle'});
@@ -990,11 +1032,11 @@ function renderOwner(){
     h+='<div class="group"><h3>'+g[0]+'</h3>';
     list.forEach(function(o){
       var a='';
-      if(o.status==='await_zelle')a='<button type="button" class="btn sm" data-act="zelle-ok" data-no="'+o.no+'">确认已收到 Zelle $'+o.total+'</button>';
+      if(o.status==='await_zelle')a='<button type="button" class="btn sm" data-act="pay-ok" data-no="'+o.no+'">确认已收到付款 $'+o.total+'</button>';
       if(o.status==='paid')a='<button type="button" class="btn sm" data-act="made" data-no="'+o.no+'">标记已做好</button>';
       if(o.status==='made')a='<button type="button" class="btn sm" data-act="done" data-no="'+o.no+'">'+(o.method==='delivery'?'标记已送达':'标记已取走')+'</button>';
       h+='<article class="ocard '+(o.refImg?'':'noimg')+'">'+img(o)+'<div class="body"><div class="head"><b>'+o.no+'</b>'+pill(o)+(o.sample?'<span class="pill mute">示例</span>':'')+'</div>'+orderBody(o)+
-        '<div class="hint">订花人：'+esc(o.cname)+'，'+esc(o.cphone)+(o.cwechat?'，微信 '+esc(o.cwechat):'')+(o.pay?' · '+(o.pay==='card'?'刷卡':'Zelle'):'')+'</div>'+
+        '<div class="hint">订花人：'+esc(o.cname)+'，'+esc(o.cphone)+(o.cwechat?'，微信 '+esc(o.cwechat):'')+(o.pay?' · '+(o.pay==='rmb'?'RMB（微信/支付宝）':'Zelle'):'')+'</div>'+
         (o.ownerNote?'<div class="hint">你的回复：'+esc(o.ownerNote)+'</div>':'')+(a?'<div class="acts">'+a+'</div>':'')+'</div></article>';
     });
     h+='</div>';
@@ -1009,9 +1051,9 @@ function renderMine(){
   el.innerHTML=mine.map(function(o){
     var a='', msg='';
     if(o.status==='await_owner')msg='店主正在看你的参考图，回复后这里会出现付款按钮。演示里可以打开 #owner 自己点一下。';
-    if(o.status==='await_pay'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="pay-card" data-no="'+o.no+'">刷卡付款 $'+o.total+'（演示）</button><button type="button" class="btn sm ghost" data-act="pay-zelle" data-no="'+o.no+'">我已用 Zelle 转账</button>'}
+    if(o.status==='await_pay'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="pay-rmb" data-no="'+o.no+'">RMB 支付（微信/支付宝）$'+o.total+'</button><button type="button" class="btn sm ghost" data-act="pay-zelle" data-no="'+o.no+'">我选 Zelle 转账</button>'}
     if(o.status==='declined'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="to-free" data-no="'+o.no+'">改成花艺师发挥</button><button type="button" class="btn sm ghost" data-act="cancel" data-no="'+o.no+'">取消订单</button>'}
-    if(o.status==='await_zelle')msg='转账时请备注订单号 '+o.no+'，店主收到后会确认。';
+    if(o.status==='await_zelle')msg=paymentInfoHTML(o)+contactOwnerHTML();
     if(o.status==='paid')msg='订单已成立，店主会在 '+fmt(o.date)+' 为你制作。';
     if(o.status==='made')msg=o.method==='delivery'?'花已做好，正在安排配送。':'花已做好，可以来取了。';
     if(o.status==='done')msg=o.method==='delivery'?'已送达。':'已取走。';
@@ -1028,10 +1070,10 @@ function act(a,no){
   if(a==='yes'){o.status='await_pay';o.ownerNote='能做。'+note;toast('已回复顾客：能做')}
   if(a==='swap'){o.status='await_pay';o.ownerNote='能做，但要换花材。'+(note||'会用相近的花材代替。');toast('已回复顾客：要换花材')}
   if(a==='no'){o.status='declined';o.ownerNote=note||'这款暂时做不了。';toast('已回复顾客：做不了')}
-  if(a==='zelle-ok'){o.status='paid';toast(no+' 已确认收款')}
+  if(a==='pay-ok'){o.status='paid';toast(no+' 已确认收款')}
   if(a==='made'){o.status='made';toast(no+' 已标记做好，顾客会收到提醒')}
   if(a==='done'){o.status='done';toast(no+' 已完成')}
-  if(a==='pay-card'){o.status='paid';o.pay='card';toast('付款成功（演示）')}
+  if(a==='pay-rmb'){o.status='await_zelle';o.pay='rmb';toast('已提交，等店主确认收款')}
   if(a==='pay-zelle'){o.status='await_zelle';o.pay='zelle';toast('已提交，等店主确认收款')}
   if(a==='to-free'){o.refMode='swap';o.status='await_pay';o.ownerNote='已改成花艺师按参考图的感觉发挥。';toast('已改成花艺师发挥')}
   if(a==='cancel'){o.status='cancelled';toast('订单已取消')}
@@ -1042,14 +1084,14 @@ function submit(){
   var o=JSON.parse(JSON.stringify(D));
   o.no='LR-'+(nextNo++); o.base=basePrice(D); o.fee=shipFee(D); o.total=total(D); o.createdAt=nowStr();
   var no=needsOwner(D);
-  o.status=no?'await_owner':(D.pay==='card'?'paid':'await_zelle'); if(no)o.pay='';
+  o.status=no?'await_owner':'await_zelle'; if(no)o.pay='';
   ORDERS.push(o);
   sendOrderEmails(o);
   var box=$('#done');
-  var head=no?'已提交给店主':(o.status==='paid'?'订单成立':'订单已提交');
+  var head=no?'已提交给店主':'订单已提交';
   var emailNote=o.cemail?'确认邮件已发到 '+esc(o.cemail)+'。':'';
-  var txt=no?'店主会看你的参考图并回复能不能做，回复后这里会出现付款按钮。'+emailNote:(o.status==='paid'?'付款成功（演示）。'+emailNote:'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。'+emailNote);
-  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#orders">查订单</a><button type="button" class="btn ghost" id="again">再订一单</button></div>';
+  var txt=no?'<p class="lead" style="margin-inline:auto">店主会看你的参考图并回复能不能做，回复后这里会出现付款信息。'+emailNote+'</p>':(emailNote?'<p class="lead" style="margin-inline:auto">'+emailNote+'</p>':'')+paymentInfoHTML(o)+contactOwnerHTML();
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p>'+txt+'<div class="acts"><a class="btn" href="#orders">查订单</a><button type="button" class="btn ghost" id="again">再订一单</button></div>';
   form.hidden=true; box.hidden=false;
   renderOwner();renderMine();
   window.scrollTo(0,0);
@@ -1064,7 +1106,7 @@ function reset(){
 function submitCartOrder(){
   if(!CART.length)return;
   var method=$('#cc-m-delivery').checked?'delivery':'pickup';
-  var pay=$('#cc-pay-zelle').checked?'zelle':'card';
+  var pay=$('#cc-pay-zelle').checked?'zelle':'rmb';
   var base=cartTotal();
   var fee=(method==='delivery'&&base<FREE_SHIP_FROM)?SHIP_FEE_EST:0;
   var o={
@@ -1074,15 +1116,15 @@ function submitCartOrder(){
     date:$('#cc-date').value||addDays(0), slot:$('#cc-slot').value,
     method:method, rname:$('#cc-rname').value, rphone:$('#cc-rphone').value, addr:$('#cc-addr').value, zip:'',
     card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value, cemail:$('#cc-cemail').value,
-    pay:pay, status:pay==='card'?'paid':'await_zelle', createdAt:nowStr()
+    pay:pay, status:'await_zelle', createdAt:nowStr()
   };
   ORDERS.push(o);
   sendOrderEmails(o);
   var box=$('#cart-done');
-  var head=o.status==='paid'?'订单成立':'订单已提交';
+  var head='订单已提交';
   var emailNote=o.cemail?'确认邮件已发到 '+esc(o.cemail)+'。':'';
-  var txt=o.status==='paid'?'付款成功（演示）。'+emailNote:'请用 Zelle 转 $'+o.total+' 给店主，备注订单号。店主确认收款后订单成立。'+emailNote;
-  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p><p class="lead" style="margin-inline:auto">'+txt+'</p><div class="acts"><a class="btn" href="#orders">查订单</a></div>';
+  var txt=(emailNote?'<p class="lead" style="margin-inline:auto">'+emailNote+'</p>':'')+paymentInfoHTML(o)+contactOwnerHTML();
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p>'+txt+'<div class="acts"><a class="btn" href="#orders">查订单</a></div>';
   $('#cart-list').hidden=true;$('#cart-summary').hidden=true;$('#cart-form-wrap').hidden=true;box.hidden=false;
   CART=[];saveCart();updateCartBadge();
   renderOwner();renderMine();
