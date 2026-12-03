@@ -587,7 +587,16 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 <!-- ============ 店主后台 ============ -->
 <section id="view-owner" hidden>
   <h1 class="h"><span>店主后台</span></h1>
-  <p class="lead">新订单的通知邮件会实时发到 <b>xiaokangkang2005@qq.com</b>。这一页目前还没有加登录保护，知道网址的人都能打开，请先只把这个链接给店主自己用。</p>
+  <div id="owner-gate">
+    <p class="lead">这一页只有店主能看，请输入密码。</p>
+    <div class="row2" style="max-width:360px">
+      <label class="fld"><span>密码</span><input type="password" id="owner-pass" autocomplete="current-password"></label>
+    </div>
+    <p class="err" id="owner-pass-err" hidden>密码不对，再试一次。</p>
+    <div><button type="button" class="btn" id="owner-pass-go">进入</button></div>
+  </div>
+  <div id="owner-content" hidden>
+  <p class="lead">新订单的通知邮件会实时发到 <b>xiaokangkang2005@qq.com</b>。</p>
   <div class="subtabs">
     <button type="button" class="chip" data-otab="orders" aria-pressed="true">订单</button>
     <button type="button" class="chip" data-otab="works" aria-pressed="false">作品管理</button>
@@ -622,6 +631,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
       <div id="w-list"></div>
       <button type="button" class="link" id="w-reset">恢复成最初的默认作品</button>
     </div>
+  </div>
   </div>
 </section>
 
@@ -913,6 +923,10 @@ function setLang(l){
    OAuth 连接，没有密码存在这里）。免费版每月 200 封，目前流量够用；
    量大了可以在 emailjs.com 升级套餐。 */
 var OWNER_EMAIL='xiaokangkang2005@qq.com';
+var OWNER_PASSWORD='CHANGE_ME'; /* 纯前端密码，只能挡住随便点进来的人，不是真正的账号系统 */
+var OWNER_UNLOCK_KEY='lr-owner-unlocked';
+function ownerUnlocked(){try{return localStorage.getItem(OWNER_UNLOCK_KEY)==='1'}catch(e){return false}}
+function ownerUnlock(){try{localStorage.setItem(OWNER_UNLOCK_KEY,'1')}catch(e){}}
 var EMAILJS_PUBLIC_KEY='FxRfP_pCTy-HNmJWo';
 var EMAILJS_SERVICE_ID='service_eetl04h';
 var EMAILJS_TEMPLATE_OWNER='template_341pv2s';
@@ -1675,9 +1689,23 @@ function route(){
   VIEWS.forEach(function(n){$('#view-'+n).hidden=n!==v});
   $$('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='cart')renderCart();
+  if(v==='owner')updateOwnerGate();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+function updateOwnerGate(){
+  var unlocked=ownerUnlocked();
+  $('#owner-gate').hidden=unlocked;
+  $('#owner-content').hidden=!unlocked;
+  if(unlocked)renderOwner();
+}
+function tryOwnerUnlock(){
+  var v=$('#owner-pass').value;
+  if(v===OWNER_PASSWORD){ownerUnlock();$('#owner-pass-err').hidden=true;$('#owner-pass').value='';updateOwnerGate()}
+  else{$('#owner-pass-err').hidden=false}
+}
+$('#owner-pass-go').addEventListener('click',tryOwnerUnlock);
+$('#owner-pass').addEventListener('keydown',function(e){if(e.key==='Enter')tryOwnerUnlock()});
 
 /* ---------- 轮播 ---------- */
 function initCarousel(id,slides,interval){
