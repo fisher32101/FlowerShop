@@ -890,6 +890,7 @@ var EMAILJS_PUBLIC_KEY='FxRfP_pCTy-HNmJWo';
 var EMAILJS_SERVICE_ID='service_eetl04h';
 var EMAILJS_TEMPLATE_OWNER='template_341pv2s';
 var EMAILJS_TEMPLATE_CUSTOMER='template_zmid9qm';
+var SITE_BASE='https://laroseboutique.us/';
 function emailjsReady(){return typeof emailjs!=='undefined' && EMAILJS_PUBLIC_KEY.indexOf('YOUR_')!==0}
 if(emailjsReady()){try{emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}catch(e){}}
 function nowStr(){var d=new Date();return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
@@ -921,12 +922,37 @@ function orderSummaryText(o){
   lines.push('状态：'+(STATUS[o.status]?STATUS[o.status][0]:(o.status||'')));
   return lines.map(esc).join('\n');
 }
+function absImgUrl(src){
+  if(!src)return '';
+  if(/^https?:\/\//.test(src))return src;
+  if(src.indexOf('data:')===0)return ''; // 顾客上传的参考图是本地 data URI，不挂到邮件里（没有公网地址、也怕太大发不出去）
+  return SITE_BASE+src.replace(/^\/+/,'');
+}
+function orderItemsHtml(o){
+  var items=[];
+  if(o.cartItems&&o.cartItems.length){
+    o.cartItems.forEach(function(it){if(it.img)items.push({src:it.img,name:it.name+(it.size?'（'+it.size+'）':'')})});
+  }else if(o.gradId){
+    var g=gradById(o.gradId);
+    if(g&&g.src)items.push({src:g.src,name:g.t});
+  }else if(o.likeId){
+    var w=workById(o.likeId);
+    if(w&&w.src)items.push({src:w.src,name:w.t});
+  }
+  var cells=items.map(function(i){
+    var u=absImgUrl(i.src); if(!u)return '';
+    return '<td style="padding:4px 10px 10px 0;text-align:center;vertical-align:top"><img src="'+esc(u)+'" alt="'+esc(i.name)+'" width="100" style="width:100px;height:100px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 6px;border:1px solid #eee"><div style="font-size:12px;color:#666;max-width:100px">'+esc(i.name)+'</div></td>';
+  }).filter(Boolean).join('');
+  if(!cells)return '';
+  return '<table role="presentation" style="border-collapse:collapse;margin:4px 0 12px"><tr>'+cells+'</tr></table>';
+}
 function sendOrderEmails(o){
   if(!emailjsReady())return;
   var summary=orderSummaryText(o);
-  emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_OWNER,{to_email:OWNER_EMAIL,order_no:o.no,order_summary:summary})['catch'](function(e){console.warn('owner email failed',e)});
+  var itemsHtml=orderItemsHtml(o);
+  emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_OWNER,{to_email:OWNER_EMAIL,order_no:o.no,order_summary:summary,order_items_html:itemsHtml})['catch'](function(e){console.warn('owner email failed',e)});
   if(o.cemail){
-    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_CUSTOMER,{to_email:o.cemail,to_name:o.cname||'',order_no:o.no,order_summary:summary})['catch'](function(e){console.warn('customer email failed',e)});
+    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_CUSTOMER,{to_email:o.cemail,to_name:o.cname||'',order_no:o.no,order_summary:summary,order_items_html:itemsHtml})['catch'](function(e){console.warn('customer email failed',e)});
   }
 }
 
