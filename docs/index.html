@@ -374,7 +374,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
               <label class="opt size" id="size-opt-1"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b>中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
               <label class="opt size" id="size-opt-2"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b>大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
               <label class="opt size" id="size-opt-3"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b data-i18n="sizeXL">巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b data-i18n="sizeBudget">更高预算</b><small data-i18n="sizeBudgetHint">告诉我们金额，花艺师按这个预算做</small><span class="price">$230 起</span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b data-i18n="sizeBudget">更高预算</b><small data-i18n="sizeBudgetHint">告诉我们金额，花艺师按这个预算做</small><span class="price" data-i18n="budgetFromPrice">$230 起</span></label>
             </div>
             <label class="fld" id="budget-row" hidden><span data-i18n="budgetLabel">你的预算（美元，230 以上）</span><input type="number" name="budget" id="f-budget" min="230" step="10" inputmode="numeric" placeholder="例：300"></label>
           </div>
@@ -706,6 +706,9 @@ var I18N={
   sizeXL:{zh:'巨型',en:'XL'},
   sizeBudget:{zh:'更高预算',en:'Custom budget'},
   sizeBudgetHint:{zh:'告诉我们金额，花艺师按这个预算做',en:'Tell us your budget and we’ll design around it'},
+  budgetFromPrice:{zh:'$230 起',en:'from $230'},
+  btnAddCart:{zh:'🛒 加入购物车',en:'🛒 Add to cart'},
+  toastAddedCart:{zh:'已加入购物车：{name}',en:'Added to cart: {name}'},
   budgetLabel:{zh:'你的预算（美元，230 以上）',en:'Your budget (USD, $230+)'},
   s3Title:{zh:'日期和取花方式',en:'Date & pickup method'},
   s3DateTitle:{zh:'哪天要',en:'What day'},
@@ -746,6 +749,29 @@ var I18N={
   s5OwnerFirst:{zh:'你选了“必须和图一样”。这张单先发给店主看图确认，现在不用付款；店主回复后你会收到付款链接。',en:'You chose “must match exactly.” This order goes to the owner for a look first — no payment needed yet. You’ll get payment info once she replies.'},
   s5PolicyNote:{zh:'鲜花一经制作不支持退换。如果收到的花有品质问题，请在收到后第一时间联系店主。',en:'Flowers can’t be returned or exchanged once made. If there’s a quality issue, please contact the owner as soon as you receive them.'},
   sbTotal:{zh:'合计',en:'Total'},
+  cartEmpty:{zh:'购物车还是空的。',en:'Your cart is empty.'},
+  cartGoGrad:{zh:'去看毕业季系列',en:'Browse grad season'},
+  cartGoGallery:{zh:'去看作品',en:'Browse gallery'},
+  cartRemove:{zh:'移除',en:'Remove'},
+  cartCheckout:{zh:'去结算',en:'Checkout'},
+  orderBudget:{zh:'预算',en:'Budget'},
+  orderColorSeries:{zh:'色系',en:' tones'},
+  orderRefLike:{zh:'照「{title}」',en:'Styled after “{title}”'},
+  orderSpecify:{zh:'指定花材：{text}',en:'Must include: {text}'},
+  orderCardLabel:{zh:'卡片：{text}',en:'Card: {text}'},
+  orderDeliveredTo:{zh:'配送给 {name}，{phone}，{addr} {zip}',en:'Delivered to {name}, {phone}, {addr} {zip}'},
+  orderThirdParty:{zh:'（第三方配送）',en:' (third-party courier)'},
+  orderFreeDelivery:{zh:'（免配送费）',en:' (free delivery)'},
+  orderOwnDriver:{zh:'（专人专车）',en:' (our own driver)'},
+  orderIncludesFee:{zh:'（含配送 ${fee}）',en:' (incl. ${fee} delivery)'},
+  statusAwaitOwner:{zh:'等店主确认',en:'Awaiting owner confirmation'},
+  statusAwaitPay:{zh:'店主已回复，待付款',en:'Owner replied — payment due'},
+  statusDeclined:{zh:'店主做不了',en:'Owner can’t do this one'},
+  statusAwaitZelle:{zh:'待确认收款',en:'Awaiting payment confirmation'},
+  statusPaid:{zh:'已付款，待制作',en:'Paid — to be made'},
+  statusMade:{zh:'已做好',en:'Ready'},
+  statusDone:{zh:'已完成',en:'Completed'},
+  statusCancelled:{zh:'已取消',en:'Cancelled'},
   btnBack:{zh:'上一步',en:'Back'},
   btnNext:{zh:'下一步',en:'Next'},
   btnSubmitOwner:{zh:'提交给店主确认',en:'Submit for owner review'},
@@ -874,6 +900,8 @@ function setLang(l){
   if(typeof renderGallery==='function')renderGallery();
   if(typeof renderMine==='function')renderMine();
   if(typeof renderCart==='function')renderCart();
+  if(typeof renderGrad==='function')renderGrad();
+  if(typeof renderOwner==='function')renderOwner();
 }
 
 /* ---------- 邮件通知（EmailJS，纯前端，免后端）----------
@@ -915,7 +943,7 @@ function orderSummaryText(o){
   if(o.cemail)lines.push('订花人邮箱：'+o.cemail);
   lines.push('金额：$'+o.total+(o.fee?'（含配送费 $'+o.fee+'）':''));
   lines.push('付款：'+(o.pay==='rmb'?'RMB 支付（微信/支付宝，待确认）':o.pay==='zelle'?'Zelle（待店主确认收款）':'（等店主确认款式后再付款）'));
-  lines.push('状态：'+(STATUS[o.status]?STATUS[o.status][0]:(o.status||'')));
+  lines.push('状态：'+(STATUS[o.status]?(I18N[STATUS[o.status][0]]?I18N[STATUS[o.status][0]].zh:STATUS[o.status][0]):(o.status||'')));
   return lines.map(esc).join('\n');
 }
 function absImgUrl(src){
@@ -1024,7 +1052,13 @@ function shown(){return WORKS.filter(function(w){return !w.hidden})}
 function workById(id){return WORKS.filter(function(w){return w.id===id})[0]}
 function workTitle(id){var w=workById(id);return w?w.t:'已下架的作品'}
 var MAT={rose:'纯玫瑰',mix:'多花材'};
-var STATUS={await_owner:['等店主确认','warn'],await_pay:['店主已回复，待付款','warn'],declined:['店主做不了','bad'],await_zelle:['待确认收款','warn'],paid:['已付款，待制作','ok'],made:['已做好','ok'],done:['已完成','mute'],cancelled:['已取消','mute']};
+function trMat(m){return m==='rose'?tr('materialRose'):(m==='mix'?tr('materialMix'):(MAT[m]||''))}
+var STYLE_KEYS={'花束':'styleBouquet','抱抱桶':'styleBucket','立式花篮':'styleBasket','永生花':'styleEverlasting'};
+function trStyle(s){return STYLE_KEYS[s]?tr(STYLE_KEYS[s]):(s||'')}
+function fromPrice(n){return LANG==='en'?('from $'+n):('$'+n+' 起')}
+var SIZE_L_KEYS={'小号':'sizeSmall','中号':'sizeMedium','大号':'sizeLarge','巨型':'sizeXL'};
+function trSizeL(l){return SIZE_L_KEYS[l]?tr(SIZE_L_KEYS[l]):(l||'')}
+var STATUS={await_owner:['statusAwaitOwner','warn'],await_pay:['statusAwaitPay','warn'],declined:['statusDeclined','bad'],await_zelle:['statusAwaitZelle','warn'],paid:['statusPaid','ok'],made:['statusMade','ok'],done:['statusDone','mute'],cancelled:['statusCancelled','mute']};
 
 /* ---------- 草稿 ---------- */
 function blank(){return {occasion:'',colors:[],likeId:'',keywords:'',zodiac:'',refImg:'',refMode:'swap',style:'花束',material:'',specify:false,specifyText:'',size:'',budget:'',date:'',slot:'',method:'pickup',rname:'',rphone:'',addr:'',zip:'',damageAck:false,card:'',cname:'',cphone:'',cemail:'',cwechat:'',pay:'rmb',gradId:'',gradSizeIdx:0}}
@@ -1085,8 +1119,8 @@ function rows(d,full){
   var spec=[];
   if(d.gradId){var gp=gradById(d.gradId);var szl=gp&&gp.sizes?('，'+gp.sizes[d.gradSizeIdx].l):'';spec.push(tr('rowGradFixed',{title:esc(gp?gp.t:'')})+szl)}
   else{
-    if(d.style)spec.push(d.style);
-    if(d.material)spec.push(MAT[d.material]);
+    if(d.style)spec.push(trStyle(d.style));
+    if(d.material)spec.push(trMat(d.material));
     if(d.size!=='')spec.push(sizeLabel(d));
   }
   r.push([tr('rowSpec'),spec.join(' · ')||'<span class="empty">'+tr('emptyNotChosen')+'</span>']);
@@ -1112,8 +1146,8 @@ function update(){
   $('#std-style').hidden=!!gp; $('#std-material').hidden=!!gp; $('#std-size').hidden=!!gp;
   if(gp){
     var gpPrice=gp.sizes?gp.sizes[D.gradSizeIdx].p:gp.price;
-    var gpSizeTxt=gp.sizes?'（'+gp.sizes[D.gradSizeIdx].l+'）':'';
-    var gpChips=gp.sizes?('<div class="chips" style="margin-top:6px">'+gp.sizes.map(function(s,i){return chip(s.l+' $'+s.p,i===D.gradSizeIdx,'data-gsize="'+i+'"')}).join('')+'</div>'):'';
+    var gpSizeTxt=gp.sizes?('（'+trSizeL(gp.sizes[D.gradSizeIdx].l)+'）'):'';
+    var gpChips=gp.sizes?('<div class="chips" style="margin-top:6px">'+gp.sizes.map(function(s,i){return chip(trSizeL(s.l)+' $'+s.p,i===D.gradSizeIdx,'data-gsize="'+i+'"')}).join('')+'</div>'):'';
     $('#grad-pick-box').innerHTML='<img src="'+esc(gp.src)+'" alt="'+esc(gp.t)+'"><div class="body"><b>'+esc(gp.t)+'</b><span class="pprice">$'+gpPrice+esc(gpSizeTxt)+'</span>'+gpChips+'</div>';
   }
   $('#ref-mode').hidden=!D.refImg;
@@ -1201,7 +1235,7 @@ function cartTotal(){return CART.reduce(function(n,i){return n+i.qty*i.price},0)
 function addToCart(item){
   var ex=CART.filter(function(i){return i.key===item.key})[0];
   if(ex)ex.qty+=1;else CART.push(item);
-  saveCart();updateCartBadge();renderCart();toast('已加入购物车：'+item.name);
+  saveCart();updateCartBadge();renderCart();toast(tr('toastAddedCart',{name:item.name}));
 }
 function removeFromCart(key){CART=CART.filter(function(i){return i.key!==key});saveCart();updateCartBadge();renderCart()}
 function setCartQty(key,qty){
@@ -1218,39 +1252,39 @@ function renderCart(){
   list.hidden=false; sum.hidden=false;
   $('#cart-form-wrap').hidden=true; $('#cart-done').hidden=true;
   if(!CART.length){
-    list.innerHTML='<div class="empty-state">购物车还是空的。<br><a class="btn" href="#grad">去看毕业季系列</a> <a class="btn ghost" href="#gallery">去看作品</a></div>';
+    list.innerHTML='<div class="empty-state">'+tr('cartEmpty')+'<br><a class="btn" href="#grad">'+tr('cartGoGrad')+'</a> <a class="btn ghost" href="#gallery">'+tr('cartGoGallery')+'</a></div>';
     sum.innerHTML=''; return;
   }
   list.innerHTML=CART.map(function(i){
-    return '<article class="ocard"><img class="thumb" src="'+esc(i.img)+'" alt="'+esc(i.name)+'"><div class="body"><div class="head"><b>'+esc(i.name)+'</b>'+(i.size?'<span class="pill mute">'+esc(i.size)+'</span>':'')+'</div>'+
+    return '<article class="ocard"><img class="thumb" src="'+esc(i.img)+'" alt="'+esc(i.name)+'"><div class="body"><div class="head"><b>'+esc(i.name)+'</b>'+(i.size?'<span class="pill mute">'+esc(trSizeL(i.size))+'</span>':'')+'</div>'+
       '<div class="hint">$'+i.price+' × <input type="number" min="1" max="20" value="'+i.qty+'" data-cart-qty="'+esc(i.key)+'" style="width:56px"> = $'+(i.price*i.qty)+'</div>'+
-      '<div class="acts"><button type="button" class="btn sm ghost" data-cart-remove="'+esc(i.key)+'">移除</button></div></div></article>';
+      '<div class="acts"><button type="button" class="btn sm ghost" data-cart-remove="'+esc(i.key)+'">'+tr('cartRemove')+'</button></div></div></article>';
   }).join('');
-  sum.innerHTML='<div class="block"><div><b>合计</b>　$'+cartTotal()+'</div><button type="button" class="btn" id="cart-go">去结算</button></div>';
+  sum.innerHTML='<div class="block"><div><b>'+tr('sbTotal')+'</b>　$'+cartTotal()+'</div><button type="button" class="btn" id="cart-go">'+tr('cartCheckout')+'</button></div>';
 }
 var ORDERS=[];
 var nextNo=1044;
 function byNo(no){return ORDERS.filter(function(o){return o.no===no})[0]}
-function pill(o){var s=STATUS[o.status];return '<span class="pill '+s[1]+'">'+s[0]+'</span>'}
+function pill(o){var s=STATUS[o.status];return '<span class="pill '+s[1]+'">'+tr(s[0])+'</span>'}
 function orderBody(o){
   if(o.cartItems){
-    var h2='<div>'+o.cartItems.map(function(i){return esc(i.name)+(i.size?'（'+esc(i.size)+'）':'')+' × '+i.qty+' = $'+(i.price*i.qty)}).join('<br>')+'</div>';
-    h2+='<div><b>合计</b>　$'+o.total+(o.fee?'（含配送 $'+o.fee+'）':'')+'</div>';
-    h2+='<div class="hint">'+fmt(o.date)+'，'+esc(o.slot)+' · '+(o.method==='delivery'?'配送给 '+esc(o.rname)+'，'+esc(o.rphone)+'，'+esc(o.addr)+' '+esc(o.zip)+(o.fee?'（第三方配送）':'（免配送费）'):'到店自提')+'</div>';
-    if(o.card)h2+='<div class="hint">卡片：'+esc(o.card)+'</div>';
+    var h2='<div>'+o.cartItems.map(function(i){return esc(i.name)+(i.size?'（'+esc(trSizeL(i.size))+'）':'')+' × '+i.qty+' = $'+(i.price*i.qty)}).join('<br>')+'</div>';
+    h2+='<div><b>'+tr('sbTotal')+'</b>　$'+o.total+(o.fee?tr('orderIncludesFee',{fee:o.fee}):'')+'</div>';
+    h2+='<div class="hint">'+fmt(o.date)+'，'+esc(trSlot(o.slot))+' · '+(o.method==='delivery'?tr('orderDeliveredTo',{name:esc(o.rname),phone:esc(o.rphone),addr:esc(o.addr),zip:esc(o.zip)})+(o.fee?tr('orderThirdParty'):tr('orderFreeDelivery')):tr('methodPickup'))+'</div>';
+    if(o.card)h2+='<div class="hint">'+tr('orderCardLabel',{text:esc(o.card)})+'</div>';
     return h2;
   }
   var insp=[];
   if(o.occasion)insp.push(o.occasion);
-  if(o.colors&&o.colors.length)insp.push(o.colors.join('、')+'色系');
+  if(o.colors&&o.colors.length)insp.push(o.colors.join('、')+tr('orderColorSeries'));
   if(o.keywords)insp.push('“'+esc(o.keywords)+'”');
   if(o.zodiac)insp.push(o.zodiac);
-  if(o.likeId)insp.push('照「'+esc(workTitle(o.likeId))+'」');
-  if(o.specify)insp.push('指定花材：'+esc(o.specifyText));
-  var h='<div><b>'+esc(o.style)+' · '+MAT[o.material]+' · '+(o.size==='c'?'预算':tierName(o.material,o.size))+'</b>　$'+o.total+(o.fee?'（含配送 $'+o.fee+'）':'')+'</div>';
+  if(o.likeId)insp.push(tr('orderRefLike',{title:esc(workTitle(o.likeId))}));
+  if(o.specify)insp.push(tr('orderSpecify',{text:esc(o.specifyText)}));
+  var h='<div><b>'+trStyle(o.style)+' · '+trMat(o.material)+' · '+(o.size==='c'?tr('orderBudget'):tierName(o.material,o.size))+'</b>　$'+o.total+(o.fee?tr('orderIncludesFee',{fee:o.fee}):'')+'</div>';
   if(insp.length)h+='<div class="hint">'+insp.join(' · ')+'</div>';
-  h+='<div class="hint">'+fmt(o.date)+'，'+esc(o.slot)+' · '+(o.method==='delivery'?'配送给 '+esc(o.rname)+'，'+esc(o.rphone)+'，'+esc(o.addr)+' '+esc(o.zip)+(o.fee?'（第三方配送）':'（专人专车）'):'到店自提')+'</div>';
-  if(o.card)h+='<div class="hint">卡片：'+esc(o.card)+'</div>';
+  h+='<div class="hint">'+fmt(o.date)+'，'+esc(trSlot(o.slot))+' · '+(o.method==='delivery'?tr('orderDeliveredTo',{name:esc(o.rname),phone:esc(o.rphone),addr:esc(o.addr),zip:esc(o.zip)})+(o.fee?tr('orderThirdParty'):tr('orderOwnDriver')):tr('methodPickup'))+'</div>';
+  if(o.card)h+='<div class="hint">'+tr('orderCardLabel',{text:esc(o.card)})+'</div>';
   return h;
 }
 function img(o){var src=o.refImg||(o.cartItems&&o.cartItems[0]&&o.cartItems[0].img);return src?'<img class="thumb" src="'+src+'" alt="'+(o.refImg?'顾客的参考图':'订单图片')+'">':''}
@@ -1501,7 +1535,7 @@ function renderGallery(){
   if(G.sort==='price-asc')ws=ws.slice().sort(function(a,b){return PRICES[a.m][0]-PRICES[b.m][0]});
   else if(G.sort==='price-desc')ws=ws.slice().sort(function(a,b){return PRICES[b.m][0]-PRICES[a.m][0]});
   $('#g-grid').innerHTML=ws.length?ws.map(function(w){
-    return '<article class="work"><img src="'+esc(w.src)+'" alt="'+esc(w.t)+'" loading="lazy"><b>'+esc(w.t)+'</b><div class="tags"><span class="tag">'+MAT[w.m]+' $'+PRICES[w.m][0]+' 起</span>'+w.occ.map(function(o){return '<span class="tag">'+o+'</span>'}).join('')+'</div><div class="acts"><button type="button" class="btn sm" data-cart-add-work="'+w.id+'">🛒 加入购物车</button></div></article>';
+    return '<article class="work"><img src="'+esc(w.src)+'" alt="'+esc(w.t)+'" loading="lazy"><b>'+esc(w.t)+'</b><div class="tags"><span class="tag">'+trMat(w.m)+' '+fromPrice(PRICES[w.m][0])+'</span>'+w.occ.map(function(o){return '<span class="tag">'+o+'</span>'}).join('')+'</div><div class="acts"><button type="button" class="btn sm" data-cart-add-work="'+w.id+'">'+tr('btnAddCart')+'</button></div></article>';
   }).join(''):'<div class="empty-state" style="grid-column:1/-1">这个组合下还没有作品图。换一个场合或颜色，或者直接下单告诉花艺师你的想法。</div>';
 }
 
@@ -1511,13 +1545,13 @@ function renderGrad(){
     var minp=Math.min.apply(null,items.map(gradMin));
     return '<div class="coll" id="coll-'+c.id+'">'+
       '<div class="coll-banner" style="background-image:url(\''+esc(c.banner)+'\')"><div class="coll-fade"><b>'+esc(c.name)+'</b><i>'+esc(c.cn)+'</i></div></div>'+
-      '<div class="coll-sub"><span>'+esc(c.tagline)+'</span>　<i>'+esc(c.sub)+'</i>　<span class="hint">从 <b>$'+minp+'</b> 起</span></div>'+
+      '<div class="coll-sub"><span>'+esc(c.tagline)+'</span>　<i>'+esc(c.sub)+'</i>　<span class="hint">'+(LANG==='en'?'from <b>$'+minp+'</b>':'从 <b>$'+minp+'</b> 起')+'</span></div>'+
       '<div class="grid-works">'+items.map(function(g){
-        var cartBtn=g.sizes?('<div class="chips">'+g.sizes.map(function(s,i){return '<button type="button" class="btn sm" data-cart-add-grad="'+g.id+'" data-cart-add-size="'+i+'">🛒 '+s.l+' $'+s.p+'</button>'}).join('')+'</div>')
-          :('<button type="button" class="btn sm" data-cart-add-grad="'+g.id+'">🛒 加入购物车</button>');
+        var cartBtn=g.sizes?('<div class="chips">'+g.sizes.map(function(s,i){return '<button type="button" class="btn sm" data-cart-add-grad="'+g.id+'" data-cart-add-size="'+i+'">🛒 '+trSizeL(s.l)+' $'+s.p+'</button>'}).join('')+'</div>')
+          :('<button type="button" class="btn sm" data-cart-add-grad="'+g.id+'">'+tr('btnAddCart')+'</button>');
         return '<article class="work"><img src="'+esc(g.src)+'" alt="'+esc(g.t)+'" loading="lazy"><b>'+esc(g.t)+'</b>'+
           '<span class="pprice">'+gradPriceLabel(g)+'</span>'+
-          '<div class="tags"><span class="tag">'+esc(g.style)+'</span></div>'+
+          '<div class="tags"><span class="tag">'+trStyle(g.style)+'</span></div>'+
           '<div class="acts" style="margin-top:8px">'+cartBtn+'</div></article>';
       }).join('')+'</div></div>';
   }).join('');
