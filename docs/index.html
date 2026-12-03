@@ -400,7 +400,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
           <div class="block">
             <h3 data-i18n="s3MethodTitle">怎么拿</h3>
             <div class="opts c2">
-              <label class="opt"><input type="radio" name="method" id="f-m-pickup" value="pickup" checked><b data-i18n="methodPickup">到店自提</b><small data-i18n="methodPickupHint">圣路易斯（St. Louis），近 WashU <span class="tbd" data-i18n="addrTbd">门牌号待定</span></small></label>
+              <label class="opt"><input type="radio" name="method" id="f-m-pickup" value="pickup" checked><b data-i18n="methodPickup">到店自提</b><small data-i18n="methodPickupHint">9150 Olive Xing, Olivette, MO 63132（The Clover 公寓）</small></label>
               <label class="opt"><input type="radio" name="method" id="f-m-delivery" value="delivery"><b data-i18n="methodDelivery">配送</b><small data-i18n="methodDeliveryHint">全城可送</small></label>
             </div>
           </div>
@@ -548,7 +548,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
         <input type="text" id="cc-slot-other" hidden data-i18n-ph="slotOtherPh" placeholder="请输入具体时间">
       </label>
       <div class="opts c2">
-        <label class="opt"><input type="radio" name="cc-method" id="cc-m-pickup" value="pickup" checked><b data-i18n="methodPickup">到店自提</b><small data-i18n="methodPickupHint">圣路易斯（St. Louis），近 WashU <span class="tbd" data-i18n="addrTbd">门牌号待定</span></small></label>
+        <label class="opt"><input type="radio" name="cc-method" id="cc-m-pickup" value="pickup" checked><b data-i18n="methodPickup">到店自提</b><small data-i18n="methodPickupHint">9150 Olive Xing, Olivette, MO 63132（The Clover 公寓）</small></label>
         <label class="opt"><input type="radio" name="cc-method" id="cc-m-delivery" value="delivery"><b data-i18n="methodDelivery">配送</b><small data-i18n="cartDeliveryHint">满 $168 免配送费，以下按平台实时计价</small></label>
       </div>
       <div id="cc-addr-wrap" hidden>
@@ -731,8 +731,7 @@ var I18N={
   slotPlease:{zh:'请选择',en:'Please choose'},
   s3MethodTitle:{zh:'怎么拿',en:'How you’ll get it'},
   methodPickup:{zh:'到店自提',en:'Pickup in store'},
-  methodPickupHint:{zh:'圣路易斯（St. Louis），近 WashU <span class="tbd" data-i18n="addrTbd">门牌号待定</span>',en:'St. Louis, near WashU <span class="tbd" data-i18n="addrTbd">address TBD</span>'},
-  addrTbd:{zh:'门牌号待定',en:'address TBD'},
+  methodPickupHint:{zh:'9150 Olive Xing, Olivette, MO 63132（The Clover 公寓）',en:'9150 Olive Xing, Olivette, MO 63132 (The Clover Apartments)'},
   methodDelivery:{zh:'配送',en:'Delivery'},
   methodDeliveryHint:{zh:'全城可送',en:'Citywide delivery'},
   cartDeliveryHint:{zh:'满 $168 免配送费，以下按平台实时计价',en:'Free over $168; otherwise priced live by the delivery platform'},
@@ -923,7 +922,7 @@ function setLang(l){
    OAuth 连接，没有密码存在这里）。免费版每月 200 封，目前流量够用；
    量大了可以在 emailjs.com 升级套餐。 */
 var OWNER_EMAIL='xiaokangkang2005@qq.com';
-var OWNER_PASSWORD='CHANGE_ME'; /* 纯前端密码，只能挡住随便点进来的人，不是真正的账号系统 */
+var OWNER_PASSWORD='larose'; /* 纯前端密码，只能挡住随便点进来的人，不是真正的账号系统 */
 var OWNER_UNLOCK_KEY='lr-owner-unlocked';
 function ownerUnlocked(){try{return localStorage.getItem(OWNER_UNLOCK_KEY)==='1'}catch(e){return false}}
 function ownerUnlock(){try{localStorage.setItem(OWNER_UNLOCK_KEY,'1')}catch(e){}}
