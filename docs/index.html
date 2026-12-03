@@ -131,6 +131,7 @@ textarea{resize:vertical;min-height:72px}
 .opts.c2{grid-template-columns:1fr 1fr}
 .opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .opts.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opts.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .opt{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--card)}
 .opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
 .opt:has(input:checked){border-color:var(--accent);background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -252,7 +253,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
   .step,.panel{padding:16px}
   .h{font-size:20px}
   .row2,.opts.c2{grid-template-columns:1fr}
-  .opts.c4,.opts.c5{grid-template-columns:1fr 1fr}
+  .opts.c4,.opts.c5,.opts.c6{grid-template-columns:1fr 1fr}
   .steps li:not(.on) .lbl{display:none}
   .grid-works{grid-template-columns:1fr 1fr;gap:18px 12px}
   .size .fig img{height:104px}
@@ -374,6 +375,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
               <label class="opt size" id="size-opt-1"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b>中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
               <label class="opt size" id="size-opt-2"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b>大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
               <label class="opt size" id="size-opt-3"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b data-i18n="sizeXL">巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
+              <label class="opt size" id="size-opt-4" hidden><input type="radio" name="size" id="f-size-4" value="4"><b>99朵</b><small></small><span class="price" data-size-price="4"></span></label>
               <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b data-i18n="sizeBudget">更高预算</b><small data-i18n="sizeBudgetHint">告诉我们金额，花艺师按这个预算做</small><span class="price" data-i18n="budgetFromPrice">$230 起</span></label>
             </div>
             <label class="fld" id="budget-row" hidden><span data-i18n="budgetLabel">你的预算（美元，230 以上）</span><input type="number" name="budget" id="f-budget" min="230" step="10" inputmode="numeric" placeholder="例：300"></label>
@@ -891,6 +893,7 @@ function applyI18n(){
   });
   $$('[data-i18n-ph]').forEach(function(el){el.setAttribute('placeholder',tr(el.getAttribute('data-i18n-ph')))});
   $$('#f-slot option:not([data-i18n]), #cc-slot option:not([data-i18n])').forEach(function(el){el.textContent=trSlot(el.textContent)});
+  $$('#f-zodiac option:not([data-i18n])').forEach(function(el){el.textContent=trZodiac(el.textContent)});
   var lb=$('#lang-toggle'); if(lb)lb.textContent=LANG==='en'?'中':'EN';
 }
 function setLang(l){
@@ -919,32 +922,48 @@ function emailjsReady(){return typeof emailjs!=='undefined' && EMAILJS_PUBLIC_KE
 if(emailjsReady()){try{emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}catch(e){}}
 function nowStr(){var d=new Date();return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function orderSummaryText(o){
+  var L=function(zh,en){return LANG==='en'?en:zh};
   var lines=[];
-  lines.push('订单号：'+o.no);
-  lines.push('下单时间：'+(o.createdAt||nowStr()));
+  lines.push(L('订单号：','Order No: ')+o.no);
+  lines.push(L('下单时间：','Placed at: ')+(o.createdAt||nowStr()));
   if(o.cartItems){
-    lines.push('内容：');
-    o.cartItems.forEach(function(it){lines.push('  · '+it.name+(it.size?'（'+it.size+'）':'')+' × '+it.qty+' = $'+(it.price*it.qty))});
+    lines.push(L('内容：','Items:'));
+    o.cartItems.forEach(function(it){lines.push('  · '+it.name+(it.size?(L('（','  (')+trSizeL(it.size)+L('）',')')):'')+' × '+it.qty+' = $'+(it.price*it.qty))});
   }else{
-    lines.push('款式：'+(o.style||'')+' · '+(MAT[o.material]||o.material||''));
-    if(o.size)lines.push('尺寸：'+(o.size==='c'?'按预算 $'+o.budget:(tierName(o.material,o.size)||o.size)));
-    if(o.occasion)lines.push('场合：'+o.occasion);
-    if(o.colors&&o.colors.length)lines.push('颜色：'+o.colors.join('、'));
-    if(o.keywords)lines.push('顾客描述：“'+o.keywords+'”');
-    if(o.zodiac)lines.push('星座：'+o.zodiac);
-    if(o.likeId)lines.push('参考作品：照「'+workTitle(o.likeId)+'」');
-    if(o.refImg)lines.push('参考图：顾客上传了参考图（'+(o.refMode==='exact'?'要求和图一样':'花艺师可按感觉发挥')+'）');
-    if(o.specify&&o.specifyText)lines.push('指定花材：'+o.specifyText);
+    lines.push(L('款式：','Style: ')+trStyle(o.style)+' · '+trMat(o.material));
+    if(o.size)lines.push(L('尺寸：','Size: ')+(o.size==='c'?L('按预算 $','Budget $')+o.budget:(tierName(o.material,o.size)||o.size)));
+    if(o.occasion)lines.push(L('场合：','Occasion: ')+trOcc(o.occasion));
+    if(o.colors&&o.colors.length)lines.push(L('颜色：','Colors: ')+o.colors.map(trColor).join(LANG==='en'?', ':'、'));
+    if(o.keywords)lines.push(L('顾客描述：','Notes: ')+'“'+o.keywords+'”');
+    if(o.zodiac)lines.push(L('星座：','Zodiac: ')+trZodiac(o.zodiac));
+    if(o.likeId)lines.push(L('参考作品：照「','Styled after: “')+workTitle(o.likeId)+L('」','”'));
+    if(o.refImg)lines.push(L('参考图：顾客上传了参考图（','Reference photo uploaded (')+(o.refMode==='exact'?L('要求和图一样','must match exactly'):L('花艺师可按感觉发挥','florist can use it as inspiration'))+L('）',')'));
+    if(o.specify&&o.specifyText)lines.push(L('指定花材：','Must include: ')+o.specifyText);
   }
-  lines.push('日期：'+o.date+(o.slot?'（'+o.slot+'）':''));
-  lines.push('方式：'+(o.method==='delivery'?('配送 · 收花人 '+(o.rname||'')+'，电话 '+(o.rphone||'')+'，地址 '+(o.addr||'')+' '+(o.zip||'')):'到店自提'));
-  if(o.card)lines.push('卡片内容：'+o.card);
-  lines.push('订花人：'+(o.cname||'')+'，电话 '+(o.cphone||'')+(o.cwechat?'，微信 '+o.cwechat:''));
-  if(o.cemail)lines.push('订花人邮箱：'+o.cemail);
-  lines.push('金额：$'+o.total+(o.fee?'（含配送费 $'+o.fee+'）':''));
-  lines.push('付款：'+(o.pay==='rmb'?'RMB 支付（微信/支付宝，待确认）':o.pay==='zelle'?'Zelle（待店主确认收款）':'（等店主确认款式后再付款）'));
-  lines.push('状态：'+(STATUS[o.status]?(I18N[STATUS[o.status][0]]?I18N[STATUS[o.status][0]].zh:STATUS[o.status][0]):(o.status||'')));
+  lines.push(L('日期：','Date: ')+o.date+(o.slot?(L('（','(')+trSlot(o.slot)+L('）',')')):''));
+  lines.push(L('方式：','Method: ')+(o.method==='delivery'?(L('配送 · 收花人 ','Delivery · Recipient ')+(o.rname||'')+L('，电话 ',', phone ')+(o.rphone||'')+L('，地址 ',', address ')+(o.addr||'')+' '+(o.zip||'')):L('到店自提','Pickup in store')));
+  if(o.card)lines.push(L('卡片内容：','Card message: ')+o.card);
+  lines.push(L('订花人：','Customer: ')+(o.cname||'')+L('，电话 ',', phone ')+(o.cphone||'')+(o.cwechat?L('，微信 ',', WeChat ')+o.cwechat:''));
+  if(o.cemail)lines.push(L('订花人邮箱：','Customer email: ')+o.cemail);
+  lines.push(L('金额：$','Amount: $')+o.total+(o.fee?(L('（含配送费 $',' (incl. $')+o.fee+L('）',' delivery)')):''));
+  lines.push(L('付款：','Payment: ')+(o.pay==='rmb'?L('RMB 支付（微信/支付宝，待确认）','RMB payment (WeChat/Alipay, pending confirmation)'):o.pay==='zelle'?L('Zelle（待店主确认收款）','Zelle (pending owner confirmation)'):L('（等店主确认款式后再付款）','(pay once the owner confirms the design)')));
+  lines.push(L('状态：','Status: ')+(STATUS[o.status]?tr(STATUS[o.status][0]):(o.status||'')));
   return lines.map(esc).join('\n');
+}
+function withLang(lang,fn){var saved=LANG;LANG=lang||'zh';try{return fn()}finally{LANG=saved}}
+function emailStrings(lang,o){
+  if(lang==='en')return{
+    subject:'La Rose Boutique Order Confirmation: '+o.no,
+    title:'La Rose Boutique Order Confirmation',
+    greeting_html:'<p>Hi '+esc(o.cname||'there')+', thanks for your order! Order number: <b>'+esc(o.no)+'</b></p>',
+    contact_note:'Have a question? Just reply to this email — or contact the owner directly: phone/text 816-517-7319, Instagram @larose_826.'
+  };
+  return{
+    subject:'La Rose Boutique 订单确认：'+o.no,
+    title:'La Rose Boutique 订单确认',
+    greeting_html:'<p>你好 '+esc(o.cname||'')+'，感谢你的订购！订单号：<b>'+esc(o.no)+'</b></p>',
+    contact_note:'有任何问题，欢迎直接回复本邮件；也可以直接联系店主：电话/短信 816-517-7319，Instagram @larose_826。'
+  };
 }
 function absImgUrl(src){
   if(!src)return '';
@@ -955,7 +974,7 @@ function absImgUrl(src){
 function orderItemsHtml(o){
   var items=[];
   if(o.cartItems&&o.cartItems.length){
-    o.cartItems.forEach(function(it){if(it.img)items.push({src:it.img,name:it.name+(it.size?'（'+it.size+'）':'')})});
+    o.cartItems.forEach(function(it){if(it.img)items.push({src:it.img,name:it.name+(it.size?(LANG==='en'?' ('+trSizeL(it.size)+')':'（'+trSizeL(it.size)+'）'):'')})});
   }else if(o.gradId){
     var g=gradById(o.gradId);
     if(g&&g.src)items.push({src:g.src,name:g.t});
@@ -972,21 +991,29 @@ function orderItemsHtml(o){
 }
 function sendOrderEmails(o){
   if(!emailjsReady())return;
-  var summary=orderSummaryText(o);
-  var itemsHtml=orderItemsHtml(o);
-  emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_OWNER,{to_email:OWNER_EMAIL,order_no:o.no,order_summary:summary,order_items_html:itemsHtml})['catch'](function(e){console.warn('owner email failed',e)});
+  var ownerSummary=withLang('zh',function(){return orderSummaryText(o)});
+  var ownerItems=withLang('zh',function(){return orderItemsHtml(o)});
+  emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_OWNER,{to_email:OWNER_EMAIL,order_no:o.no,order_summary:ownerSummary,order_items_html:ownerItems})['catch'](function(e){console.warn('owner email failed',e)});
   if(o.cemail){
-    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_CUSTOMER,{to_email:o.cemail,to_name:o.cname||'',order_no:o.no,order_summary:summary,order_items_html:itemsHtml})['catch'](function(e){console.warn('customer email failed',e)});
+    var custLang=o.lang==='en'?'en':'zh';
+    var custSummary=withLang(custLang,function(){return orderSummaryText(o)});
+    var custItems=withLang(custLang,function(){return orderItemsHtml(o)});
+    var es=emailStrings(custLang,o);
+    emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_CUSTOMER,{to_email:o.cemail,to_name:o.cname||'',order_no:o.no,order_summary:custSummary,order_items_html:custItems,subject:es.subject,title:es.title,greeting_html:es.greeting_html,contact_note:es.contact_note})['catch'](function(e){console.warn('customer email failed',e)});
   }
 }
 
 /* ---------- 规则（来自订花指南；标“待定”的是等店主确认的真实信息） ---------- */
-var PRICES={rose:[128,178,268],mix:[138,168,198,228]};
+var PRICES={rose:[128,178,268,398,798],mix:[138,168,198,228]};
 var SIZE_NAMES=['小','中','大','巨型'];
-var ROSE_STEMS=['12朵','23朵','36朵'];
-var ROSE_STEMS_EN=['12 stems','23 stems','36 stems'];
+var ROSE_STEMS=['12朵','23朵','36朵','50朵','99朵'];
+var ROSE_STEMS_EN=['12 stems','23 stems','36 stems','50 stems','99 stems'];
 var FREE_SHIP_FROM=168, SHIP_RADIUS_MIN=15, LEAD_DAYS=3, MIN_BUDGET=230;
-function tierName(material,size){return material==='rose'?ROSE_STEMS[+size]:SIZE_NAMES[+size]}
+var SIZE_TIER_KEYS=['sizeSmall','sizeMedium','sizeLarge','sizeXL'];
+function tierName(material,size){
+  if(material==='rose')return LANG==='en'?ROSE_STEMS_EN[+size]:ROSE_STEMS[+size];
+  return SIZE_TIER_KEYS[+size]?tr(SIZE_TIER_KEYS[+size]):SIZE_NAMES[+size];
+}
 var OCCASIONS=['生日','纪念日','表白','母亲节','毕业','开业','探望','道歉'];
 var COLORS=[{n:'红',h:'#C8243B'},{n:'粉',h:'#F3A9BE'},{n:'白',h:'#FFFFFF'},{n:'蓝',h:'#7FA8E0'},{n:'香槟',h:'#E8D2B0'},{n:'紫',h:'#A78BD0'},{n:'黄',h:'#F1C744'}];
 var WORKS=[
@@ -1058,6 +1085,16 @@ function trStyle(s){return STYLE_KEYS[s]?tr(STYLE_KEYS[s]):(s||'')}
 function fromPrice(n){return LANG==='en'?('from $'+n):('$'+n+' 起')}
 var SIZE_L_KEYS={'小号':'sizeSmall','中号':'sizeMedium','大号':'sizeLarge','巨型':'sizeXL'};
 function trSizeL(l){return SIZE_L_KEYS[l]?tr(SIZE_L_KEYS[l]):(l||'')}
+var OCC_PAIRS={'生日':'Birthday','纪念日':'Anniversary','表白':'Confession/Date','母亲节':'Mother’s Day','毕业':'Graduation','开业':'Grand Opening','探望':'Get Well','道歉':'Apology'};
+function trOcc(s){return LANG==='en'?(OCC_PAIRS[s]||s||''):(s||'')}
+var COLOR_PAIRS={'红':'Red','粉':'Pink','白':'White','蓝':'Blue','香槟':'Champagne','紫':'Purple','黄':'Yellow'};
+function trColor(s){return LANG==='en'?(COLOR_PAIRS[s]||s||''):(s||'')}
+var ZODIAC_PAIRS=[['白羊座','Aries'],['金牛座','Taurus'],['双子座','Gemini'],['巨蟹座','Cancer'],['狮子座','Leo'],['处女座','Virgo'],['天秤座','Libra'],['天蝎座','Scorpio'],['射手座','Sagittarius'],['摩羯座','Capricorn'],['水瓶座','Aquarius'],['双鱼座','Pisces']];
+function trZodiac(s){
+  if(!s)return s;
+  for(var i=0;i<ZODIAC_PAIRS.length;i++){if(s===ZODIAC_PAIRS[i][0]||s===ZODIAC_PAIRS[i][1])return LANG==='en'?ZODIAC_PAIRS[i][1]:ZODIAC_PAIRS[i][0]}
+  return s;
+}
 var STATUS={await_owner:['statusAwaitOwner','warn'],await_pay:['statusAwaitPay','warn'],declined:['statusDeclined','bad'],await_zelle:['statusAwaitZelle','warn'],paid:['statusPaid','ok'],made:['statusMade','ok'],done:['statusDone','mute'],cancelled:['statusCancelled','mute']};
 
 /* ---------- 草稿 ---------- */
@@ -1074,7 +1111,6 @@ function basePrice(d){
   if(d.gradId){var g=gradById(d.gradId);if(!g)return null;return g.sizes?(g.sizes[d.gradSizeIdx]?g.sizes[d.gradSizeIdx].p:null):g.price}
   if(d.size==='c'){var b=parseInt(d.budget,10);return b>=MIN_BUDGET?b:null}
   if(d.size===''||!d.material)return null;
-  if(d.material==='rose'&&+d.size>2)return null;
   return PRICES[d.material][+d.size];
 }
 var SHIP_FEE_EST=12; /* 仅供页面上的参考估算，实际配送费由第三方实时配送平台按距离计价 */
@@ -1088,8 +1124,8 @@ function sizeLabel(d){return d.size==='c'?'更高预算':(d.size===''?'':tierNam
 /* ---------- 第 1 步的选项 ---------- */
 function chip(label,pressed,attrs,dot){return '<button type="button" class="chip" aria-pressed="'+(pressed?'true':'false')+'" '+attrs+'>'+(dot?'<span class="dot" style="background:'+dot+'"></span>':'')+esc(label)+'</button>'}
 function renderStep1(){
-  $('#occ-chips').innerHTML=OCCASIONS.map(function(o){return chip(o,D.occasion===o,'data-occ="'+o+'"')}).join('');
-  $('#color-chips').innerHTML=COLORS.map(function(c){return chip(c.n,D.colors.indexOf(c.n)>=0,'data-color="'+c.n+'"',c.h)}).join('');
+  $('#occ-chips').innerHTML=OCCASIONS.map(function(o){return chip(trOcc(o),D.occasion===o,'data-occ="'+o+'"')}).join('');
+  $('#color-chips').innerHTML=COLORS.map(function(c){return chip(trColor(c.n),D.colors.indexOf(c.n)>=0,'data-color="'+c.n+'"',c.h)}).join('');
   var row=$('#occ-works');
   if(D.occasion){
     var ws=shown().filter(function(w){return w.occ.indexOf(D.occasion)>=0});
@@ -1109,10 +1145,10 @@ function setLike(id){
 function rows(d,full){
   var r=[];
   var insp=[];
-  if(d.occasion)insp.push(d.occasion);
-  if(d.colors.length)insp.push(d.colors.join('、')+tr('colorSeries'));
+  if(d.occasion)insp.push(trOcc(d.occasion));
+  if(d.colors.length)insp.push(d.colors.map(trColor).join(LANG==='en'?', ':'、')+tr('colorSeries'));
   if(d.keywords)insp.push('“'+esc(d.keywords)+'”');
-  if(d.zodiac)insp.push(d.zodiac);
+  if(d.zodiac)insp.push(trZodiac(d.zodiac));
   if(d.likeId)insp.push(tr('rowLike',{title:esc(workTitle(d.likeId))}));
   if(d.refImg)insp.push(needsOwner(d)?tr('rowRefExact'):tr('rowRefSwap'));
   r.push([tr('rowWant'),insp.length?insp.join(' · '):'<span class="empty">'+tr('emptyNotFilled')+'</span>']);
@@ -1156,18 +1192,22 @@ function update(){
   $('#specify-row').hidden=!D.specify;
   $('#budget-row').hidden=D.size!=='c';
   var rose=D.material==='rose';
-  $('#size-opts').className='opts '+(rose?'c4':'c5');
-  $('#size-opt-3').hidden=rose;
-  if(rose&&D.size==='3'){D.size='';$('#f-size-3').checked=false}
+  $('#size-opts').className='opts '+(rose?'c6':'c5');
+  $('#size-opt-4').hidden=!rose;
+  if(!rose&&D.size==='4'){D.size='';$('#f-size-4').checked=false}
   var SIZE_KEYS=['sizeSmall','sizeMedium','sizeLarge'], SIZE_HINTS=['直径 20–30cm','直径 30–40cm','直径 40–50cm'];
   [0,1,2].forEach(function(i){
     var opt=$('#size-opt-'+i), b=opt.querySelector('b'), s=opt.querySelector('small');
     if(rose){b.textContent=LANG==='en'?ROSE_STEMS_EN[i]:ROSE_STEMS[i];s.textContent=''}
     else{b.textContent=tr(SIZE_KEYS[i]);s.textContent=SIZE_HINTS[i]}
   });
+  var opt3=$('#size-opt-3'), b3=opt3.querySelector('b'), s3=opt3.querySelector('small');
+  if(rose){b3.textContent=LANG==='en'?ROSE_STEMS_EN[3]:ROSE_STEMS[3];s3.textContent=''}
+  else{b3.textContent=tr('sizeXL');s3.textContent='直径 50–60cm'}
+  if(rose){var b4=$('#size-opt-4').querySelector('b');b4.textContent=LANG==='en'?ROSE_STEMS_EN[4]:ROSE_STEMS[4]}
   $$('[data-size-price]').forEach(function(el){
     var i=+el.getAttribute('data-size-price');
-    if(i===3){el.textContent='$'+PRICES.mix[3];return}
+    if(i===4){if(rose)el.textContent='$'+PRICES.rose[4];return}
     if(D.material)el.textContent='$'+PRICES[D.material][i];
     else el.textContent='$'+PRICES.rose[i]+' / $'+PRICES.mix[i];
   });
@@ -1275,10 +1315,10 @@ function orderBody(o){
     return h2;
   }
   var insp=[];
-  if(o.occasion)insp.push(o.occasion);
-  if(o.colors&&o.colors.length)insp.push(o.colors.join('、')+tr('orderColorSeries'));
+  if(o.occasion)insp.push(trOcc(o.occasion));
+  if(o.colors&&o.colors.length)insp.push(o.colors.map(trColor).join(LANG==='en'?', ':'、')+tr('orderColorSeries'));
   if(o.keywords)insp.push('“'+esc(o.keywords)+'”');
-  if(o.zodiac)insp.push(o.zodiac);
+  if(o.zodiac)insp.push(trZodiac(o.zodiac));
   if(o.likeId)insp.push(tr('orderRefLike',{title:esc(workTitle(o.likeId))}));
   if(o.specify)insp.push(tr('orderSpecify',{text:esc(o.specifyText)}));
   var h='<div><b>'+trStyle(o.style)+' · '+trMat(o.material)+' · '+(o.size==='c'?tr('orderBudget'):tierName(o.material,o.size))+'</b>　$'+o.total+(o.fee?tr('orderIncludesFee',{fee:o.fee}):'')+'</div>';
@@ -1393,7 +1433,7 @@ function showContactOnly(){
 }
 function submit(){
   var o=JSON.parse(JSON.stringify(D));
-  o.no='LR-'+(nextNo++); o.base=basePrice(D); o.fee=shipFee(D); o.total=total(D); o.createdAt=nowStr();
+  o.no='LR-'+(nextNo++); o.base=basePrice(D); o.fee=shipFee(D); o.total=total(D); o.createdAt=nowStr(); o.lang=LANG;
   var no=needsOwner(D);
   o.status=no?'await_owner':'await_zelle'; if(no)o.pay='';
   ORDERS.push(o);
@@ -1427,7 +1467,7 @@ function submitCartOrder(){
     date:$('#cc-date').value||addDays(1), slot:$('#cc-slot').value==='__other__'?$('#cc-slot-other').value:$('#cc-slot').value,
     method:method, rname:$('#cc-rname').value, rphone:$('#cc-rphone').value, addr:$('#cc-addr').value, zip:'',
     card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value, cemail:$('#cc-cemail').value,
-    pay:pay, status:'await_zelle', createdAt:nowStr()
+    pay:pay, status:'await_zelle', createdAt:nowStr(), lang:LANG
   };
   ORDERS.push(o);
   sendOrderEmails(o);
@@ -1529,8 +1569,8 @@ var ccSubmitBtn=$('#cc-submit'); if(ccSubmitBtn)ccSubmitBtn.addEventListener('cl
 /* ---------- 作品 ---------- */
 var G={occ:'',color:'',sort:'rec'};
 function renderGallery(){
-  $('#g-occ').innerHTML=OCCASIONS.map(function(o){return chip(o,G.occ===o,'data-g-occ="'+o+'"')}).join('');
-  $('#g-color').innerHTML=COLORS.filter(function(c){return shown().some(function(w){return w.colors.indexOf(c.n)>=0})}).map(function(c){return chip(c.n,G.color===c.n,'data-g-color="'+c.n+'"',c.h)}).join('');
+  $('#g-occ').innerHTML=OCCASIONS.map(function(o){return chip(trOcc(o),G.occ===o,'data-g-occ="'+o+'"')}).join('');
+  $('#g-color').innerHTML=COLORS.filter(function(c){return shown().some(function(w){return w.colors.indexOf(c.n)>=0})}).map(function(c){return chip(trColor(c.n),G.color===c.n,'data-g-color="'+c.n+'"',c.h)}).join('');
   var ws=shown().filter(function(w){return (!G.occ||w.occ.indexOf(G.occ)>=0)&&(!G.color||w.colors.indexOf(G.color)>=0)});
   if(G.sort==='price-asc')ws=ws.slice().sort(function(a,b){return PRICES[a.m][0]-PRICES[b.m][0]});
   else if(G.sort==='price-desc')ws=ws.slice().sort(function(a,b){return PRICES[b.m][0]-PRICES[a.m][0]});
