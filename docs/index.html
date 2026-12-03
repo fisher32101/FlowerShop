@@ -350,20 +350,19 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
             <h3 data-i18n="s2StyleTitle">款式</h3>
             <div class="opts c4">
               <label class="opt"><input type="radio" name="style" id="f-style-1" value="花束" checked><b data-i18n="styleBouquet">花束</b><small data-i18n="styleBouquetHint">包装纸手捧花</small></label>
-              <label class="opt"><input type="radio" name="style" id="f-style-2" value="抱抱桶"><b data-i18n="styleBucket">抱抱桶</b><small data-i18n="styleBucketHint">带提手的花桶 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
-              <label class="opt"><input type="radio" name="style" id="f-style-3" value="立式花篮"><b data-i18n="styleBasket">立式花篮</b><small data-i18n="styleBasketHint">开业、庆典 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
-              <label class="opt"><input type="radio" name="style" id="f-style-4" value="永生花"><b data-i18n="styleEverlasting">永生花</b><small data-i18n="styleEverlastingHint">可以长期保存 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-2" value="抱抱桶"><b data-i18n="styleBucket">抱抱桶</b><small data-i18n="styleBucketHint">带提手的花桶 <span class="tbd" data-i18n="priceTbd">联系店主</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-3" value="立式花篮"><b data-i18n="styleBasket">立式花篮</b><small data-i18n="styleBasketHint">开业、庆典 <span class="tbd" data-i18n="priceTbd">联系店主</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-4" value="永生花"><b data-i18n="styleEverlasting">永生花</b><small data-i18n="styleEverlastingHint">可以长期保存 <span class="tbd" data-i18n="priceTbd">联系店主</span></small></label>
             </div>
-            <p class="note warn" id="style-note" hidden data-i18n="s2StyleNote">这个款式的价格还没最终定，目前暂时按花束的价格计算。</p>
+            <p class="note warn" id="style-note" hidden data-i18n="s2StyleNote">这个款式还没有线上定价，点"下一步"会直接看到店主的联系方式，微信或 Instagram 私信她就可以。</p>
           </div>
 
           <div class="block" id="std-material">
             <h3 data-i18n="s2MaterialTitle">花材</h3>
             <div class="opts c2">
-              <label class="opt"><input type="radio" name="material" id="f-mat-rose" value="rose"><b data-i18n="materialRose">纯玫瑰</b><small data-i18n="materialRoseHint">整束只用玫瑰，$98 起</small></label>
-              <label class="opt"><input type="radio" name="material" id="f-mat-mix" value="mix"><b data-i18n="materialMix">多花材</b><small data-i18n="materialMixHint">玫瑰搭配绣球等其他花材，$128 起</small></label>
+              <label class="opt"><input type="radio" name="material" id="f-mat-rose" value="rose"><b data-i18n="materialRose">纯玫瑰</b><small data-i18n="materialRoseHint">厄瓜多尔进口玫瑰，$128 起</small></label>
+              <label class="opt"><input type="radio" name="material" id="f-mat-mix" value="mix"><b data-i18n="materialMix">多花材</b><small data-i18n="materialMixHint">玫瑰搭配绣球等其他花材，$138 起</small></label>
             </div>
-            <label class="check" id="ecuador-row" hidden><input type="checkbox" name="ecuador" id="f-ecuador"><span data-i18n="ecuadorLabel">换成厄瓜多尔玫瑰，每个尺寸 +$20</span></label>
             <label class="check"><input type="checkbox" name="specify" id="f-specify"><span data-i18n="specifyLabel">我要指定花材（需要提前 3 天以上订）</span></label>
             <label class="fld" id="specify-row" hidden><span data-i18n="specifyWhatLabel">想要哪些花</span><input type="text" name="specifyText" id="f-specify-text" maxlength="60" placeholder="例：一定要有白色蝴蝶兰" data-i18n-ph="specifyPh"></label>
           </div>
@@ -371,10 +370,10 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
           <div class="block" id="std-size">
             <h3 data-i18n="s2SizeTitle">尺寸</h3>
             <div class="opts c5" id="size-opts">
-              <label class="opt size"><input type="radio" name="size" id="f-size-0" value="0"><span class="fig"><img src="img/s1.jpg" alt="小花束抱在手里的大小示意"></span><b data-i18n="sizeSmall">小</b><small>直径 20–30cm</small><span class="price" data-size-price="0"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b data-i18n="sizeMedium">中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b data-i18n="sizeLarge">大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b data-i18n="sizeXL">巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
+              <label class="opt size" id="size-opt-0"><input type="radio" name="size" id="f-size-0" value="0"><span class="fig"><img src="img/s1.jpg" alt="小花束抱在手里的大小示意"></span><b>小</b><small>直径 20–30cm</small><span class="price" data-size-price="0"></span></label>
+              <label class="opt size" id="size-opt-1"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b>中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
+              <label class="opt size" id="size-opt-2"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b>大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
+              <label class="opt size" id="size-opt-3"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b data-i18n="sizeXL">巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
               <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b data-i18n="sizeBudget">更高预算</b><small data-i18n="sizeBudgetHint">告诉我们金额，花艺师按这个预算做</small><span class="price">$230 起</span></label>
             </div>
             <label class="fld" id="budget-row" hidden><span data-i18n="budgetLabel">你的预算（美元，230 以上）</span><input type="number" name="budget" id="f-budget" min="230" step="10" inputmode="numeric" placeholder="例：300"></label>
@@ -389,8 +388,9 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
             <h3 data-i18n="s3DateTitle">哪天要</h3>
             <div class="row2">
               <label class="fld"><span data-i18n="s3DateLabel">日期</span><input type="date" name="date" id="f-date"></label>
-              <label class="fld"><span data-i18n="s3SlotLabel">时段 <span class="tbd" data-i18n="slotTbd">时段待定</span></span>
-                <select name="slot" id="f-slot"><option value="" data-i18n="slotPlease">请选择</option><option>上午 8–10 点</option><option>上午 10–12 点</option><option>下午 12–4 点</option><option>傍晚 4–7 点</option><option>晚上 7–10 点</option></select>
+              <label class="fld"><span data-i18n="s3SlotLabelPlain">时段</span>
+                <select id="f-slot"><option value="" data-i18n="slotPlease">请选择</option><option>上午 8–10 点</option><option>上午 10–12 点</option><option>下午 12–4 点</option><option>傍晚 4–7 点</option><option>晚上 7–10 点</option><option value="__other__" data-i18n="slotOther">具体时间点/其他</option></select>
+                <input type="text" id="f-slot-other" hidden data-i18n-ph="slotOtherPh" placeholder="请输入具体时间">
               </label>
             </div>
             <p class="note" id="date-note"></p>
@@ -679,19 +679,21 @@ var I18N={
   styleBouquet:{zh:'花束',en:'Bouquet'},
   styleBouquetHint:{zh:'包装纸手捧花',en:'Wrapped hand-tied bouquet'},
   styleBucket:{zh:'抱抱桶',en:'Hug bucket'},
-  styleBucketHint:{zh:'带提手的花桶 <span class="tbd" data-i18n="priceTbd">价格待定</span>',en:'Bucket with a handle <span class="tbd" data-i18n="priceTbd">price TBD</span>'},
+  styleBucketHint:{zh:'带提手的花桶 <span class="tbd" data-i18n="priceTbd">联系店主</span>',en:'Bucket with a handle <span class="tbd" data-i18n="priceTbd">contact owner</span>'},
   styleBasket:{zh:'立式花篮',en:'Standing basket'},
-  styleBasketHint:{zh:'开业、庆典 <span class="tbd" data-i18n="priceTbd">价格待定</span>',en:'Openings, celebrations <span class="tbd" data-i18n="priceTbd">price TBD</span>'},
+  styleBasketHint:{zh:'开业、庆典 <span class="tbd" data-i18n="priceTbd">联系店主</span>',en:'Openings, celebrations <span class="tbd" data-i18n="priceTbd">contact owner</span>'},
   styleEverlasting:{zh:'永生花',en:'Preserved flowers'},
-  styleEverlastingHint:{zh:'可以长期保存 <span class="tbd" data-i18n="priceTbd">价格待定</span>',en:'Keeps for a long time <span class="tbd" data-i18n="priceTbd">price TBD</span>'},
-  priceTbd:{zh:'价格待定',en:'price TBD'},
-  s2StyleNote:{zh:'这个款式的价格还没最终定，目前暂时按花束的价格计算。',en:'Pricing for this style isn’t finalized yet — it’s calculated using bouquet pricing for now.'},
+  styleEverlastingHint:{zh:'可以长期保存 <span class="tbd" data-i18n="priceTbd">联系店主</span>',en:'Keeps for a long time <span class="tbd" data-i18n="priceTbd">contact owner</span>'},
+  priceTbd:{zh:'联系店主',en:'contact owner'},
+  s2StyleNote:{zh:'这个款式还没有线上定价，点“下一步”会直接看到店主的联系方式，微信或 Instagram 私信她就可以。',en:'This style isn’t priced online yet — tapping “Next” will take you straight to the owner’s contact info; message her on WeChat or Instagram.'},
+  styleContactTitle:{zh:'请直接联系店主',en:'Please contact the shop owner'},
+  styleContactLead:{zh:'这个款式还没有线上定价，微信或 Instagram 私信店主，她会告诉你具体价格和能不能做。',en:'This style isn’t priced online yet — message the owner on WeChat or Instagram and she’ll confirm the price and whether it’s doable.'},
+  btnBackStyle:{zh:'返回改选其他款式',en:'Go back and pick another style'},
   s2MaterialTitle:{zh:'花材',en:'Flowers'},
   materialRose:{zh:'纯玫瑰',en:'Roses only'},
-  materialRoseHint:{zh:'整束只用玫瑰，$98 起',en:'All-rose bouquet, from $98'},
+  materialRoseHint:{zh:'厄瓜多尔进口玫瑰，$128 起',en:'Ecuadorian imported roses, from $128'},
   materialMix:{zh:'多花材',en:'Mixed flowers'},
-  materialMixHint:{zh:'玫瑰搭配绣球等其他花材，$128 起',en:'Roses with hydrangea and other flowers, from $128'},
-  ecuadorLabel:{zh:'换成厄瓜多尔玫瑰，每个尺寸 +$20',en:'Upgrade to Ecuadorian roses, +$20 any size'},
+  materialMixHint:{zh:'玫瑰搭配绣球等其他花材，$138 起',en:'Roses with hydrangea and other flowers, from $138'},
   specifyLabel:{zh:'我要指定花材（需要提前 3 天以上订）',en:'I want to specify exact flowers (needs 3+ days’ notice)'},
   specifyWhatLabel:{zh:'想要哪些花',en:'Which flowers you want'},
   specifyPh:{zh:'例：一定要有白色蝴蝶兰',en:'e.g. must include white orchids'},
@@ -706,9 +708,9 @@ var I18N={
   s3Title:{zh:'日期和取花方式',en:'Date & pickup method'},
   s3DateTitle:{zh:'哪天要',en:'What day'},
   s3DateLabel:{zh:'日期',en:'Date'},
-  s3SlotLabel:{zh:'时段 <span class="tbd" data-i18n="slotTbd">时段待定</span>',en:'Time slot <span class="tbd" data-i18n="slotTbd">TBD</span>'},
   s3SlotLabelPlain:{zh:'时段',en:'Time slot'},
-  slotTbd:{zh:'时段待定',en:'TBD'},
+  slotOther:{zh:'具体时间点/其他',en:'Specific time / other'},
+  slotOtherPh:{zh:'请输入具体时间',en:'Enter a specific time'},
   slotPlease:{zh:'请选择',en:'Please choose'},
   s3MethodTitle:{zh:'怎么拿',en:'How you’ll get it'},
   methodPickup:{zh:'到店自提',en:'Pickup in store'},
@@ -785,8 +787,7 @@ var I18N={
   dnSpecify:{zh:'你指定了花材',en:'You specified exact flowers'},
   dnLeadDays:{zh:'，需要提前 {days} 天订，最早可选 {date}。',en:' — this needs {days} days’ notice, earliest available {date}.'},
   dnWithinLead:{zh:'{days} 天内的订单用店里现有的花材制作，由花艺师搭配。',en:'Orders within {days} days are made with flowers on hand, arranged by our florist.'},
-  dnCutoff:{zh:'当天单下午 {hour} 点前可订',en:'Same-day orders accepted before {hour} PM'},
-  cutoffTbd:{zh:'截单时间待定',en:'cutoff TBD'},
+  dnSameDay:{zh:'最早可以选明天；如果想要当天拿花，请直接联系店主安排。',en:'The earliest date is tomorrow — for same-day flowers, please contact the shop directly.'},
   snNoPrice:{zh:'选好尺寸和花材后显示配送费。',en:'The delivery fee shows once you pick a size and flowers.'},
   snFree:{zh:'订单满 ${amt}，店铺 15 分钟车程范围内免费配送。',en:'Free delivery within 15 minutes of the shop on orders of ${amt}+.'},
   snEstimate:{zh:'低于 ${amt} 由第三方实时配送平台配送，费用按距离现算，这里仅按约 ${fee} 做参考估算',en:'Under ${amt}, a third-party courier delivers at live, distance-based rates — shown here is just a rough estimate of about ${fee}'},
@@ -798,7 +799,6 @@ var I18N={
   rowWant:{zh:'想要的',en:'Wanted'},
   emptyNotFilled:{zh:'还没填',en:'not filled in yet'},
   rowGradFixed:{zh:'毕业季固定款「{title}」',en:'Grad season set "{title}"'},
-  ecuadorSuffix:{zh:'（厄瓜多尔）',en:' (Ecuadorian)'},
   rowSpec:{zh:'规格',en:'Spec'},
   emptyNotChosen:{zh:'还没选',en:'not chosen yet'},
   rowSpecify:{zh:'指定花材',en:'Specified flowers'},
@@ -896,8 +896,8 @@ function orderSummaryText(o){
     lines.push('内容：');
     o.cartItems.forEach(function(it){lines.push('  · '+it.name+(it.size?'（'+it.size+'）':'')+' × '+it.qty+' = $'+(it.price*it.qty))});
   }else{
-    lines.push('款式：'+(o.style||'')+' · '+(MAT[o.material]||o.material||'')+(o.ecuador?'（厄瓜多尔玫瑰）':''));
-    if(o.size)lines.push('尺寸：'+(o.size==='c'?'按预算 $'+o.budget:(SIZE_NAMES[+o.size]||o.size)));
+    lines.push('款式：'+(o.style||'')+' · '+(MAT[o.material]||o.material||''));
+    if(o.size)lines.push('尺寸：'+(o.size==='c'?'按预算 $'+o.budget:(tierName(o.material,o.size)||o.size)));
     if(o.occasion)lines.push('场合：'+o.occasion);
     if(o.colors&&o.colors.length)lines.push('颜色：'+o.colors.join('、'));
     if(o.keywords)lines.push('顾客描述：“'+o.keywords+'”');
@@ -951,9 +951,12 @@ function sendOrderEmails(o){
 }
 
 /* ---------- 规则（来自订花指南；标“待定”的是等店主确认的真实信息） ---------- */
-var PRICES={rose:[98,128,158,188],mix:[128,168,198,228]};
+var PRICES={rose:[128,178,268],mix:[138,168,198,228]};
 var SIZE_NAMES=['小','中','大','巨型'];
-var ECUADOR=20, FREE_SHIP_FROM=168, SHIP_RADIUS_MIN=15, CUTOFF_HOUR=14 /* 待定 */, LEAD_DAYS=3, MIN_BUDGET=230;
+var ROSE_STEMS=['12朵','23朵','36朵'];
+var ROSE_STEMS_EN=['12 stems','23 stems','36 stems'];
+var FREE_SHIP_FROM=168, SHIP_RADIUS_MIN=15, LEAD_DAYS=3, MIN_BUDGET=230;
+function tierName(material,size){return material==='rose'?ROSE_STEMS[+size]:SIZE_NAMES[+size]}
 var OCCASIONS=['生日','纪念日','表白','母亲节','毕业','开业','探望','道歉'];
 var COLORS=[{n:'红',h:'#C8243B'},{n:'粉',h:'#F3A9BE'},{n:'白',h:'#FFFFFF'},{n:'蓝',h:'#7FA8E0'},{n:'香槟',h:'#E8D2B0'},{n:'紫',h:'#A78BD0'},{n:'黄',h:'#F1C744'}];
 var WORKS=[
@@ -969,7 +972,7 @@ var WORKS=[
  {id:'b12',t:'粉蓝混色',colors:['粉','蓝'],m:'mix',occ:['生日','毕业']}
 ];
 var SERIES=[
- {id:'sakura',name:'秒速五厘米',sub:'CHERRY PINK HOUR',desc:'粉色系花束，温柔告白、纪念日常用的配色。',color:'粉'},
+ {id:'sakura',name:'怦然心动',sub:'CHERRY PINK HOUR',desc:'粉色系花束，温柔告白、纪念日常用的配色。',color:'粉'},
  {id:'venice',name:'威尼斯蓝调时刻',sub:'VENICE BLUE HOUR',desc:'蓝紫色系花束，安静内敛的夜色浪漫。',color:'蓝'}
 ];
 function renderGradPicks(){
@@ -1022,7 +1025,7 @@ var MAT={rose:'纯玫瑰',mix:'多花材'};
 var STATUS={await_owner:['等店主确认','warn'],await_pay:['店主已回复，待付款','warn'],declined:['店主做不了','bad'],await_zelle:['待确认收款','warn'],paid:['已付款，待制作','ok'],made:['已做好','ok'],done:['已完成','mute'],cancelled:['已取消','mute']};
 
 /* ---------- 草稿 ---------- */
-function blank(){return {occasion:'',colors:[],likeId:'',keywords:'',zodiac:'',refImg:'',refMode:'swap',style:'花束',material:'',ecuador:false,specify:false,specifyText:'',size:'',budget:'',date:'',slot:'',method:'pickup',rname:'',rphone:'',addr:'',zip:'',damageAck:false,card:'',cname:'',cphone:'',cemail:'',cwechat:'',pay:'rmb',gradId:'',gradSizeIdx:0}}
+function blank(){return {occasion:'',colors:[],likeId:'',keywords:'',zodiac:'',refImg:'',refMode:'swap',style:'花束',material:'',specify:false,specifyText:'',size:'',budget:'',date:'',slot:'',method:'pickup',rname:'',rphone:'',addr:'',zip:'',damageAck:false,card:'',cname:'',cphone:'',cemail:'',cwechat:'',pay:'rmb',gradId:'',gradSizeIdx:0}}
 function gradById(id){return GRAD_PRODUCTS.filter(function(g){return g.id===id})[0]}
 function pickGrad(id,sizeIdx){
   var g=gradById(id); if(!g)return;
@@ -1035,15 +1038,16 @@ function basePrice(d){
   if(d.gradId){var g=gradById(d.gradId);if(!g)return null;return g.sizes?(g.sizes[d.gradSizeIdx]?g.sizes[d.gradSizeIdx].p:null):g.price}
   if(d.size==='c'){var b=parseInt(d.budget,10);return b>=MIN_BUDGET?b:null}
   if(d.size===''||!d.material)return null;
-  return PRICES[d.material][+d.size]+(d.material==='rose'&&d.ecuador?ECUADOR:0);
+  if(d.material==='rose'&&+d.size>2)return null;
+  return PRICES[d.material][+d.size];
 }
 var SHIP_FEE_EST=12; /* 仅供页面上的参考估算，实际配送费由第三方实时配送平台按距离计价 */
 function shipFee(d){var b=basePrice(d);if(d.method!=='delivery'||b==null)return 0;return b>=FREE_SHIP_FROM?0:SHIP_FEE_EST}
 function total(d){var b=basePrice(d);return b==null?null:b+shipFee(d)}
 function needsOwner(d){return !!d.refImg&&d.refMode==='exact'}
 function lead(d){return (needsOwner(d)||d.specify)?LEAD_DAYS:0}
-function minDate(d){var l=lead(d);if(l)return addDays(l);return new Date().getHours()>=CUTOFF_HOUR?addDays(1):addDays(0)}
-function sizeLabel(d){return d.size==='c'?'更高预算':(d.size===''?'':SIZE_NAMES[+d.size])}
+function minDate(d){return addDays(Math.max(lead(d),1))}
+function sizeLabel(d){return d.size==='c'?'更高预算':(d.size===''?'':tierName(d.material,d.size))}
 
 /* ---------- 第 1 步的选项 ---------- */
 function chip(label,pressed,attrs,dot){return '<button type="button" class="chip" aria-pressed="'+(pressed?'true':'false')+'" '+attrs+'>'+(dot?'<span class="dot" style="background:'+dot+'"></span>':'')+esc(label)+'</button>'}
@@ -1080,7 +1084,7 @@ function rows(d,full){
   if(d.gradId){var gp=gradById(d.gradId);var szl=gp&&gp.sizes?('，'+gp.sizes[d.gradSizeIdx].l):'';spec.push(tr('rowGradFixed',{title:esc(gp?gp.t:'')})+szl)}
   else{
     if(d.style)spec.push(d.style);
-    if(d.material)spec.push(MAT[d.material]+(d.material==='rose'&&d.ecuador?tr('ecuadorSuffix'):''));
+    if(d.material)spec.push(MAT[d.material]);
     if(d.size!=='')spec.push(sizeLabel(d));
   }
   r.push([tr('rowSpec'),spec.join(' · ')||'<span class="empty">'+tr('emptyNotChosen')+'</span>']);
@@ -1113,19 +1117,29 @@ function update(){
   $('#ref-mode').hidden=!D.refImg;
   $('#ref-preview').hidden=!D.refImg; if(D.refImg)$('#ref-img').src=D.refImg;
   $('#style-note').hidden=D.style==='花束';
-  $('#ecuador-row').hidden=D.material!=='rose';
   $('#specify-row').hidden=!D.specify;
   $('#budget-row').hidden=D.size!=='c';
+  var rose=D.material==='rose';
+  $('#size-opts').className='opts '+(rose?'c4':'c5');
+  $('#size-opt-3').hidden=rose;
+  if(rose&&D.size==='3'){D.size='';$('#f-size-3').checked=false}
+  var SIZE_KEYS=['sizeSmall','sizeMedium','sizeLarge'], SIZE_HINTS=['直径 20–30cm','直径 30–40cm','直径 40–50cm'];
+  [0,1,2].forEach(function(i){
+    var opt=$('#size-opt-'+i), b=opt.querySelector('b'), s=opt.querySelector('small');
+    if(rose){b.textContent=LANG==='en'?ROSE_STEMS_EN[i]:ROSE_STEMS[i];s.textContent=''}
+    else{b.textContent=tr(SIZE_KEYS[i]);s.textContent=SIZE_HINTS[i]}
+  });
   $$('[data-size-price]').forEach(function(el){
     var i=+el.getAttribute('data-size-price');
-    if(D.material){el.textContent='$'+(PRICES[D.material][i]+(D.material==='rose'&&D.ecuador?ECUADOR:0))}
+    if(i===3){el.textContent='$'+PRICES.mix[3];return}
+    if(D.material)el.textContent='$'+PRICES[D.material][i];
     else el.textContent='$'+PRICES.rose[i]+' / $'+PRICES.mix[i];
   });
   var md=minDate(D), fd=$('#f-date'); fd.min=md;
   var dn=$('#date-note'), l=lead(D);
   if(l){dn.className='note warn';dn.textContent=(needsOwner(D)?tr('dnExactRef'):tr('dnSpecify'))+tr('dnLeadDays',{days:LEAD_DAYS,date:fmt(md)})}
   else if(D.date&&D.date<addDays(LEAD_DAYS)){dn.className='note';dn.textContent=tr('dnWithinLead',{days:LEAD_DAYS})}
-  else{dn.className='note';dn.innerHTML=tr('dnCutoff',{hour:(CUTOFF_HOUR-12)})+' <span class="tbd" data-i18n="cutoffTbd">'+tr('cutoffTbd')+'</span>。'+tr('dnWithinLead',{days:LEAD_DAYS})}
+  else{dn.className='note';dn.textContent=tr('dnSameDay')}
   var deliv=D.method==='delivery'; $('#delivery-block').hidden=!deliv;
   var b=basePrice(D), sn=$('#ship-note'), third=deliv&&b!=null&&b<FREE_SHIP_FROM;
   if(b==null)sn.textContent=tr('snNoPrice');
@@ -1159,7 +1173,7 @@ function check(step){
   if(step===3){
     var md=minDate(D);
     if(!D.date)return tr('errDate');
-    if(D.date<md)return lead(D)?t('errDateLead',{days:LEAD_DAYS,date:fmt(md)}):t('errDateClosed',{date:fmt(md)});
+    if(D.date<md)return lead(D)?tr('errDateLead',{days:LEAD_DAYS,date:fmt(md)}):tr('errDateClosed',{date:fmt(md)});
     if(!D.slot)return tr('errSlot');
     if(D.method==='delivery'){
       if(!D.rname.trim()||!D.rphone.trim()||!D.addr.trim()||!D.zip.trim())return tr('errDeliveryInfo');
@@ -1231,7 +1245,7 @@ function orderBody(o){
   if(o.zodiac)insp.push(o.zodiac);
   if(o.likeId)insp.push('照「'+esc(workTitle(o.likeId))+'」');
   if(o.specify)insp.push('指定花材：'+esc(o.specifyText));
-  var h='<div><b>'+esc(o.style)+' · '+MAT[o.material]+(o.ecuador?'（厄瓜多尔）':'')+' · '+(o.size==='c'?'预算':SIZE_NAMES[+o.size])+'</b>　$'+o.total+(o.fee?'（含配送 $'+o.fee+'）':'')+'</div>';
+  var h='<div><b>'+esc(o.style)+' · '+MAT[o.material]+' · '+(o.size==='c'?'预算':tierName(o.material,o.size))+'</b>　$'+o.total+(o.fee?'（含配送 $'+o.fee+'）':'')+'</div>';
   if(insp.length)h+='<div class="hint">'+insp.join(' · ')+'</div>';
   h+='<div class="hint">'+fmt(o.date)+'，'+esc(o.slot)+' · '+(o.method==='delivery'?'配送给 '+esc(o.rname)+'，'+esc(o.rphone)+'，'+esc(o.addr)+' '+esc(o.zip)+(o.fee?'（第三方配送）':'（专人专车）'):'到店自提')+'</div>';
   if(o.card)h+='<div class="hint">卡片：'+esc(o.card)+'</div>';
@@ -1335,6 +1349,12 @@ function act(a,no){
   renderOwner();renderMine();
 }
 
+function showContactOnly(){
+  var box=$('#done');
+  box.innerHTML='<h2 class="h"><span>'+tr('styleContactTitle')+'</span></h2><p class="lead" style="margin-inline:auto">'+tr('styleContactLead')+'</p>'+contactOwnerHTML()+'<div class="acts"><button type="button" class="btn ghost" id="style-contact-back">'+tr('btnBackStyle')+'</button></div>';
+  form.hidden=true; box.hidden=false;
+  window.scrollTo(0,0);
+}
 function submit(){
   var o=JSON.parse(JSON.stringify(D));
   o.no='LR-'+(nextNo++); o.base=basePrice(D); o.fee=shipFee(D); o.total=total(D); o.createdAt=nowStr();
@@ -1352,7 +1372,7 @@ function submit(){
   window.scrollTo(0,0);
 }
 function reset(){
-  D=blank();cur=1;form.reset();$('#f-ref').value='';
+  D=blank();cur=1;form.reset();$('#f-ref').value='';$('#f-slot-other').hidden=true;$('#f-slot-other').value='';
   form.hidden=false;$('#done').hidden=true;
   [1,2,3,4,5].forEach(function(s){showErr(s,'')});
   renderStep1();update();
@@ -1368,7 +1388,7 @@ function submitCartOrder(){
     no:'LR-'+(nextNo++),
     cartItems:JSON.parse(JSON.stringify(CART)),
     base:base, fee:fee, total:base+fee,
-    date:$('#cc-date').value||addDays(0), slot:$('#cc-slot').value,
+    date:$('#cc-date').value||addDays(1), slot:$('#cc-slot').value,
     method:method, rname:$('#cc-rname').value, rphone:$('#cc-rphone').value, addr:$('#cc-addr').value, zip:'',
     card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value, cemail:$('#cc-cemail').value,
     pay:pay, status:'await_zelle', createdAt:nowStr()
@@ -1391,11 +1411,16 @@ form.addEventListener('submit',function(e){e.preventDefault()});
 function onField(e){
   var t=e.target, n=t.name; if(!n||!(n in D))return;
   D[n]=t.type==='checkbox'?t.checked:t.value;
-  if(n==='material'&&D.material!=='rose'){D.ecuador=false;$('#f-ecuador').checked=false}
   update();
 }
 form.addEventListener('input',onField);
 form.addEventListener('change',onField);
+$('#f-slot').addEventListener('change',function(){
+  if(this.value==='__other__'){D.slot='';$('#f-slot-other').hidden=false;$('#f-slot-other').value='';$('#f-slot-other').focus()}
+  else{D.slot=this.value;$('#f-slot-other').hidden=true;$('#f-slot-other').value=''}
+  update();
+});
+$('#f-slot-other').addEventListener('input',function(){D.slot=this.value;update()});
 form.addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b)return;
   if(b.hasAttribute('data-occ')){var o=b.getAttribute('data-occ');D.occasion=D.occasion===o?'':o;renderStep1();update()}
@@ -1414,12 +1439,14 @@ $('#f-ref').addEventListener('change',function(){
 });
 $('#btn-next').addEventListener('click',function(){
   var m=check(cur); showErr(cur,m); if(m)return;
+  if(cur===2&&!D.gradId&&D.style!=='花束'){showContactOnly();return}
   if(cur<5){cur++;update();$('#steps').scrollIntoView({block:'start'})}
   else{for(var s=1;s<=4;s++){var e=check(s);if(e){cur=s;update();showErr(s,e);return}}submit()}
 });
 $('#btn-back').addEventListener('click',function(){if(cur>1){cur--;update();$('#steps').scrollIntoView({block:'start'})}});
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]'); if(b){act(b.getAttribute('data-act'),b.getAttribute('data-no'));return}
+  if(e.target.id==='style-contact-back'){form.hidden=false;$('#done').hidden=true;return}
   if(e.target.id==='again'){reset();return}
   var g=e.target.closest('[data-g-like]');
   if(g){if(form.hidden)reset();setLike(g.getAttribute('data-g-like'));cur=1;renderStep1();update();location.hash='order';toast('已选好，接着填订花单');return}
@@ -1445,7 +1472,7 @@ document.addEventListener('click',function(e){
   }
   var crm=e.target.closest('[data-cart-remove]');
   if(crm){removeFromCart(crm.getAttribute('data-cart-remove'));return}
-  if(e.target.id==='cart-go'){$('#cart-form-wrap').hidden=false;$('#cart-form-wrap').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(e.target.id==='cart-go'){$('#cc-date').min=addDays(1);$('#cart-form-wrap').hidden=false;$('#cart-form-wrap').scrollIntoView({block:'start',behavior:'smooth'});return}
   var gj=e.target.closest('[data-grad-jump]');
   if(gj){var cid=gj.getAttribute('data-grad-jump');location.hash='grad';setTimeout(function(){var el=document.getElementById('coll-'+cid);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
 });
