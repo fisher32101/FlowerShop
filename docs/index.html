@@ -541,7 +541,9 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
           <option>下午 12–4 点</option>
           <option>傍晚 4–7 点</option>
           <option>晚上 7–10 点</option>
+          <option value="__other__" data-i18n="slotOther">具体时间点/其他</option>
         </select>
+        <input type="text" id="cc-slot-other" hidden data-i18n-ph="slotOtherPh" placeholder="请输入具体时间">
       </label>
       <div class="opts c2">
         <label class="opt"><input type="radio" name="cc-method" id="cc-m-pickup" value="pickup" checked><b data-i18n="methodPickup">到店自提</b><small data-i18n="methodPickupHint">圣路易斯（St. Louis），近 WashU <span class="tbd" data-i18n="addrTbd">门牌号待定</span></small></label>
@@ -1388,7 +1390,7 @@ function submitCartOrder(){
     no:'LR-'+(nextNo++),
     cartItems:JSON.parse(JSON.stringify(CART)),
     base:base, fee:fee, total:base+fee,
-    date:$('#cc-date').value||addDays(1), slot:$('#cc-slot').value,
+    date:$('#cc-date').value||addDays(1), slot:$('#cc-slot').value==='__other__'?$('#cc-slot-other').value:$('#cc-slot').value,
     method:method, rname:$('#cc-rname').value, rphone:$('#cc-rphone').value, addr:$('#cc-addr').value, zip:'',
     card:$('#cc-card').value, cname:$('#cc-cname').value, cphone:$('#cc-cphone').value, cemail:$('#cc-cemail').value,
     pay:pay, status:'await_zelle', createdAt:nowStr()
@@ -1402,6 +1404,7 @@ function submitCartOrder(){
   box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p>'+txt+'<div class="acts"><a class="btn" href="#orders" data-i18n="navOrders">'+tr('navOrders')+'</a></div>';
   $('#cart-list').hidden=true;$('#cart-summary').hidden=true;$('#cart-form-wrap').hidden=true;box.hidden=false;
   CART=[];saveCart();updateCartBadge();
+  $('#cc-slot').value='';$('#cc-slot-other').hidden=true;$('#cc-slot-other').value='';
   renderOwner();renderMine();
   window.scrollTo(0,0);
 }
@@ -1421,6 +1424,10 @@ $('#f-slot').addEventListener('change',function(){
   update();
 });
 $('#f-slot-other').addEventListener('input',function(){D.slot=this.value;update()});
+$('#cc-slot').addEventListener('change',function(){
+  $('#cc-slot-other').hidden=this.value!=='__other__';
+  if(this.value==='__other__'){$('#cc-slot-other').value='';$('#cc-slot-other').focus()}
+});
 form.addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b)return;
   if(b.hasAttribute('data-occ')){var o=b.getAttribute('data-occ');D.occasion=D.occasion===o?'':o;renderStep1();update()}
