@@ -265,9 +265,9 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 <header class="top"><div class="wrap">
   <div class="brand"><span class="brand-name">La Rose Boutique</span><span class="brand-sub">"Bloom in Brilliance" · <span data-i18n="brandSub">订花</span></span></div>
   <nav class="nav" aria-label="页面">
-    <a href="#order" data-nav="order" data-i18n="navOrder">下单</a>
     <a href="#grad" data-nav="grad" data-i18n="navGrad">毕业季</a>
     <a href="#gallery" data-nav="gallery" data-i18n="navGallery">作品</a>
+    <a href="#order" data-nav="order" data-i18n="navOrder">自定义</a>
     <a href="#orders" data-nav="orders" data-i18n="navOrders">查订单</a>
     <a href="#cart" data-nav="cart" class="cart-link">🛒 <span data-i18n="navCart">购物车</span><span class="cart-badge" id="cart-badge" hidden>0</span></a>
     <button type="button" class="chip" id="lang-toggle" aria-label="Switch language / 切换语言">EN</button>
@@ -278,13 +278,6 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 
 <!-- ============ 下单 ============ -->
 <section id="view-order" hidden>
-  <div class="hero">
-    <img src="img/brand-poster.jpg" alt="La Rose Boutique 店面概念图：白色铁艺橱窗，中央喷泉和鲜花，门口一张小圆桌">
-    <div class="hero-body">
-      <span class="hero-tag">“Bloom in Brilliance”</span>
-      <p class="lead" data-i18n="heroLead">店面概念图里的气氛——白色铁艺窗、喷泉、鲜花和一张小圆桌，是这次网站视觉想对上的感觉。</p>
-    </div>
-  </div>
   <div class="order-grid">
     <div class="flow">
       <ol class="steps" id="steps">
@@ -494,7 +487,6 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <div class="works-row" id="grad-picks-row"></div>
   </div>
 
-  <p class="grad-note" data-i18n="gradNote">下面几个系列是按现有照片的场合、色系先分的组，名字和具体收哪几张图，店主可以再调整。</p>
   <div id="series-wrap"></div>
 
   <h2 class="h" style="margin-top:28px"><span data-i18n="galleryFindTitle">按场合或颜色找</span></h2>
@@ -657,12 +649,22 @@ var LANG=(function(){try{return localStorage.getItem(LKEY)==='en'?'en':'zh'}catc
 var I18N={
   tbd:{zh:'待定',en:'TBD'},
   brandSub:{zh:'订花',en:'Order Flowers'},
-  navOrder:{zh:'下单',en:'Order'},
+  navOrder:{zh:'自定义',en:'Custom Order'},
   navGrad:{zh:'毕业季',en:'Grad Season'},
   navGallery:{zh:'作品',en:'Gallery'},
+  heroBrandDesc:{zh:'圣路易斯本地花艺工作室 · 近 WashU，鲜花设计与定制礼赠',en:'A St. Louis flower studio near WashU — custom floral design and gifting'},
+  heroBrandCta:{zh:'去看作品',en:'Browse gallery'},
+  viewCollection:{zh:'看这个系列',en:'View this collection'},
+  collTaglineGreen:{zh:'野心，是另一种盛开的方式',en:'Ambition is another way of blooming.'},
+  collTaglineBlue:{zh:'心有所向，自有远方',en:'With your heart set on it, the distance takes care of itself.'},
+  collTaglinePink:{zh:'因相遇而美好，因陪伴而盛放',en:'Beautiful because we met, blooming because we stayed.'},
+  seriesViewAll:{zh:'看这个系列的全部作品',en:'View all of this collection'},
+  seriesSakuraName:{zh:'怦然心动',en:'Heart Skip'},
+  seriesSakuraDesc:{zh:'粉色系花束，温柔告白、纪念日常用的配色。',en:'Pink-toned bouquets for tender confessions and anniversaries.'},
+  seriesVeniceName:{zh:'威尼斯蓝调时刻',en:'Venice Blue Hour'},
+  seriesVeniceDesc:{zh:'蓝紫色系花束，安静内敛的夜色浪漫。',en:'Blue-violet bouquets with a quiet, romantic evening mood.'},
   navOrders:{zh:'查订单',en:'My Orders'},
   navCart:{zh:'购物车',en:'Cart'},
-  heroLead:{zh:'店面概念图里的气氛——白色铁艺窗、喷泉、鲜花和一张小圆桌，是这次网站视觉想对上的感觉。',en:'The mood in our storefront concept art — white ironwork windows, a fountain, fresh flowers and a little round table — is the feeling this site aims for.'},
   stepLbl1:{zh:'想要什么样的',en:'What you want'},
   stepLbl2:{zh:'款式和尺寸',en:'Style & size'},
   stepLbl3:{zh:'日期和取花',en:'Date & pickup'},
@@ -791,7 +793,6 @@ var I18N={
   ticketTitle:{zh:'订花单',en:'Order Slip'},
   gradTitle:{zh:'毕业花束系列',en:'Graduation Collection'},
   gradLead:{zh:'WINTER2026 毕业季，三个系列、$108 起。固定款式、固定价格，加入购物车后一起结算。',en:'Winter 2026 graduation season — three collections from $108. Fixed styles and prices; add to cart to check out together.'},
-  gradNote:{zh:'下面几个系列是按现有照片的场合、色系先分的组，名字和具体收哪几张图，店主可以再调整。',en:'These groupings are sorted from existing photos by occasion and color — names and exact photos can still be adjusted by the owner.'},
   galleryFindTitle:{zh:'按场合或颜色找',en:'Browse by occasion or color'},
   sortLabel:{zh:'排序',en:'Sort'},
   sortRec:{zh:'推荐排序',en:'Recommended'},
@@ -914,6 +915,9 @@ function setLang(l){
   if(typeof renderCart==='function')renderCart();
   if(typeof renderGrad==='function')renderGrad();
   if(typeof renderOwner==='function')renderOwner();
+  if(typeof renderSeries==='function')renderSeries();
+  if(typeof renderGradPicks==='function')renderGradPicks();
+  if(typeof CAROUSEL_REFRESH!=='undefined')CAROUSEL_REFRESH.forEach(function(fn){fn()});
 }
 
 /* ---------- 邮件通知（EmailJS，纯前端，免后端）----------
@@ -1042,29 +1046,29 @@ var WORKS=[
  {id:'b12',t:'粉蓝混色',colors:['粉','蓝'],m:'mix',occ:['生日','毕业']}
 ];
 var SERIES=[
- {id:'sakura',name:'怦然心动',sub:'CHERRY PINK HOUR',desc:'粉色系花束，温柔告白、纪念日常用的配色。',color:'粉'},
- {id:'venice',name:'威尼斯蓝调时刻',sub:'VENICE BLUE HOUR',desc:'蓝紫色系花束，安静内敛的夜色浪漫。',color:'蓝'}
+ {id:'sakura',nameKey:'seriesSakuraName',sub:'CHERRY PINK HOUR',descKey:'seriesSakuraDesc',color:'粉'},
+ {id:'venice',nameKey:'seriesVeniceName',sub:'VENICE BLUE HOUR',descKey:'seriesVeniceDesc',color:'蓝'}
 ];
 function renderGradPicks(){
   var el=$('#grad-picks-row'); if(!el)return;
   el.innerHTML=COLLECTIONS.map(function(c){
     return '<button type="button" class="work-mini" style="border:none;background:none;text-align:left;cursor:pointer;padding:0" data-grad-jump="'+c.id+'">'+
-      '<img src="'+esc(c.banner)+'" alt="'+esc(c.name)+'"><span><b style="font-weight:700">'+esc(c.cn)+'</b><br>'+esc(c.tagline)+'</span></button>';
+      '<img src="'+esc(c.banner)+'" alt="'+esc(c.name)+'"><span><b style="font-weight:700">'+esc(c.cn)+'</b><br>'+esc(tr(c.taglineKey))+'</span></button>';
   }).join('');
 }
 function seriesWorks(s){return shown().filter(function(w){return s.occ?w.occ.indexOf(s.occ)>=0:w.colors.indexOf(s.color)>=0})}
 function renderSeries(){
   $('#series-wrap').innerHTML=SERIES.map(function(s){
     var ws=seriesWorks(s); if(!ws.length)return '';
-    return '<div class="series"><div class="series-h"><b>'+esc(s.name)+'</b><i>'+esc(s.sub)+'</i></div><p class="lead">'+esc(s.desc)+'</p>'+
+    return '<div class="series"><div class="series-h"><b>'+esc(tr(s.nameKey))+'</b><i>'+esc(s.sub)+'</i></div><p class="lead">'+esc(tr(s.descKey))+'</p>'+
       '<div class="works-row">'+ws.slice(0,6).map(function(w){return '<div class="work-mini"><img src="'+esc(w.src)+'" alt="'+esc(w.t)+'" loading="lazy"><span>'+esc(w.t)+'</span></div>'}).join('')+'</div>'+
-      '<button type="button" class="link" data-series-view="'+s.id+'" style="margin-top:10px">看这个系列的全部作品</button></div>';
+      '<button type="button" class="link" data-series-view="'+s.id+'" style="margin-top:10px">'+esc(tr('seriesViewAll'))+'</button></div>';
   }).join('');
 }
 var COLLECTIONS=[
- {id:'green',name:"THE GRADUATION PHOTO EDIT",cn:'学士照系列 · 绿',tagline:'野心，是另一种盛开的方式',sub:'THE ART OF AMBITION',banner:'img/banner_green.jpg'},
- {id:'blue',name:"THE GENTLEMAN'S EDIT",cn:'先生系列 · 蓝',tagline:'心有所向，自有远方',sub:'THE ART OF BECOMING',banner:'img/banner_blue.jpg'},
- {id:'pink',name:"THE LADIES' EDIT",cn:'女士系列 · 粉',tagline:'因相遇而美好，因陪伴而盛放',sub:'THE ART OF CONNECTION',banner:'img/banner_pink.jpg'}
+ {id:'green',name:"THE GRADUATION PHOTO EDIT",cn:'学士照系列 · 绿',taglineKey:'collTaglineGreen',sub:'THE ART OF AMBITION',banner:'img/banner_green.jpg'},
+ {id:'blue',name:"THE GENTLEMAN'S EDIT",cn:'先生系列 · 蓝',taglineKey:'collTaglineBlue',sub:'THE ART OF BECOMING',banner:'img/banner_blue.jpg'},
+ {id:'pink',name:"THE LADIES' EDIT",cn:'女士系列 · 粉',taglineKey:'collTaglinePink',sub:'THE ART OF CONNECTION',banner:'img/banner_pink.jpg'}
 ];
 var GRAD_PRODUCTS=[
  {id:'g1',col:'green',t:'斯莱特林抱抱桶花礼',style:'抱抱桶',m:'mix',price:248,src:'img/g1_baobaotong.jpg'},
@@ -1707,6 +1711,7 @@ $('#owner-pass-go').addEventListener('click',tryOwnerUnlock);
 $('#owner-pass').addEventListener('keydown',function(e){if(e.key==='Enter')tryOwnerUnlock()});
 
 /* ---------- 轮播 ---------- */
+var CAROUSEL_REFRESH=[];
 function initCarousel(id,slides,interval){
   var root=$('#'+id); if(!root||!slides||!slides.length)return;
   var idx=0, timer;
@@ -1726,11 +1731,14 @@ function initCarousel(id,slides,interval){
   }
   function renderCaption(i){
     var s=slides[i], h='';
-    if(s.desc)h+='<p>'+esc(s.desc)+'</p>';
-    if(s.cta)h+='<button type="button" class="btn sm ghost" data-car-cta>'+esc(s.cta)+'</button>';
+    var descText=s.descKey?tr(s.descKey):s.desc;
+    var ctaText=s.ctaKey?tr(s.ctaKey):s.cta;
+    if(descText)h+='<p>'+esc(descText)+'</p>';
+    if(ctaText)h+='<button type="button" class="btn sm ghost" data-car-cta>'+esc(ctaText)+'</button>';
     cap.innerHTML=h;
     var b=cap.querySelector('[data-car-cta]'); if(b)b.addEventListener('click',function(){navigateSlide(s)});
   }
+  CAROUSEL_REFRESH.push(function(){renderCaption(idx)});
   function go(i){
     idx=(i+slides.length)%slides.length;
     track.style.transform='translateX(-'+(idx*100)+'%)';
@@ -1761,15 +1769,15 @@ function initCarousel(id,slides,interval){
   go(0);start();
 }
 initCarousel('hero-carousel',[
-  {img:'img/brand-poster.jpg',desc:'圣路易斯本地花艺工作室 · 近 WashU，鲜花设计与定制礼赠',cta:'去看作品',href:'gallery'},
-  {img:'img/banner_green.jpg',desc:'野心，是另一种盛开的方式',cta:'看这个系列',href:'grad',anchor:'coll-green'},
-  {img:'img/banner_blue.jpg',desc:'心有所向，自有远方',cta:'看这个系列',href:'grad',anchor:'coll-blue'},
-  {img:'img/banner_pink.jpg',desc:'因相遇而美好，因陪伴而盛放',cta:'看这个系列',href:'grad',anchor:'coll-pink'}
+  {img:'img/brand-poster.jpg',descKey:'heroBrandDesc',ctaKey:'heroBrandCta',href:'gallery'},
+  {img:'img/banner_green.jpg',descKey:'collTaglineGreen',ctaKey:'viewCollection',href:'grad',anchor:'coll-green'},
+  {img:'img/banner_blue.jpg',descKey:'collTaglineBlue',ctaKey:'viewCollection',href:'grad',anchor:'coll-blue'},
+  {img:'img/banner_pink.jpg',descKey:'collTaglinePink',ctaKey:'viewCollection',href:'grad',anchor:'coll-pink'}
 ],5000);
 initCarousel('grad-carousel',[
-  {img:'img/banner_green.jpg',desc:'野心，是另一种盛开的方式',cta:'看这个系列',anchor:'coll-green'},
-  {img:'img/banner_blue.jpg',desc:'心有所向，自有远方',cta:'看这个系列',anchor:'coll-blue'},
-  {img:'img/banner_pink.jpg',desc:'因相遇而美好，因陪伴而盛放',cta:'看这个系列',anchor:'coll-pink'}
+  {img:'img/banner_green.jpg',descKey:'collTaglineGreen',ctaKey:'viewCollection',anchor:'coll-green'},
+  {img:'img/banner_blue.jpg',descKey:'collTaglineBlue',ctaKey:'viewCollection',anchor:'coll-blue'},
+  {img:'img/banner_pink.jpg',descKey:'collTaglinePink',ctaKey:'viewCollection',anchor:'coll-pink'}
 ],4500);
 
 renderStep1();update();renderGrad();renderGallery();renderSeries();renderGradPicks();renderOwner();renderMine();renderWorksAdmin();renderCart();updateCartBadge();route();
