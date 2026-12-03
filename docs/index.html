@@ -263,16 +263,17 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 @media (prefers-reduced-motion:no-preference){.opt,.chip,.btn{transition:background-color .15s,border-color .15s}}
 </style>
 
-<div class="demo-strip"><div class="wrap">演示样板：给 La Rose Boutique 确认流程用，不会真的下单或扣款。标着 <span class="tbd">待定</span> 的地方是等店主补充的信息。</div></div>
+<div class="demo-strip"><div class="wrap" data-i18n="demoStrip">演示样板：给 La Rose Boutique 确认流程用，不会真的下单或扣款。标着 <span class="tbd" data-i18n="tbd">待定</span> 的地方是等店主补充的信息。</div></div>
 
 <header class="top"><div class="wrap">
-  <div class="brand"><span class="brand-name">La Rose Boutique</span><span class="brand-sub">"Bloom in Brilliance" · 订花</span></div>
+  <div class="brand"><span class="brand-name">La Rose Boutique</span><span class="brand-sub">"Bloom in Brilliance" · <span data-i18n="brandSub">订花</span></span></div>
   <nav class="nav" aria-label="页面">
-    <a href="#order" data-nav="order">下单</a>
-    <a href="#grad" data-nav="grad">毕业季</a>
-    <a href="#gallery" data-nav="gallery">作品</a>
-    <a href="#orders" data-nav="orders">查订单</a>
-    <a href="#cart" data-nav="cart" class="cart-link">🛒 购物车<span class="cart-badge" id="cart-badge" hidden>0</span></a>
+    <a href="#order" data-nav="order" data-i18n="navOrder">下单</a>
+    <a href="#grad" data-nav="grad" data-i18n="navGrad">毕业季</a>
+    <a href="#gallery" data-nav="gallery" data-i18n="navGallery">作品</a>
+    <a href="#orders" data-nav="orders" data-i18n="navOrders">查订单</a>
+    <a href="#cart" data-nav="cart" class="cart-link">🛒 <span data-i18n="navCart">购物车</span><span class="cart-badge" id="cart-badge" hidden>0</span></a>
+    <button type="button" class="chip" id="lang-toggle" aria-label="Switch language / 切换语言">EN</button>
   </nav>
 </div></header>
 
@@ -284,55 +285,55 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <img src="img/brand-poster.jpg" alt="La Rose Boutique 店面概念图：白色铁艺橱窗，中央喷泉和鲜花，门口一张小圆桌">
     <div class="hero-body">
       <span class="hero-tag">“Bloom in Brilliance”</span>
-      <p class="lead">店面概念图里的气氛——白色铁艺窗、喷泉、鲜花和一张小圆桌，是这次网站视觉想对上的感觉。</p>
+      <p class="lead" data-i18n="heroLead">店面概念图里的气氛——白色铁艺窗、喷泉、鲜花和一张小圆桌，是这次网站视觉想对上的感觉。</p>
     </div>
   </div>
   <div class="order-grid">
     <div class="flow">
       <ol class="steps" id="steps">
-        <li data-s="1"><span class="n">1</span><span class="lbl">想要什么样的</span></li>
-        <li data-s="2"><span class="n">2</span><span class="lbl">款式和尺寸</span></li>
-        <li data-s="3"><span class="n">3</span><span class="lbl">日期和取花</span></li>
-        <li data-s="4"><span class="n">4</span><span class="lbl">卡片和联系方式</span></li>
-        <li data-s="5"><span class="n">5</span><span class="lbl">核对并付款</span></li>
+        <li data-s="1"><span class="n">1</span><span class="lbl" data-i18n="stepLbl1">想要什么样的</span></li>
+        <li data-s="2"><span class="n">2</span><span class="lbl" data-i18n="stepLbl2">款式和尺寸</span></li>
+        <li data-s="3"><span class="n">3</span><span class="lbl" data-i18n="stepLbl3">日期和取花</span></li>
+        <li data-s="4"><span class="n">4</span><span class="lbl" data-i18n="stepLbl4">卡片和联系方式</span></li>
+        <li data-s="5"><span class="n">5</span><span class="lbl" data-i18n="stepLbl5">核对并付款</span></li>
       </ol>
 
       <form id="wizard" novalidate>
         <!-- 1 -->
         <section class="step" data-step="1">
-          <h2 class="h"><span>想要什么样的花</span></h2>
-          <p class="lead">下面三样填一样就行，也可以都填。说得越清楚，花艺师越知道怎么做。</p>
+          <h2 class="h"><span data-i18n="s1Title">想要什么样的花</span></h2>
+          <p class="lead" data-i18n="s1Lead">下面三样填一样就行，也可以都填。说得越清楚，花艺师越知道怎么做。</p>
 
           <div class="block">
-            <h3>送花的场合</h3>
+            <h3 data-i18n="s1OccTitle">送花的场合</h3>
             <div class="chips" id="occ-chips"></div>
-            <p class="hint" id="occ-hint">选一个场合，可以看到店里做过的同类作品。</p>
+            <p class="hint" id="occ-hint" data-i18n="s1OccHint">选一个场合，可以看到店里做过的同类作品。</p>
             <div class="works-row" id="occ-works" hidden></div>
             <p class="note" id="like-note" hidden></p>
           </div>
 
           <div class="block">
-            <h3>颜色和感觉</h3>
+            <h3 data-i18n="s1ColorTitle">颜色和感觉</h3>
             <div class="chips" id="color-chips"></div>
             <div class="row2">
-              <label class="fld"><span>关键词（选填）</span><input id="f-keywords" name="keywords" type="text" maxlength="60" placeholder="例：温柔、清新、不要太满"></label>
-              <label class="fld"><span>对方的星座（选填）</span>
-                <select id="f-zodiac" name="zodiac"><option value="">不填</option><option>白羊座</option><option>金牛座</option><option>双子座</option><option>巨蟹座</option><option>狮子座</option><option>处女座</option><option>天秤座</option><option>天蝎座</option><option>射手座</option><option>摩羯座</option><option>水瓶座</option><option>双鱼座</option></select>
+              <label class="fld"><span data-i18n="s1KeywordsLabel">关键词（选填）</span><input id="f-keywords" name="keywords" type="text" maxlength="60" placeholder="例：温柔、清新、不要太满" data-i18n-ph="s1KeywordsPh"></label>
+              <label class="fld"><span data-i18n="s1ZodiacLabel">对方的星座（选填）</span>
+                <select id="f-zodiac" name="zodiac"><option value="" data-i18n="zodiacNone">不填</option><option>白羊座</option><option>金牛座</option><option>双子座</option><option>巨蟹座</option><option>狮子座</option><option>处女座</option><option>天秤座</option><option>天蝎座</option><option>射手座</option><option>摩羯座</option><option>水瓶座</option><option>双鱼座</option></select>
               </label>
             </div>
           </div>
 
           <div class="block">
-            <h3>参考图</h3>
-            <p class="hint">有喜欢的图片就传上来，花艺师会照着这个感觉做。</p>
+            <h3 data-i18n="s1RefTitle">参考图</h3>
+            <p class="hint" data-i18n="s1RefHint">有喜欢的图片就传上来，花艺师会照着这个感觉做。</p>
             <div class="upload">
               <input type="file" id="f-ref" accept="image/*">
-              <label for="f-ref" class="btn ghost">选一张图片</label>
-              <div id="ref-preview" hidden><img class="thumb" id="ref-img" alt="你上传的参考图"><button type="button" class="link" id="ref-clear">移除</button></div>
+              <label for="f-ref" class="btn ghost" data-i18n="s1RefChoose">选一张图片</label>
+              <div id="ref-preview" hidden><img class="thumb" id="ref-img" alt="你上传的参考图"><button type="button" class="link" id="ref-clear" data-i18n="s1RefClear">移除</button></div>
             </div>
             <div class="opts c2" id="ref-mode" hidden>
-              <label class="opt"><input type="radio" name="refMode" id="f-ref-swap" value="swap" checked><b>花材可以用相近的替换</b><small>按图里的感觉做，现在就能付款。</small></label>
-              <label class="opt"><input type="radio" name="refMode" id="f-ref-exact" value="exact"><b>必须和图一样</b><small>店主先看图确认能不能做，确认后再付款。最早 3 天后取花。</small></label>
+              <label class="opt"><input type="radio" name="refMode" id="f-ref-swap" value="swap" checked><b data-i18n="s1RefSwap">花材可以用相近的替换</b><small data-i18n="s1RefSwapHint">按图里的感觉做，现在就能付款。</small></label>
+              <label class="opt"><input type="radio" name="refMode" id="f-ref-exact" value="exact"><b data-i18n="s1RefExact">必须和图一样</b><small data-i18n="s1RefExactHint">店主先看图确认能不能做，确认后再付款。最早 3 天后取花。</small></label>
             </div>
           </div>
           <p class="err" id="err-1" hidden></p>
@@ -340,105 +341,105 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 
         <!-- 2 -->
         <section class="step" data-step="2" hidden>
-          <h2 class="h"><span>款式、尺寸和花材</span></h2>
-          <p class="lead">选完就能看到价格，价格来自店里的订花指南。</p>
+          <h2 class="h"><span data-i18n="s2Title">款式、尺寸和花材</span></h2>
+          <p class="lead" data-i18n="s2Lead">选完就能看到价格，价格来自店里的订花指南。</p>
 
           <div class="block" id="grad-spec" hidden>
-            <h3>毕业季固定款</h3>
+            <h3 data-i18n="s2GradTitle">毕业季固定款</h3>
             <div class="grad-pick" id="grad-pick-box"></div>
-            <button type="button" class="link" id="grad-clear">换一款，不用固定款了</button>
+            <button type="button" class="link" id="grad-clear" data-i18n="s2GradChange">换一款，不用固定款了</button>
           </div>
 
           <div class="block" id="std-style">
-            <h3>款式</h3>
+            <h3 data-i18n="s2StyleTitle">款式</h3>
             <div class="opts c4">
-              <label class="opt"><input type="radio" name="style" id="f-style-1" value="花束" checked><b>花束</b><small>包装纸手捧花</small></label>
-              <label class="opt"><input type="radio" name="style" id="f-style-2" value="抱抱桶"><b>抱抱桶</b><small>带提手的花桶 <span class="tbd">价格待定</span></small></label>
-              <label class="opt"><input type="radio" name="style" id="f-style-3" value="立式花篮"><b>立式花篮</b><small>开业、庆典 <span class="tbd">价格待定</span></small></label>
-              <label class="opt"><input type="radio" name="style" id="f-style-4" value="永生花"><b>永生花</b><small>可以长期保存 <span class="tbd">价格待定</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-1" value="花束" checked><b data-i18n="styleBouquet">花束</b><small data-i18n="styleBouquetHint">包装纸手捧花</small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-2" value="抱抱桶"><b data-i18n="styleBucket">抱抱桶</b><small data-i18n="styleBucketHint">带提手的花桶 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-3" value="立式花篮"><b data-i18n="styleBasket">立式花篮</b><small data-i18n="styleBasketHint">开业、庆典 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
+              <label class="opt"><input type="radio" name="style" id="f-style-4" value="永生花"><b data-i18n="styleEverlasting">永生花</b><small data-i18n="styleEverlastingHint">可以长期保存 <span class="tbd" data-i18n="priceTbd">价格待定</span></small></label>
             </div>
-            <p class="note warn" id="style-note" hidden>这个款式的价格还没定，演示里暂时按花束的价格计算。</p>
+            <p class="note warn" id="style-note" hidden data-i18n="s2StyleNote">这个款式的价格还没定，演示里暂时按花束的价格计算。</p>
           </div>
 
           <div class="block" id="std-material">
-            <h3>花材</h3>
+            <h3 data-i18n="s2MaterialTitle">花材</h3>
             <div class="opts c2">
-              <label class="opt"><input type="radio" name="material" id="f-mat-rose" value="rose"><b>纯玫瑰</b><small>整束只用玫瑰，$98 起</small></label>
-              <label class="opt"><input type="radio" name="material" id="f-mat-mix" value="mix"><b>多花材</b><small>玫瑰搭配绣球等其他花材，$128 起</small></label>
+              <label class="opt"><input type="radio" name="material" id="f-mat-rose" value="rose"><b data-i18n="materialRose">纯玫瑰</b><small data-i18n="materialRoseHint">整束只用玫瑰，$98 起</small></label>
+              <label class="opt"><input type="radio" name="material" id="f-mat-mix" value="mix"><b data-i18n="materialMix">多花材</b><small data-i18n="materialMixHint">玫瑰搭配绣球等其他花材，$128 起</small></label>
             </div>
-            <label class="check" id="ecuador-row" hidden><input type="checkbox" name="ecuador" id="f-ecuador"><span>换成厄瓜多尔玫瑰，每个尺寸 +$20</span></label>
-            <label class="check"><input type="checkbox" name="specify" id="f-specify"><span>我要指定花材（需要提前 3 天以上订）</span></label>
-            <label class="fld" id="specify-row" hidden><span>想要哪些花</span><input type="text" name="specifyText" id="f-specify-text" maxlength="60" placeholder="例：一定要有白色蝴蝶兰"></label>
+            <label class="check" id="ecuador-row" hidden><input type="checkbox" name="ecuador" id="f-ecuador"><span data-i18n="ecuadorLabel">换成厄瓜多尔玫瑰，每个尺寸 +$20</span></label>
+            <label class="check"><input type="checkbox" name="specify" id="f-specify"><span data-i18n="specifyLabel">我要指定花材（需要提前 3 天以上订）</span></label>
+            <label class="fld" id="specify-row" hidden><span data-i18n="specifyWhatLabel">想要哪些花</span><input type="text" name="specifyText" id="f-specify-text" maxlength="60" placeholder="例：一定要有白色蝴蝶兰" data-i18n-ph="specifyPh"></label>
           </div>
 
           <div class="block" id="std-size">
-            <h3>尺寸</h3>
+            <h3 data-i18n="s2SizeTitle">尺寸</h3>
             <div class="opts c5" id="size-opts">
-              <label class="opt size"><input type="radio" name="size" id="f-size-0" value="0"><span class="fig"><img src="img/s1.jpg" alt="小花束抱在手里的大小示意"></span><b>小</b><small>直径 20–30cm</small><span class="price" data-size-price="0"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b>中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b>大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b>巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
-              <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b>更高预算</b><small>告诉我们金额，花艺师按这个预算做</small><span class="price">$230 起</span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-0" value="0"><span class="fig"><img src="img/s1.jpg" alt="小花束抱在手里的大小示意"></span><b data-i18n="sizeSmall">小</b><small>直径 20–30cm</small><span class="price" data-size-price="0"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b data-i18n="sizeMedium">中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b data-i18n="sizeLarge">大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b data-i18n="sizeXL">巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
+              <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b data-i18n="sizeBudget">更高预算</b><small data-i18n="sizeBudgetHint">告诉我们金额，花艺师按这个预算做</small><span class="price">$230 起</span></label>
             </div>
-            <label class="fld" id="budget-row" hidden><span>你的预算（美元，230 以上）</span><input type="number" name="budget" id="f-budget" min="230" step="10" inputmode="numeric" placeholder="例：300"></label>
+            <label class="fld" id="budget-row" hidden><span data-i18n="budgetLabel">你的预算（美元，230 以上）</span><input type="number" name="budget" id="f-budget" min="230" step="10" inputmode="numeric" placeholder="例：300"></label>
           </div>
           <p class="err" id="err-2" hidden></p>
         </section>
 
         <!-- 3 -->
         <section class="step" data-step="3" hidden>
-          <h2 class="h"><span>日期和取花方式</span></h2>
+          <h2 class="h"><span data-i18n="s3Title">日期和取花方式</span></h2>
           <div class="block">
-            <h3>哪天要</h3>
+            <h3 data-i18n="s3DateTitle">哪天要</h3>
             <div class="row2">
-              <label class="fld"><span>日期</span><input type="date" name="date" id="f-date"></label>
-              <label class="fld"><span>时段 <span class="tbd">时段待定</span></span>
-                <select name="slot" id="f-slot"><option value="">请选择</option><option>上午 8–10 点</option><option>上午 10–12 点</option><option>下午 12–4 点</option><option>傍晚 4–7 点</option><option>晚上 7–10 点</option></select>
+              <label class="fld"><span data-i18n="s3DateLabel">日期</span><input type="date" name="date" id="f-date"></label>
+              <label class="fld"><span data-i18n="s3SlotLabel">时段 <span class="tbd" data-i18n="slotTbd">时段待定</span></span>
+                <select name="slot" id="f-slot"><option value="" data-i18n="slotPlease">请选择</option><option>上午 8–10 点</option><option>上午 10–12 点</option><option>下午 12–4 点</option><option>傍晚 4–7 点</option><option>晚上 7–10 点</option></select>
               </label>
             </div>
             <p class="note" id="date-note"></p>
           </div>
           <div class="block">
-            <h3>怎么拿</h3>
+            <h3 data-i18n="s3MethodTitle">怎么拿</h3>
             <div class="opts c2">
-              <label class="opt"><input type="radio" name="method" id="f-m-pickup" value="pickup" checked><b>到店自提</b><small>圣路易斯（St. Louis），近 WashU <span class="tbd">门牌号待定</span></small></label>
-              <label class="opt"><input type="radio" name="method" id="f-m-delivery" value="delivery"><b>配送</b><small>全城可送</small></label>
+              <label class="opt"><input type="radio" name="method" id="f-m-pickup" value="pickup" checked><b data-i18n="methodPickup">到店自提</b><small data-i18n="methodPickupHint">圣路易斯（St. Louis），近 WashU <span class="tbd" data-i18n="addrTbd">门牌号待定</span></small></label>
+              <label class="opt"><input type="radio" name="method" id="f-m-delivery" value="delivery"><b data-i18n="methodDelivery">配送</b><small data-i18n="methodDeliveryHint">全城可送</small></label>
             </div>
           </div>
           <div class="block" id="delivery-block" hidden>
-            <h3>送到哪里</h3>
+            <h3 data-i18n="s3DeliveryTitle">送到哪里</h3>
             <div class="row2">
-              <label class="fld"><span>收花人姓名</span><input type="text" name="rname" id="f-rname" maxlength="30" autocomplete="off"></label>
-              <label class="fld"><span>收花人电话</span><input type="tel" name="rphone" id="f-rphone" maxlength="20" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s3RName">收花人姓名</span><input type="text" name="rname" id="f-rname" maxlength="30" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s3RPhone">收花人电话</span><input type="tel" name="rphone" id="f-rphone" maxlength="20" autocomplete="off"></label>
             </div>
             <div class="row2">
-              <label class="fld"><span>地址</span><input type="text" name="addr" id="f-addr" maxlength="100" autocomplete="off"></label>
-              <label class="fld"><span>邮编</span><input type="text" name="zip" id="f-zip" maxlength="10" inputmode="numeric" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s3Addr">地址</span><input type="text" name="addr" id="f-addr" maxlength="100" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s3Zip">邮编</span><input type="text" name="zip" id="f-zip" maxlength="10" inputmode="numeric" autocomplete="off"></label>
             </div>
             <p class="note" id="ship-note"></p>
-            <label class="check" id="damage-row" hidden><input type="checkbox" name="damageAck" id="f-damage"><span>我知道这一档由第三方配送，路上造成的花损由我自己负责。</span></label>
+            <label class="check" id="damage-row" hidden><input type="checkbox" name="damageAck" id="f-damage"><span data-i18n="damageAck">我知道这一档由第三方配送，路上造成的花损由我自己负责。</span></label>
           </div>
           <p class="err" id="err-3" hidden></p>
         </section>
 
         <!-- 4 -->
         <section class="step" data-step="4" hidden>
-          <h2 class="h"><span>卡片和联系方式</span></h2>
+          <h2 class="h"><span data-i18n="s4Title">卡片和联系方式</span></h2>
           <div class="block">
-            <h3>卡片上写什么</h3>
-            <label class="fld"><span>卡片内容（选填，80 字以内）</span><textarea name="card" id="f-card" maxlength="80" placeholder="例：生日快乐，天天开心！"></textarea></label>
-            <p class="hint">每一单都会配 La Rose 签名丝带、烫金名片和品牌包装纸包好，附一张养护手册，装进法式信封和手拎袋里。</p>
+            <h3 data-i18n="s4CardTitle">卡片上写什么</h3>
+            <label class="fld"><span data-i18n="s4CardLabel">卡片内容（选填，80 字以内）</span><textarea name="card" id="f-card" maxlength="80" placeholder="例：生日快乐，天天开心！" data-i18n-ph="s4CardPh"></textarea></label>
+            <p class="hint" data-i18n="s4CardHint">每一单都会配 La Rose 签名丝带、烫金名片和品牌包装纸包好，附一张养护手册，装进法式信封和手拎袋里。</p>
           </div>
           <div class="block">
-            <h3>订花人</h3>
-            <p class="hint">订单进度会发到这个手机号。</p>
+            <h3 data-i18n="s4OrdererTitle">订花人</h3>
+            <p class="hint" data-i18n="s4OrdererHint">订单进度会发到这个手机号。</p>
             <div class="row2">
-              <label class="fld"><span>怎么称呼你</span><input type="text" name="cname" id="f-cname" maxlength="30" autocomplete="off"></label>
-              <label class="fld"><span>手机号</span><input type="tel" name="cphone" id="f-cphone" maxlength="20" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s4NameLabel">怎么称呼你</span><input type="text" name="cname" id="f-cname" maxlength="30" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s4PhoneLabel">手机号</span><input type="tel" name="cphone" id="f-cphone" maxlength="20" autocomplete="off"></label>
             </div>
             <div class="row2">
-              <label class="fld"><span>邮箱（选填）</span><input type="email" name="cemail" id="f-cemail" maxlength="60" autocomplete="off"></label>
-              <label class="fld"><span>微信号（选填，店主需要时联系你）</span><input type="text" name="cwechat" id="f-cwechat" maxlength="40" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s4EmailLabel">邮箱（选填）</span><input type="email" name="cemail" id="f-cemail" maxlength="60" autocomplete="off"></label>
+              <label class="fld"><span data-i18n="s4WechatLabel">微信号（选填，店主需要时联系你）</span><input type="text" name="cwechat" id="f-cwechat" maxlength="40" autocomplete="off"></label>
             </div>
           </div>
           <p class="err" id="err-4" hidden></p>
@@ -446,24 +447,24 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 
         <!-- 5 -->
         <section class="step" data-step="5" hidden>
-          <h2 class="h"><span>核对并付款</span></h2>
+          <h2 class="h"><span data-i18n="s5Title">核对并付款</span></h2>
           <div class="block"><dl class="kv" id="summary"></dl></div>
           <div class="block" id="pay-block">
-            <h3>付款方式</h3>
+            <h3 data-i18n="s5PayTitle">付款方式</h3>
             <div class="opts c2">
-              <label class="opt"><input type="radio" name="pay" id="f-pay-rmb" value="rmb" checked><b>RMB 支付（微信 / 支付宝）</b><small>扫码转账，备注姓名和订单号，店主确认收款后订单成立。</small></label>
-              <label class="opt"><input type="radio" name="pay" id="f-pay-zelle" value="zelle"><b>Zelle</b><small>转账时备注姓名和订单号，店主收到后确认。</small></label>
+              <label class="opt"><input type="radio" name="pay" id="f-pay-rmb" value="rmb" checked><b data-i18n="payRmb">RMB 支付（微信 / 支付宝）</b><small data-i18n="payRmbHint">扫码转账，备注姓名和订单号，店主确认收款后订单成立。</small></label>
+              <label class="opt"><input type="radio" name="pay" id="f-pay-zelle" value="zelle"><b>Zelle</b><small data-i18n="payZelleHint">转账时备注姓名和订单号，店主收到后确认。</small></label>
             </div>
           </div>
-          <p class="note warn" id="owner-first" hidden>你选了“必须和图一样”。这张单先发给店主看图确认，现在不用付款；店主回复后你会收到付款链接。</p>
-          <p class="note">鲜花一经制作不支持退换。如果收到的花有品质问题，请在收到后第一时间联系店主。</p>
+          <p class="note warn" id="owner-first" hidden data-i18n="s5OwnerFirst">你选了“必须和图一样”。这张单先发给店主看图确认，现在不用付款；店主回复后你会收到付款链接。</p>
+          <p class="note" data-i18n="s5PolicyNote">鲜花一经制作不支持退换。如果收到的花有品质问题，请在收到后第一时间联系店主。</p>
           <p class="err" id="err-5" hidden></p>
         </section>
 
         <div class="stepbar">
-          <div class="sb-price"><span id="sb-label">合计</span><b id="sb-total">—</b></div>
-          <button type="button" class="btn ghost" id="btn-back" hidden>上一步</button>
-          <button type="button" class="btn" id="btn-next">下一步</button>
+          <div class="sb-price"><span id="sb-label" data-i18n="sbTotal">合计</span><b id="sb-total">—</b></div>
+          <button type="button" class="btn ghost" id="btn-back" hidden data-i18n="btnBack">上一步</button>
+          <button type="button" class="btn" id="btn-next" data-i18n="btnNext">下一步</button>
         </div>
       </form>
 
@@ -471,17 +472,17 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     </div>
 
     <aside class="ticket" aria-label="订花单">
-      <div class="ticket-h"><b>订花单</b><i>ORDER SLIP</i></div>
+      <div class="ticket-h"><b data-i18n="ticketTitle">订花单</b><i>ORDER SLIP</i></div>
       <dl class="kv" id="ticket-body"></dl>
-      <div class="total"><span>合计</span><b id="ticket-total">—</b></div>
+      <div class="total"><span data-i18n="sbTotal">合计</span><b id="ticket-total">—</b></div>
     </aside>
   </div>
 </section>
 
 <!-- ============ 毕业季 ============ -->
 <section id="view-grad" hidden>
-  <h1 class="h"><span>毕业花束系列</span></h1>
-  <p class="lead">WINTER2026 毕业季，三个系列、$108 起。固定款式、固定价格，加入购物车后一起结算。</p>
+  <h1 class="h"><span data-i18n="gradTitle">毕业花束系列</span></h1>
+  <p class="lead" data-i18n="gradLead">WINTER2026 毕业季，三个系列、$108 起。固定款式、固定价格，加入购物车后一起结算。</p>
   <div class="car car-sm" id="grad-carousel"></div>
   <div id="grad-grid"></div>
 </section>
@@ -495,17 +496,17 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <div class="works-row" id="grad-picks-row"></div>
   </div>
 
-  <p class="grad-note">下面几个系列是按现有照片的场合、色系先分的组，名字和具体收哪几张图，店主可以再调整。</p>
+  <p class="grad-note" data-i18n="gradNote">下面几个系列是按现有照片的场合、色系先分的组，名字和具体收哪几张图，店主可以再调整。</p>
   <div id="series-wrap"></div>
 
-  <h2 class="h" style="margin-top:28px"><span>按场合或颜色找</span></h2>
+  <h2 class="h" style="margin-top:28px"><span data-i18n="galleryFindTitle">按场合或颜色找</span></h2>
   <div class="filters">
     <div class="sort-row">
-      <label class="fld"><span>排序</span>
+      <label class="fld"><span data-i18n="sortLabel">排序</span>
         <select id="g-sort">
-          <option value="rec">推荐排序</option>
-          <option value="price-asc">价格从低到高</option>
-          <option value="price-desc">价格从高到低</option>
+          <option value="rec" data-i18n="sortRec">推荐排序</option>
+          <option value="price-asc" data-i18n="sortAsc">价格从低到高</option>
+          <option value="price-desc" data-i18n="sortDesc">价格从高到低</option>
         </select>
       </label>
     </div>
@@ -516,10 +517,10 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 
   <div class="land-foot-cta">
     <div>
-      <b>都没有想要的款？</b>
-      <p class="hint">上传参考图，或者直接写颜色和关键词，花艺师按预算现场搭配。</p>
+      <b data-i18n="footCtaTitle">都没有想要的款？</b>
+      <p class="hint" data-i18n="footCtaHint">上传参考图，或者直接写颜色和关键词，花艺师按预算现场搭配。</p>
     </div>
-    <a href="#order" class="btn">开始自己描述 →</a>
+    <a href="#order" class="btn" data-i18n="footCtaBtn">开始自己描述 →</a>
   </div>
 
   <div class="about-us" style="margin-top:28px">
@@ -529,15 +530,15 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 
 <!-- ============ 购物车 ============ -->
 <section id="view-cart" hidden>
-  <h1 class="h"><span>购物车</span></h1>
+  <h1 class="h"><span data-i18n="cartTitle">购物车</span></h1>
   <div id="cart-list"></div>
   <div id="cart-summary"></div>
 
   <div id="cart-form-wrap" hidden>
     <div class="block">
-      <h3>日期和取花方式</h3>
-      <label class="fld"><span>日期</span><input type="date" id="cc-date"></label>
-      <label class="fld"><span>时段</span>
+      <h3 data-i18n="s3Title">日期和取花方式</h3>
+      <label class="fld"><span data-i18n="s3DateLabel">日期</span><input type="date" id="cc-date"></label>
+      <label class="fld"><span data-i18n="s3SlotLabelPlain">时段</span>
         <select id="cc-slot">
           <option>上午 8–10 点</option>
           <option>上午 10–12 点</option>
@@ -547,30 +548,30 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
         </select>
       </label>
       <div class="opts c2">
-        <label class="opt"><input type="radio" name="cc-method" id="cc-m-pickup" value="pickup" checked><b>到店自提</b><small>圣路易斯（St. Louis），近 WashU <span class="tbd">门牌号待定</span></small></label>
-        <label class="opt"><input type="radio" name="cc-method" id="cc-m-delivery" value="delivery"><b>配送</b><small>满 $168 免配送费，以下按平台实时计价</small></label>
+        <label class="opt"><input type="radio" name="cc-method" id="cc-m-pickup" value="pickup" checked><b data-i18n="methodPickup">到店自提</b><small data-i18n="methodPickupHint">圣路易斯（St. Louis），近 WashU <span class="tbd" data-i18n="addrTbd">门牌号待定</span></small></label>
+        <label class="opt"><input type="radio" name="cc-method" id="cc-m-delivery" value="delivery"><b data-i18n="methodDelivery">配送</b><small data-i18n="cartDeliveryHint">满 $168 免配送费，以下按平台实时计价</small></label>
       </div>
       <div id="cc-addr-wrap" hidden>
-        <label class="fld"><span>收花人姓名</span><input type="text" id="cc-rname"></label>
-        <label class="fld"><span>收花人电话</span><input type="tel" id="cc-rphone"></label>
-        <label class="fld"><span>地址</span><input type="text" id="cc-addr"></label>
+        <label class="fld"><span data-i18n="s3RName">收花人姓名</span><input type="text" id="cc-rname"></label>
+        <label class="fld"><span data-i18n="s3RPhone">收花人电话</span><input type="tel" id="cc-rphone"></label>
+        <label class="fld"><span data-i18n="s3Addr">地址</span><input type="text" id="cc-addr"></label>
       </div>
     </div>
     <div class="block">
-      <h3>卡片和联系方式</h3>
-      <label class="fld"><span>卡片内容（选填，80 字以内）</span><textarea id="cc-card" maxlength="80"></textarea></label>
-      <label class="fld"><span>你的姓名</span><input type="text" id="cc-cname"></label>
-      <label class="fld"><span>你的电话</span><input type="tel" id="cc-cphone"></label>
-      <label class="fld"><span>邮箱（选填，发确认邮件用）</span><input type="email" id="cc-cemail" maxlength="60" autocomplete="off"></label>
+      <h3 data-i18n="s4Title">卡片和联系方式</h3>
+      <label class="fld"><span data-i18n="s4CardLabel">卡片内容（选填，80 字以内）</span><textarea id="cc-card" maxlength="80"></textarea></label>
+      <label class="fld"><span data-i18n="cartYourName">你的姓名</span><input type="text" id="cc-cname"></label>
+      <label class="fld"><span data-i18n="cartYourPhone">你的电话</span><input type="tel" id="cc-cphone"></label>
+      <label class="fld"><span data-i18n="cartEmailLabel">邮箱（选填，发确认邮件用）</span><input type="email" id="cc-cemail" maxlength="60" autocomplete="off"></label>
     </div>
     <div class="block">
-      <h3>付款</h3>
+      <h3 data-i18n="s5PayTitle">付款方式</h3>
       <div class="opts c2">
-        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-rmb" value="rmb" checked><b>RMB 支付（微信 / 支付宝）</b><small>扫码转账，备注姓名和订单号，店主确认收款</small></label>
-        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-zelle" value="zelle"><b>Zelle</b><small>转账时备注姓名和订单号，店主确认收款</small></label>
+        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-rmb" value="rmb" checked><b data-i18n="payRmb">RMB 支付（微信 / 支付宝）</b><small data-i18n="cartPayRmbHint">扫码转账，备注姓名和订单号，店主确认收款</small></label>
+        <label class="opt"><input type="radio" name="cc-pay" id="cc-pay-zelle" value="zelle"><b>Zelle</b><small data-i18n="cartPayZelleHint">转账时备注姓名和订单号，店主确认收款</small></label>
       </div>
     </div>
-    <button type="button" class="btn" id="cc-submit">确认下单</button>
+    <button type="button" class="btn" id="cc-submit" data-i18n="cartSubmit">确认下单</button>
   </div>
 
   <div id="cart-done" class="panel done-box" hidden></div>
@@ -578,8 +579,8 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
 
 <!-- ============ 查订单 ============ -->
 <section id="view-orders" hidden>
-  <h1 class="h"><span>我的订单</span></h1>
-  <p class="lead">正式上线后，顾客用订单号加手机号查单。演示里直接列出你刚才下的单。</p>
+  <h1 class="h"><span data-i18n="ordersTitle">我的订单</span></h1>
+  <p class="lead" data-i18n="ordersLead">正式上线后，顾客用订单号加手机号查单。演示里直接列出你刚才下的单。</p>
   <div id="my-orders" class="group"></div>
 </section>
 
@@ -638,7 +639,245 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function pad(n){return String(n).padStart(2,'0')}
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function addDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return iso(d)}
-function fmt(s){if(!s)return '';var p=s.split('-').map(Number);var dt=new Date(p[0],p[1]-1,p[2]);return p[1]+'月'+p[2]+'日 周'+'日一二三四五六'[dt.getDay()]}
+function fmt(s){if(!s)return '';var p=s.split('-').map(Number);var dt=new Date(p[0],p[1]-1,p[2]);if(LANG==='en'){var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];return MN[p[1]-1]+' '+p[2]+' ('+WD[dt.getDay()]+')'}return p[1]+'月'+p[2]+'日 周'+'日一二三四五六'[dt.getDay()]}
+
+/* ---------- 中英文切换（核心顾客流程双语；店主后台、作品标签保持中文）---------- */
+var LKEY='lr-demo-lang';
+var LANG=(function(){try{return localStorage.getItem(LKEY)==='en'?'en':'zh'}catch(e){return 'zh'}})();
+var I18N={
+  demoStrip:{zh:'演示样板：给 La Rose Boutique 确认流程用，不会真的下单或扣款。标着 <span class="tbd" data-i18n="tbd">待定</span> 的地方是等店主补充的信息。',en:'Demo preview for La Rose Boutique — no real orders or charges happen here. Spots marked <span class="tbd" data-i18n="tbd">TBD</span> are waiting on details from the shop owner.'},
+  tbd:{zh:'待定',en:'TBD'},
+  brandSub:{zh:'订花',en:'Order Flowers'},
+  navOrder:{zh:'下单',en:'Order'},
+  navGrad:{zh:'毕业季',en:'Grad Season'},
+  navGallery:{zh:'作品',en:'Gallery'},
+  navOrders:{zh:'查订单',en:'My Orders'},
+  navCart:{zh:'购物车',en:'Cart'},
+  heroLead:{zh:'店面概念图里的气氛——白色铁艺窗、喷泉、鲜花和一张小圆桌，是这次网站视觉想对上的感觉。',en:'The mood in our storefront concept art — white ironwork windows, a fountain, fresh flowers and a little round table — is the feeling this site aims for.'},
+  stepLbl1:{zh:'想要什么样的',en:'What you want'},
+  stepLbl2:{zh:'款式和尺寸',en:'Style & size'},
+  stepLbl3:{zh:'日期和取花',en:'Date & pickup'},
+  stepLbl4:{zh:'卡片和联系方式',en:'Card & contact'},
+  stepLbl5:{zh:'核对并付款',en:'Review & pay'},
+  s1Title:{zh:'想要什么样的花',en:'What kind of flowers?'},
+  s1Lead:{zh:'下面三样填一样就行，也可以都填。说得越清楚，花艺师越知道怎么做。',en:'Fill in at least one of the three below — the more detail, the better our florist can match it.'},
+  s1OccTitle:{zh:'送花的场合',en:'Occasion'},
+  s1OccHint:{zh:'选一个场合，可以看到店里做过的同类作品。',en:'Pick an occasion to see similar work we’ve made before.'},
+  s1ColorTitle:{zh:'颜色和感觉',en:'Colors & feel'},
+  s1KeywordsLabel:{zh:'关键词（选填）',en:'Keywords (optional)'},
+  s1KeywordsPh:{zh:'例：温柔、清新、不要太满',en:'e.g. soft, fresh, not too full'},
+  s1ZodiacLabel:{zh:'对方的星座（选填）',en:'Their zodiac sign (optional)'},
+  zodiacNone:{zh:'不填',en:'Skip'},
+  s1RefTitle:{zh:'参考图',en:'Reference photo'},
+  s1RefHint:{zh:'有喜欢的图片就传上来，花艺师会照着这个感觉做。',en:'Upload a photo you like and our florist will match the look.'},
+  s1RefChoose:{zh:'选一张图片',en:'Choose a photo'},
+  s1RefClear:{zh:'移除',en:'Remove'},
+  s1RefSwap:{zh:'花材可以用相近的替换',en:'Similar flowers are OK'},
+  s1RefSwapHint:{zh:'按图里的感觉做，现在就能付款。',en:'We’ll match the feel of the photo — you can pay right away.'},
+  s1RefExact:{zh:'必须和图一样',en:'Must match exactly'},
+  s1RefExactHint:{zh:'店主先看图确认能不能做，确认后再付款。最早 3 天后取花。',en:'The owner will confirm it’s possible before you pay. Earliest pickup is in 3 days.'},
+  s2Title:{zh:'款式、尺寸和花材',en:'Style, size & flowers'},
+  s2Lead:{zh:'选完就能看到价格，价格来自店里的订花指南。',en:'Prices update as you choose, based on the shop’s price guide.'},
+  s2GradTitle:{zh:'毕业季固定款',en:'Graduation season set'},
+  s2GradChange:{zh:'换一款，不用固定款了',en:'Switch to a custom order instead'},
+  s2StyleTitle:{zh:'款式',en:'Style'},
+  styleBouquet:{zh:'花束',en:'Bouquet'},
+  styleBouquetHint:{zh:'包装纸手捧花',en:'Wrapped hand-tied bouquet'},
+  styleBucket:{zh:'抱抱桶',en:'Hug bucket'},
+  styleBucketHint:{zh:'带提手的花桶 <span class="tbd" data-i18n="priceTbd">价格待定</span>',en:'Bucket with a handle <span class="tbd" data-i18n="priceTbd">price TBD</span>'},
+  styleBasket:{zh:'立式花篮',en:'Standing basket'},
+  styleBasketHint:{zh:'开业、庆典 <span class="tbd" data-i18n="priceTbd">价格待定</span>',en:'Openings, celebrations <span class="tbd" data-i18n="priceTbd">price TBD</span>'},
+  styleEverlasting:{zh:'永生花',en:'Preserved flowers'},
+  styleEverlastingHint:{zh:'可以长期保存 <span class="tbd" data-i18n="priceTbd">价格待定</span>',en:'Keeps for a long time <span class="tbd" data-i18n="priceTbd">price TBD</span>'},
+  priceTbd:{zh:'价格待定',en:'price TBD'},
+  s2StyleNote:{zh:'这个款式的价格还没定，演示里暂时按花束的价格计算。',en:'Pricing for this style isn’t set yet — this demo uses bouquet pricing for now.'},
+  s2MaterialTitle:{zh:'花材',en:'Flowers'},
+  materialRose:{zh:'纯玫瑰',en:'Roses only'},
+  materialRoseHint:{zh:'整束只用玫瑰，$98 起',en:'All-rose bouquet, from $98'},
+  materialMix:{zh:'多花材',en:'Mixed flowers'},
+  materialMixHint:{zh:'玫瑰搭配绣球等其他花材，$128 起',en:'Roses with hydrangea and other flowers, from $128'},
+  ecuadorLabel:{zh:'换成厄瓜多尔玫瑰，每个尺寸 +$20',en:'Upgrade to Ecuadorian roses, +$20 any size'},
+  specifyLabel:{zh:'我要指定花材（需要提前 3 天以上订）',en:'I want to specify exact flowers (needs 3+ days’ notice)'},
+  specifyWhatLabel:{zh:'想要哪些花',en:'Which flowers you want'},
+  specifyPh:{zh:'例：一定要有白色蝴蝶兰',en:'e.g. must include white orchids'},
+  s2SizeTitle:{zh:'尺寸',en:'Size'},
+  sizeSmall:{zh:'小',en:'Small'},
+  sizeMedium:{zh:'中',en:'Medium'},
+  sizeLarge:{zh:'大',en:'Large'},
+  sizeXL:{zh:'巨型',en:'XL'},
+  sizeBudget:{zh:'更高预算',en:'Custom budget'},
+  sizeBudgetHint:{zh:'告诉我们金额，花艺师按这个预算做',en:'Tell us your budget and we’ll design around it'},
+  budgetLabel:{zh:'你的预算（美元，230 以上）',en:'Your budget (USD, $230+)'},
+  s3Title:{zh:'日期和取花方式',en:'Date & pickup method'},
+  s3DateTitle:{zh:'哪天要',en:'What day'},
+  s3DateLabel:{zh:'日期',en:'Date'},
+  s3SlotLabel:{zh:'时段 <span class="tbd" data-i18n="slotTbd">时段待定</span>',en:'Time slot <span class="tbd" data-i18n="slotTbd">TBD</span>'},
+  s3SlotLabelPlain:{zh:'时段',en:'Time slot'},
+  slotTbd:{zh:'时段待定',en:'TBD'},
+  slotPlease:{zh:'请选择',en:'Please choose'},
+  s3MethodTitle:{zh:'怎么拿',en:'How you’ll get it'},
+  methodPickup:{zh:'到店自提',en:'Pickup in store'},
+  methodPickupHint:{zh:'圣路易斯（St. Louis），近 WashU <span class="tbd" data-i18n="addrTbd">门牌号待定</span>',en:'St. Louis, near WashU <span class="tbd" data-i18n="addrTbd">address TBD</span>'},
+  addrTbd:{zh:'门牌号待定',en:'address TBD'},
+  methodDelivery:{zh:'配送',en:'Delivery'},
+  methodDeliveryHint:{zh:'全城可送',en:'Citywide delivery'},
+  cartDeliveryHint:{zh:'满 $168 免配送费，以下按平台实时计价',en:'Free over $168; otherwise priced live by the delivery platform'},
+  s3DeliveryTitle:{zh:'送到哪里',en:'Delivery address'},
+  s3RName:{zh:'收花人姓名',en:'Recipient name'},
+  s3RPhone:{zh:'收花人电话',en:'Recipient phone'},
+  s3Addr:{zh:'地址',en:'Address'},
+  s3Zip:{zh:'邮编',en:'ZIP code'},
+  damageAck:{zh:'我知道这一档由第三方配送，路上造成的花损由我自己负责。',en:'I understand this is handled by a third-party courier, and I’m responsible for any damage in transit.'},
+  s4Title:{zh:'卡片和联系方式',en:'Card & contact info'},
+  s4CardTitle:{zh:'卡片上写什么',en:'What the card should say'},
+  s4CardLabel:{zh:'卡片内容（选填，80 字以内）',en:'Card message (optional, up to 80 characters)'},
+  s4CardPh:{zh:'例：生日快乐，天天开心！',en:'e.g. Happy birthday! Wishing you joy every day.'},
+  s4CardHint:{zh:'每一单都会配 La Rose 签名丝带、烫金名片和品牌包装纸包好，附一张养护手册，装进法式信封和手拎袋里。',en:'Every order comes wrapped in La Rose signature ribbon, a gold-foil card and branded paper, with a care guide, in a French envelope and gift bag.'},
+  s4OrdererTitle:{zh:'订花人',en:'Your info'},
+  s4OrdererHint:{zh:'订单进度会发到这个手机号。',en:'Order updates will be sent to this phone number.'},
+  s4NameLabel:{zh:'怎么称呼你',en:'Your name'},
+  s4PhoneLabel:{zh:'手机号',en:'Phone number'},
+  s4EmailLabel:{zh:'邮箱（选填）',en:'Email (optional)'},
+  s4WechatLabel:{zh:'微信号（选填，店主需要时联系你）',en:'WeChat ID (optional, in case the owner needs to reach you)'},
+  s5Title:{zh:'核对并付款',en:'Review & pay'},
+  s5PayTitle:{zh:'付款方式',en:'Payment method'},
+  payRmb:{zh:'RMB 支付（微信 / 支付宝）',en:'RMB payment (WeChat / Alipay)'},
+  payRmbHint:{zh:'扫码转账，备注姓名和订单号，店主确认收款后订单成立。',en:'Scan to transfer, note your name and order number. The order is confirmed once the owner confirms payment.'},
+  payZelleHint:{zh:'转账时备注姓名和订单号，店主收到后确认。',en:'Note your name and order number when you send it. The owner will confirm once received.'},
+  s5OwnerFirst:{zh:'你选了“必须和图一样”。这张单先发给店主看图确认，现在不用付款；店主回复后你会收到付款链接。',en:'You chose “must match exactly.” This order goes to the owner for a look first — no payment needed yet. You’ll get payment info once she replies.'},
+  s5PolicyNote:{zh:'鲜花一经制作不支持退换。如果收到的花有品质问题，请在收到后第一时间联系店主。',en:'Flowers can’t be returned or exchanged once made. If there’s a quality issue, please contact the owner as soon as you receive them.'},
+  sbTotal:{zh:'合计',en:'Total'},
+  btnBack:{zh:'上一步',en:'Back'},
+  btnNext:{zh:'下一步',en:'Next'},
+  btnSubmitOwner:{zh:'提交给店主确认',en:'Submit for owner review'},
+  btnSubmitPaid:{zh:'我已转账，提交订单',en:'I’ve paid — submit order'},
+  btnAgain:{zh:'再订一单',en:'Place another order'},
+  ticketTitle:{zh:'订花单',en:'Order Slip'},
+  gradTitle:{zh:'毕业花束系列',en:'Graduation Collection'},
+  gradLead:{zh:'WINTER2026 毕业季，三个系列、$108 起。固定款式、固定价格，加入购物车后一起结算。',en:'Winter 2026 graduation season — three collections from $108. Fixed styles and prices; add to cart to check out together.'},
+  gradNote:{zh:'下面几个系列是按现有照片的场合、色系先分的组，名字和具体收哪几张图，店主可以再调整。',en:'These groupings are sorted from existing photos by occasion and color — names and exact photos can still be adjusted by the owner.'},
+  galleryFindTitle:{zh:'按场合或颜色找',en:'Browse by occasion or color'},
+  sortLabel:{zh:'排序',en:'Sort'},
+  sortRec:{zh:'推荐排序',en:'Recommended'},
+  sortAsc:{zh:'价格从低到高',en:'Price: low to high'},
+  sortDesc:{zh:'价格从高到低',en:'Price: high to low'},
+  footCtaTitle:{zh:'都没有想要的款？',en:'Don’t see what you want?'},
+  footCtaHint:{zh:'上传参考图，或者直接写颜色和关键词，花艺师按预算现场搭配。',en:'Upload a reference photo, or just describe colors and keywords — our florist will design to your budget.'},
+  footCtaBtn:{zh:'开始自己描述 →',en:'Describe it yourself →'},
+  cartTitle:{zh:'购物车',en:'Cart'},
+  cartYourName:{zh:'你的姓名',en:'Your name'},
+  cartYourPhone:{zh:'你的电话',en:'Your phone'},
+  cartEmailLabel:{zh:'邮箱（选填，发确认邮件用）',en:'Email (optional, for a confirmation email)'},
+  cartPayRmbHint:{zh:'扫码转账，备注姓名和订单号，店主确认收款',en:'Scan to transfer, note your name and order number; owner confirms receipt'},
+  cartPayZelleHint:{zh:'转账时备注姓名和订单号，店主确认收款',en:'Note your name and order number when sending; owner confirms receipt'},
+  cartSubmit:{zh:'确认下单',en:'Confirm order'},
+  ordersTitle:{zh:'我的订单',en:'My Orders'},
+  ordersLead:{zh:'正式上线后，顾客用订单号加手机号查单。演示里直接列出你刚才下的单。',en:'Once live, customers look up orders with their order number and phone. This demo just lists what you’ve ordered.'},
+  errS1:{zh:'场合、颜色、关键词、参考图，至少填一样。',en:'Please fill in at least one: occasion, colors, keywords, or a reference photo.'},
+  errMaterial:{zh:'请选花材：纯玫瑰还是多花材。',en:'Please choose flowers: roses only or mixed.'},
+  errSize:{zh:'请选一个尺寸。',en:'Please choose a size.'},
+  errBudget:{zh:'预算请填 {min} 以上的金额；低于这个数可以直接选“巨型”。',en:'Budget must be ${min} or more; below that, choose "XL" instead.'},
+  errSpecify:{zh:'请写一下想指定哪些花，或者取消勾选“指定花材”。',en:'Please specify which flowers, or uncheck "specify exact flowers."'},
+  errDate:{zh:'请选日期。',en:'Please choose a date.'},
+  errDateLead:{zh:'这张单需要提前 {days} 天，最早可选 {date}。',en:'This order needs {days} days’ notice — the earliest available date is {date}.'},
+  errDateClosed:{zh:'这个日期订不了了，最早可选 {date}。',en:'That date isn’t available — the earliest is {date}.'},
+  errSlot:{zh:'请选时段。',en:'Please choose a time slot.'},
+  errDeliveryInfo:{zh:'配送需要收花人姓名、电话、地址和邮编。',en:'Delivery needs the recipient’s name, phone, address and ZIP code.'},
+  errDamageAck:{zh:'第三方配送需要先勾选花损说明。',en:'Please check the damage acknowledgment for third-party delivery.'},
+  errName:{zh:'请填一下怎么称呼你。',en:'Please tell us your name.'},
+  errPhone:{zh:'请填一个能收到短信的手机号。',en:'Please enter a phone number that can receive texts.'},
+  dnExactRef:{zh:'你要求和参考图一样',en:'You asked it to match the photo exactly'},
+  dnSpecify:{zh:'你指定了花材',en:'You specified exact flowers'},
+  dnLeadDays:{zh:'，需要提前 {days} 天订，最早可选 {date}。',en:' — this needs {days} days’ notice, earliest available {date}.'},
+  dnWithinLead:{zh:'{days} 天内的订单用店里现有的花材制作，由花艺师搭配。',en:'Orders within {days} days are made with flowers on hand, arranged by our florist.'},
+  dnCutoff:{zh:'当天单下午 {hour} 点前可订',en:'Same-day orders accepted before {hour} PM'},
+  cutoffTbd:{zh:'截单时间待定',en:'cutoff TBD'},
+  snNoPrice:{zh:'选好尺寸和花材后显示配送费。',en:'The delivery fee shows once you pick a size and flowers.'},
+  snFree:{zh:'订单满 ${amt}，店铺 15 分钟车程范围内免费配送。',en:'Free delivery within 15 minutes of the shop on orders of ${amt}+.'},
+  snEstimate:{zh:'低于 ${amt} 由第三方实时配送平台配送，费用按距离现算，演示里按约 ${fee} 估算',en:'Under ${amt}, a third-party courier delivers at live, distance-based rates — this demo estimates about ${fee}'},
+  snEstimateTbd:{zh:'以实际下单时为准',en:'actual fee confirmed at order time'},
+  colorSeries:{zh:'色系',en:' tones'},
+  rowLike:{zh:'照「{title}」',en:'Like "{title}"'},
+  rowRefExact:{zh:'有参考图，必须一样',en:'Reference photo, must match exactly'},
+  rowRefSwap:{zh:'有参考图，可替换花材',en:'Reference photo, similar flowers OK'},
+  rowWant:{zh:'想要的',en:'Wanted'},
+  emptyNotFilled:{zh:'还没填',en:'not filled in yet'},
+  rowGradFixed:{zh:'毕业季固定款「{title}」',en:'Grad season set "{title}"'},
+  ecuadorSuffix:{zh:'（厄瓜多尔）',en:' (Ecuadorian)'},
+  rowSpec:{zh:'规格',en:'Spec'},
+  emptyNotChosen:{zh:'还没选',en:'not chosen yet'},
+  rowSpecify:{zh:'指定花材',en:'Specified flowers'},
+  rowNotWritten:{zh:'（未写）',en:'(not written)'},
+  rowFlowers:{zh:'花礼',en:'Flowers'},
+  emptyAfterSize:{zh:'选完尺寸和花材后显示',en:'shows after size & flowers are chosen'},
+  rowDate:{zh:'日期',en:'Date'},
+  rowDelivery:{zh:'配送',en:'Delivery'},
+  recipientFallback:{zh:'收花人',en:'Recipient'},
+  rowShipFee:{zh:'配送费',en:'Delivery fee'},
+  rowShipFeeEst:{zh:'约 ${fee}，按实时配送平台计价',en:'About ${fee}, live courier pricing'},
+  rowShipFeeFree:{zh:'免费，15 分钟车程内',en:'Free, within 15 minutes'},
+  rowPickup:{zh:'取花',en:'Pickup'},
+  rowCard:{zh:'卡片',en:'Card'},
+  rowNoCard:{zh:'不写卡片',en:'No card message'},
+  rowOrderer:{zh:'订花人',en:'Ordered by'},
+  wechatPrefix:{zh:'微信 ',en:'WeChat '},
+  payNoteNote:{zh:'付款时请备注：{name} · {no}',en:'Please note when paying: {name} · {no}'},
+  payNoteSlot:{zh:'预约时间：{date}，{slot}',en:'Scheduled: {date}, {slot}'},
+  payWechat:{zh:'微信支付',en:'WeChat Pay'},
+  payAlipay:{zh:'支付宝',en:'Alipay'},
+  payEitherNote:{zh:'微信或支付宝任选一个，按当前汇率支付对应人民币金额。',en:'Use either WeChat Pay or Alipay — pay the RMB equivalent at the current exchange rate.'},
+  payConfirmNote:{zh:'店主确认收款后订单成立。',en:'The order is confirmed once the owner confirms payment received.'},
+  contactTitle:{zh:'下单后如何联系店主',en:'How to reach the owner after ordering'},
+  contactWechatHint:{zh:'中国顾客可以扫下面的码加店主微信：',en:'Customers in China can scan below to add the owner on WeChat:'},
+  contactTextHint:{zh:'国际顾客可以直接发短信到 {phone}。',en:'International customers can text the shop at {phone}.'},
+  headSentToOwner:{zh:'已提交给店主',en:'Sent to the owner'},
+  headSubmitted:{zh:'订单已提交',en:'Order submitted'},
+  emailNoteSent:{zh:'确认邮件已发到 {email}。',en:'A confirmation email has been sent to {email}.'},
+  doneAwaitOwner:{zh:'店主会看你的参考图并回复能不能做，回复后这里会出现付款信息。',en:'The owner will review your reference photo and reply whether it’s possible — payment info will appear here once she does.'},
+  noOrdersYet:{zh:'这次演示里你还没有下过单。',en:'You haven’t placed an order in this demo yet.'},
+  goOrder:{zh:'去下一单',en:'Place an order'},
+  msgAwaitOwner:{zh:'店主正在看你的参考图，回复后这里会出现付款按钮。演示里可以打开 #owner 自己点一下。',en:'The owner is reviewing your reference photo — a payment button will appear once she replies. In this demo you can open #owner to try it yourself.'},
+  msgOwnerReplied:{zh:'店主回复：{note}',en:'Owner replied: {note}'},
+  payRmbShort:{zh:'RMB 支付（微信/支付宝）',en:'RMB payment (WeChat/Alipay)'},
+  chooseZelle:{zh:'我选 Zelle 转账',en:'I’ll pay with Zelle'},
+  toFree:{zh:'改成花艺师发挥',en:'Let the florist decide instead'},
+  cancelOrder:{zh:'取消订单',en:'Cancel order'},
+  msgPaid:{zh:'订单已成立，店主会在 {date} 为你制作。',en:'Order confirmed — the owner will make it for {date}.'},
+  msgMadeDelivery:{zh:'花已做好，正在安排配送。',en:'Your flowers are ready and delivery is being arranged.'},
+  msgMadePickup:{zh:'花已做好，可以来取了。',en:'Your flowers are ready for pickup.'},
+  msgDoneDelivery:{zh:'已送达。',en:'Delivered.'},
+  msgDonePickup:{zh:'已取走。',en:'Picked up.'}
+};
+function tr(key,vars){
+  var e=I18N[key]; var s=e?(e[LANG]||e.zh):key;
+  if(vars)for(var k in vars)s=s.split('{'+k+'}').join(vars[k]);
+  return s;
+}
+var SLOT_PAIRS=[['上午 8–10 点','8–10 AM'],['上午 10–12 点','10 AM–12 PM'],['下午 12–4 点','12–4 PM'],['傍晚 4–7 点','4–7 PM'],['晚上 7–10 点','7–10 PM']];
+function trSlot(s){
+  if(!s)return s;
+  for(var i=0;i<SLOT_PAIRS.length;i++){if(s===SLOT_PAIRS[i][0]||s===SLOT_PAIRS[i][1])return LANG==='en'?SLOT_PAIRS[i][1]:SLOT_PAIRS[i][0]}
+  return s;
+}
+function applyI18n(){
+  try{document.documentElement.lang=LANG==='en'?'en':'zh-CN'}catch(e){}
+  $$('[data-i18n]').forEach(function(el){
+    var key=el.getAttribute('data-i18n');
+    if(el.tagName==='OPTION'||!/</.test(I18N[key]?I18N[key].zh:''))el.textContent=tr(key);
+    else el.innerHTML=tr(key);
+  });
+  $$('[data-i18n-ph]').forEach(function(el){el.setAttribute('placeholder',tr(el.getAttribute('data-i18n-ph')))});
+  $$('#f-slot option:not([data-i18n]), #cc-slot option:not([data-i18n])').forEach(function(el){el.textContent=trSlot(el.textContent)});
+  var lb=$('#lang-toggle'); if(lb)lb.textContent=LANG==='en'?'中':'EN';
+}
+function setLang(l){
+  LANG=l; try{localStorage.setItem(LKEY,LANG)}catch(e){}
+  applyI18n();
+  if(typeof update==='function')update();
+  if(typeof renderGallery==='function')renderGallery();
+  if(typeof renderMine==='function')renderMine();
+  if(typeof renderCart==='function')renderCart();
+}
 
 /* ---------- 邮件通知（EmailJS，纯前端，免后端）----------
    已经接通 EmailJS：新订单会邮件通知店主（xiaokangkang2005@qq.com），
@@ -811,31 +1050,31 @@ function rows(d,full){
   var r=[];
   var insp=[];
   if(d.occasion)insp.push(d.occasion);
-  if(d.colors.length)insp.push(d.colors.join('、')+'色系');
+  if(d.colors.length)insp.push(d.colors.join('、')+tr('colorSeries'));
   if(d.keywords)insp.push('“'+esc(d.keywords)+'”');
   if(d.zodiac)insp.push(d.zodiac);
-  if(d.likeId)insp.push('照「'+esc(workTitle(d.likeId))+'」');
-  if(d.refImg)insp.push(needsOwner(d)?'有参考图，必须一样':'有参考图，可替换花材');
-  r.push(['想要的',insp.length?insp.join(' · '):'<span class="empty">还没填</span>']);
+  if(d.likeId)insp.push(tr('rowLike',{title:esc(workTitle(d.likeId))}));
+  if(d.refImg)insp.push(needsOwner(d)?tr('rowRefExact'):tr('rowRefSwap'));
+  r.push([tr('rowWant'),insp.length?insp.join(' · '):'<span class="empty">'+tr('emptyNotFilled')+'</span>']);
   var spec=[];
-  if(d.gradId){var gp=gradById(d.gradId);var szl=gp&&gp.sizes?('，'+gp.sizes[d.gradSizeIdx].l):'';spec.push('毕业季固定款「'+esc(gp?gp.t:'')+'」'+szl)}
+  if(d.gradId){var gp=gradById(d.gradId);var szl=gp&&gp.sizes?('，'+gp.sizes[d.gradSizeIdx].l):'';spec.push(tr('rowGradFixed',{title:esc(gp?gp.t:'')})+szl)}
   else{
     if(d.style)spec.push(d.style);
-    if(d.material)spec.push(MAT[d.material]+(d.material==='rose'&&d.ecuador?'（厄瓜多尔）':''));
+    if(d.material)spec.push(MAT[d.material]+(d.material==='rose'&&d.ecuador?tr('ecuadorSuffix'):''));
     if(d.size!=='')spec.push(sizeLabel(d));
   }
-  r.push(['规格',spec.join(' · ')||'<span class="empty">还没选</span>']);
-  if(d.specify)r.push(['指定花材',esc(d.specifyText)||'（未写）']);
+  r.push([tr('rowSpec'),spec.join(' · ')||'<span class="empty">'+tr('emptyNotChosen')+'</span>']);
+  if(d.specify)r.push([tr('rowSpecify'),esc(d.specifyText)||tr('rowNotWritten')]);
   var b=basePrice(d);
-  r.push(['花礼',b==null?'<span class="empty">选完尺寸和花材后显示</span>':'$'+b]);
-  if(d.date||full)r.push(['日期',d.date?fmt(d.date)+(d.slot?'，'+esc(d.slot):''):'<span class="empty">还没选</span>']);
+  r.push([tr('rowFlowers'),b==null?'<span class="empty">'+tr('emptyAfterSize')+'</span>':'$'+b]);
+  if(d.date||full)r.push([tr('rowDate'),d.date?fmt(d.date)+(d.slot?'，'+esc(d.slot):''):'<span class="empty">'+tr('emptyNotChosen')+'</span>']);
   if(d.method==='delivery'){
-    r.push(['配送',(esc(d.rname)||'收花人')+(d.rphone?'，'+esc(d.rphone):'')+(d.addr?'<br>'+esc(d.addr)+' '+esc(d.zip):'')]);
-    if(b!=null)r.push(['配送费',shipFee(d)?'约 $'+shipFee(d)+'，按实时配送平台计价':'免费，15 分钟车程内']);
-  }else r.push(['取花','到店自提']);
+    r.push([tr('rowDelivery'),(esc(d.rname)||tr('recipientFallback'))+(d.rphone?'，'+esc(d.rphone):'')+(d.addr?'<br>'+esc(d.addr)+' '+esc(d.zip):'')]);
+    if(b!=null)r.push([tr('rowShipFee'),shipFee(d)?tr('rowShipFeeEst',{fee:shipFee(d)}):tr('rowShipFeeFree')]);
+  }else r.push([tr('rowPickup'),tr('methodPickup')]);
   if(full){
-    r.push(['卡片',d.card?esc(d.card):'<span class="empty">不写卡片</span>']);
-    r.push(['订花人',esc(d.cname)+'，'+esc(d.cphone)+(d.cwechat?'，微信 '+esc(d.cwechat):'')]);
+    r.push([tr('rowCard'),d.card?esc(d.card):'<span class="empty">'+tr('rowNoCard')+'</span>']);
+    r.push([tr('rowOrderer'),esc(d.cname)+'，'+esc(d.cphone)+(d.cwechat?'，'+tr('wechatPrefix')+esc(d.cwechat):'')]);
   }
   return r.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
 }
@@ -864,52 +1103,52 @@ function update(){
   });
   var md=minDate(D), fd=$('#f-date'); fd.min=md;
   var dn=$('#date-note'), l=lead(D);
-  if(l){dn.className='note warn';dn.textContent=(needsOwner(D)?'你要求和参考图一样':'你指定了花材')+'，需要提前 '+LEAD_DAYS+' 天订，最早可选 '+fmt(md)+'。'}
-  else if(D.date&&D.date<addDays(LEAD_DAYS)){dn.className='note';dn.textContent=LEAD_DAYS+' 天内的订单用店里现有的花材制作，由花艺师搭配。'}
-  else{dn.className='note';dn.innerHTML='当天单下午 '+(CUTOFF_HOUR-12)+' 点前可订 <span class="tbd">截单时间待定</span>。'+LEAD_DAYS+' 天内用店里现有花材制作。'}
+  if(l){dn.className='note warn';dn.textContent=(needsOwner(D)?tr('dnExactRef'):tr('dnSpecify'))+tr('dnLeadDays',{days:LEAD_DAYS,date:fmt(md)})}
+  else if(D.date&&D.date<addDays(LEAD_DAYS)){dn.className='note';dn.textContent=tr('dnWithinLead',{days:LEAD_DAYS})}
+  else{dn.className='note';dn.innerHTML=tr('dnCutoff',{hour:(CUTOFF_HOUR-12)})+' <span class="tbd" data-i18n="cutoffTbd">'+tr('cutoffTbd')+'</span>。'+tr('dnWithinLead',{days:LEAD_DAYS})}
   var deliv=D.method==='delivery'; $('#delivery-block').hidden=!deliv;
   var b=basePrice(D), sn=$('#ship-note'), third=deliv&&b!=null&&b<FREE_SHIP_FROM;
-  if(b==null)sn.textContent='选好尺寸和花材后显示配送费。';
-  else if(b>=FREE_SHIP_FROM)sn.textContent='订单满 $'+FREE_SHIP_FROM+'，店铺 15 分钟车程范围内免费配送。';
-  else sn.innerHTML='低于 $'+FREE_SHIP_FROM+' 由第三方实时配送平台配送，费用按距离现算，演示里按约 $'+SHIP_FEE_EST+' 估算 <span class="tbd">以实际下单时为准</span>。';
+  if(b==null)sn.textContent=tr('snNoPrice');
+  else if(b>=FREE_SHIP_FROM)sn.textContent=tr('snFree',{amt:FREE_SHIP_FROM});
+  else sn.innerHTML=tr('snEstimate',{amt:FREE_SHIP_FROM,fee:SHIP_FEE_EST})+' <span class="tbd">'+tr('snEstimateTbd')+'</span>。';
   $('#damage-row').hidden=!third;
   var no=needsOwner(D);
   $('#pay-block').hidden=no; $('#owner-first').hidden=!no;
   var t=total(D), ts=t==null?'—':'$'+t;
   $('#sb-total').textContent=ts; $('#ticket-total').textContent=ts;
   $('#ticket-body').innerHTML=rows(D,false);
-  $('#summary').innerHTML=rows(D,true)+'<dt>合计</dt><dd><b>'+ts+'</b></dd>';
+  $('#summary').innerHTML=rows(D,true)+'<dt>'+tr('sbTotal')+'</dt><dd><b>'+ts+'</b></dd>';
   $$('#steps li').forEach(function(li){var s=+li.getAttribute('data-s');li.className=s===cur?'on':(s<cur?'past':'')});
   $$('.step').forEach(function(s){s.hidden=+s.getAttribute('data-step')!==cur});
   $('#btn-back').hidden=cur===1;
-  $('#btn-next').textContent=cur<5?'下一步':(no?'提交给店主确认':'我已转账，提交订单');
+  $('#btn-next').textContent=cur<5?tr('btnNext'):(no?tr('btnSubmitOwner'):tr('btnSubmitPaid'));
 }
 
 /* ---------- 校验 ---------- */
 function check(step){
   if(step===1){
-    if(!D.occasion&&!D.colors.length&&!D.keywords.trim()&&!D.refImg&&!D.likeId)return '场合、颜色、关键词、参考图，至少填一样。';
+    if(!D.occasion&&!D.colors.length&&!D.keywords.trim()&&!D.refImg&&!D.likeId)return tr('errS1');
   }
   if(step===2){
     if(D.gradId)return '';
-    if(!D.material)return '请选花材：纯玫瑰还是多花材。';
-    if(D.size==='')return '请选一个尺寸。';
-    if(D.size==='c'&&!(parseInt(D.budget,10)>=MIN_BUDGET))return '预算请填 '+MIN_BUDGET+' 以上的金额；低于这个数可以直接选“巨型”。';
-    if(D.specify&&!D.specifyText.trim())return '请写一下想指定哪些花，或者取消勾选“指定花材”。';
+    if(!D.material)return tr('errMaterial');
+    if(D.size==='')return tr('errSize');
+    if(D.size==='c'&&!(parseInt(D.budget,10)>=MIN_BUDGET))return tr('errBudget',{min:MIN_BUDGET});
+    if(D.specify&&!D.specifyText.trim())return tr('errSpecify');
   }
   if(step===3){
     var md=minDate(D);
-    if(!D.date)return '请选日期。';
-    if(D.date<md)return lead(D)?'这张单需要提前 '+LEAD_DAYS+' 天，最早可选 '+fmt(md)+'。':'这个日期订不了了，最早可选 '+fmt(md)+'。';
-    if(!D.slot)return '请选时段。';
+    if(!D.date)return tr('errDate');
+    if(D.date<md)return lead(D)?t('errDateLead',{days:LEAD_DAYS,date:fmt(md)}):t('errDateClosed',{date:fmt(md)});
+    if(!D.slot)return tr('errSlot');
     if(D.method==='delivery'){
-      if(!D.rname.trim()||!D.rphone.trim()||!D.addr.trim()||!D.zip.trim())return '配送需要收花人姓名、电话、地址和邮编。';
-      if(basePrice(D)<FREE_SHIP_FROM&&!D.damageAck)return '第三方配送需要先勾选花损说明。';
+      if(!D.rname.trim()||!D.rphone.trim()||!D.addr.trim()||!D.zip.trim())return tr('errDeliveryInfo');
+      if(basePrice(D)<FREE_SHIP_FROM&&!D.damageAck)return tr('errDamageAck');
     }
   }
   if(step===4){
-    if(!D.cname.trim())return '请填一下怎么称呼你。';
-    if(D.cphone.replace(/\D/g,'').length<7)return '请填一个能收到短信的手机号。';
+    if(!D.cname.trim())return tr('errName');
+    if(D.cphone.replace(/\D/g,'').length<7)return tr('errPhone');
   }
   return '';
 }
@@ -987,26 +1226,26 @@ function img(o){var src=o.refImg||(o.cartItems&&o.cartItems[0]&&o.cartItems[0].i
 /* ---------- 付款信息（RMB 微信/支付宝、Zelle 都是手动转账，店主确认收款后订单才成立） ---------- */
 var PAY_CONTACT_PHONE='816-517-7319';
 function payNoteHTML(o){
-  return '<div class="pay-note"><b>付款时请备注：'+esc(o.cname||'')+' · '+esc(o.no)+'</b>'+
-    '<div class="hint">预约时间：'+fmt(o.date)+'，'+esc(o.slot||'')+'</div></div>';
+  return '<div class="pay-note"><b>'+tr('payNoteNote',{name:esc(o.cname||''),no:esc(o.no)})+'</b>'+
+    '<div class="hint">'+tr('payNoteSlot',{date:fmt(o.date),slot:esc(o.slot||'')})+'</div></div>';
 }
 function paymentInfoHTML(o){
   var h=payNoteHTML(o);
   if(o.pay==='zelle'){
     h+='<div class="pay-qr"><img src="img/pay_zelle.jpg" alt="Zelle 收款码"><div class="hint">Yifan Wang · '+PAY_CONTACT_PHONE+'</div></div>';
   }else{
-    h+='<div class="pay-qr two"><div><img src="img/pay_wechat.jpg" alt="微信收款码"><div class="hint">微信支付</div></div>'+
-       '<div><img src="img/pay_alipay.jpg" alt="支付宝收款码"><div class="hint">支付宝</div></div></div>'+
-       '<p class="hint">微信或支付宝任选一个，按当前汇率支付对应人民币金额。</p>';
+    h+='<div class="pay-qr two"><div><img src="img/pay_wechat.jpg" alt="微信收款码"><div class="hint">'+tr('payWechat')+'</div></div>'+
+       '<div><img src="img/pay_alipay.jpg" alt="支付宝收款码"><div class="hint">'+tr('payAlipay')+'</div></div></div>'+
+       '<p class="hint">'+tr('payEitherNote')+'</p>';
   }
-  h+='<p class="hint">店主确认收款后订单成立。</p>';
+  h+='<p class="hint">'+tr('payConfirmNote')+'</p>';
   return h;
 }
 function contactOwnerHTML(){
-  return '<div class="owner-contact"><b>下单后如何联系店主</b>'+
-    '<div class="hint">中国顾客可以扫下面的码加店主微信：</div>'+
+  return '<div class="owner-contact"><b>'+tr('contactTitle')+'</b>'+
+    '<div class="hint">'+tr('contactWechatHint')+'</div>'+
     '<img class="pay-qr-single" src="img/pay_wechat.jpg" alt="店主微信">'+
-    '<div class="hint">International customers can text the shop at '+PAY_CONTACT_PHONE+'.</div>'+
+    '<div class="hint">'+tr('contactTextHint',{phone:PAY_CONTACT_PHONE})+'</div>'+
     '<div class="hint">Instagram: <a href="https://instagram.com/larose_826" target="_blank" rel="noopener">@larose_826</a></div>'+
     '<img class="pay-qr-single" src="img/instagram.jpg" alt="店主 Instagram"></div>';
 }
@@ -1047,16 +1286,16 @@ function renderOwner(){
 function renderMine(){
   var mine=ORDERS.filter(function(o){return !o.sample});
   var el=$('#my-orders');
-  if(!mine.length){el.innerHTML='<div class="empty-state">这次演示里你还没有下过单。<br><a class="btn" href="#order">去下一单</a></div>';return}
+  if(!mine.length){el.innerHTML='<div class="empty-state">'+tr('noOrdersYet')+'<br><a class="btn" href="#order">'+tr('goOrder')+'</a></div>';return}
   el.innerHTML=mine.map(function(o){
     var a='', msg='';
-    if(o.status==='await_owner')msg='店主正在看你的参考图，回复后这里会出现付款按钮。演示里可以打开 #owner 自己点一下。';
-    if(o.status==='await_pay'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="pay-rmb" data-no="'+o.no+'">RMB 支付（微信/支付宝）$'+o.total+'</button><button type="button" class="btn sm ghost" data-act="pay-zelle" data-no="'+o.no+'">我选 Zelle 转账</button>'}
-    if(o.status==='declined'){msg='店主回复：'+esc(o.ownerNote);a='<button type="button" class="btn sm" data-act="to-free" data-no="'+o.no+'">改成花艺师发挥</button><button type="button" class="btn sm ghost" data-act="cancel" data-no="'+o.no+'">取消订单</button>'}
+    if(o.status==='await_owner')msg=tr('msgAwaitOwner');
+    if(o.status==='await_pay'){msg=tr('msgOwnerReplied',{note:esc(o.ownerNote)});a='<button type="button" class="btn sm" data-act="pay-rmb" data-no="'+o.no+'">'+tr('payRmb')+' $'+o.total+'</button><button type="button" class="btn sm ghost" data-act="pay-zelle" data-no="'+o.no+'">'+tr('chooseZelle')+'</button>'}
+    if(o.status==='declined'){msg=tr('msgOwnerReplied',{note:esc(o.ownerNote)});a='<button type="button" class="btn sm" data-act="to-free" data-no="'+o.no+'">'+tr('toFree')+'</button><button type="button" class="btn sm ghost" data-act="cancel" data-no="'+o.no+'">'+tr('cancelOrder')+'</button>'}
     if(o.status==='await_zelle')msg=paymentInfoHTML(o)+contactOwnerHTML();
-    if(o.status==='paid')msg='订单已成立，店主会在 '+fmt(o.date)+' 为你制作。';
-    if(o.status==='made')msg=o.method==='delivery'?'花已做好，正在安排配送。':'花已做好，可以来取了。';
-    if(o.status==='done')msg=o.method==='delivery'?'已送达。':'已取走。';
+    if(o.status==='paid')msg=tr('msgPaid',{date:fmt(o.date)});
+    if(o.status==='made')msg=o.method==='delivery'?tr('msgMadeDelivery'):tr('msgMadePickup');
+    if(o.status==='done')msg=o.method==='delivery'?tr('msgDoneDelivery'):tr('msgDonePickup');
     return '<article class="ocard '+(o.refImg?'':'noimg')+'">'+img(o)+'<div class="body"><div class="head"><b>'+o.no+'</b>'+pill(o)+'</div>'+orderBody(o)+(msg?'<div class="note">'+msg+'</div>':'')+(a?'<div class="acts">'+a+'</div>':'')+'</div></article>';
   }).join('');
 }
@@ -1088,10 +1327,10 @@ function submit(){
   ORDERS.push(o);
   sendOrderEmails(o);
   var box=$('#done');
-  var head=no?'已提交给店主':'订单已提交';
-  var emailNote=o.cemail?'确认邮件已发到 '+esc(o.cemail)+'。':'';
-  var txt=no?'<p class="lead" style="margin-inline:auto">店主会看你的参考图并回复能不能做，回复后这里会出现付款信息。'+emailNote+'</p>':(emailNote?'<p class="lead" style="margin-inline:auto">'+emailNote+'</p>':'')+paymentInfoHTML(o)+contactOwnerHTML();
-  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p>'+txt+'<div class="acts"><a class="btn" href="#orders">查订单</a><button type="button" class="btn ghost" id="again">再订一单</button></div>';
+  var head=no?tr('headSentToOwner'):tr('headSubmitted');
+  var emailNote=o.cemail?tr('emailNoteSent',{email:esc(o.cemail)}):'';
+  var txt=no?'<p class="lead" style="margin-inline:auto">'+tr('doneAwaitOwner')+emailNote+'</p>':(emailNote?'<p class="lead" style="margin-inline:auto">'+emailNote+'</p>':'')+paymentInfoHTML(o)+contactOwnerHTML();
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p>'+txt+'<div class="acts"><a class="btn" href="#orders" data-i18n="navOrders">'+tr('navOrders')+'</a><button type="button" class="btn ghost" id="again" data-i18n="btnAgain">'+tr('btnAgain')+'</button></div>';
   form.hidden=true; box.hidden=false;
   renderOwner();renderMine();
   window.scrollTo(0,0);
@@ -1121,10 +1360,10 @@ function submitCartOrder(){
   ORDERS.push(o);
   sendOrderEmails(o);
   var box=$('#cart-done');
-  var head='订单已提交';
-  var emailNote=o.cemail?'确认邮件已发到 '+esc(o.cemail)+'。':'';
+  var head=tr('headSubmitted');
+  var emailNote=o.cemail?tr('emailNoteSent',{email:esc(o.cemail)}):'';
   var txt=(emailNote?'<p class="lead" style="margin-inline:auto">'+emailNote+'</p>':'')+paymentInfoHTML(o)+contactOwnerHTML();
-  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p>'+txt+'<div class="acts"><a class="btn" href="#orders">查订单</a></div>';
+  box.innerHTML='<h2 class="h"><span>'+head+'</span></h2><p class="no">'+o.no+'</p>'+txt+'<div class="acts"><a class="btn" href="#orders" data-i18n="navOrders">'+tr('navOrders')+'</a></div>';
   $('#cart-list').hidden=true;$('#cart-summary').hidden=true;$('#cart-form-wrap').hidden=true;box.hidden=false;
   CART=[];saveCart();updateCartBadge();
   renderOwner();renderMine();
@@ -1383,5 +1622,8 @@ initCarousel('grad-carousel',[
 ],4500);
 
 renderStep1();update();renderGrad();renderGallery();renderSeries();renderGradPicks();renderOwner();renderMine();renderWorksAdmin();renderCart();updateCartBadge();route();
+applyI18n();
+var langBtn=$('#lang-toggle');
+if(langBtn)langBtn.addEventListener('click',function(){setLang(LANG==='en'?'zh':'en')});
 })();
 </script>
