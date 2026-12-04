@@ -588,7 +588,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
     <div><button type="button" class="btn" id="owner-pass-go">进入</button></div>
   </div>
   <div id="owner-content" hidden>
-  <p class="lead">新订单的通知邮件会实时发到 <b>wyf000826@gmail.com</b>。</p>
+  <p class="lead">新订单的通知邮件会实时发到 <b>laroseboutiqueus@gmail.com</b>。</p>
   <div class="subtabs">
     <button type="button" class="chip" data-otab="orders" aria-pressed="true">订单</button>
     <button type="button" class="chip" data-otab="works" aria-pressed="false">作品管理</button>
@@ -950,11 +950,11 @@ function setLang(l){
 }
 
 /* ---------- 邮件通知（EmailJS，纯前端，免后端）----------
-   已经接通 EmailJS：新订单会邮件通知店主（wyf000826@gmail.com），
+   已经接通 EmailJS：新订单会邮件通知店主（laroseboutiqueus@gmail.com），
    顾客填了邮箱的话也会收到一封确认邮件。发件账号是 Gmail（通过 EmailJS 的
    OAuth 连接，没有密码存在这里）。免费版每月 200 封，目前流量够用；
    量大了可以在 emailjs.com 升级套餐。 */
-var OWNER_EMAIL='wyf000826@gmail.com';
+var OWNER_EMAIL='laroseboutiqueus@gmail.com';
 var OWNER_PASSWORD='larose'; /* 纯前端密码，只能挡住随便点进来的人，不是真正的账号系统 */
 var OWNER_UNLOCK_KEY='lr-owner-unlocked';
 function ownerUnlocked(){try{return localStorage.getItem(OWNER_UNLOCK_KEY)==='1'}catch(e){return false}}
