@@ -319,7 +319,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
             <div class="upload">
               <input type="file" id="f-ref" accept="image/*">
               <label for="f-ref" class="btn ghost" data-i18n="s1RefChoose">选一张图片</label>
-              <div id="ref-preview" hidden><img class="thumb" id="ref-img" alt="你上传的参考图"><button type="button" class="link" id="ref-clear" data-i18n="s1RefClear">移除</button></div>
+              <div id="ref-preview" hidden><img class="thumb" id="ref-img" alt="你上传的参考图" data-i18n-alt="refPreviewAlt"><button type="button" class="link" id="ref-clear" data-i18n="s1RefClear">移除</button></div>
             </div>
             <div class="opts c2" id="ref-mode" hidden>
               <label class="opt"><input type="radio" name="refMode" id="f-ref-swap" value="swap" checked><b data-i18n="s1RefSwap">花材可以用相近的替换</b><small data-i18n="s1RefSwapHint">按图里的感觉做，现在就能付款。</small></label>
@@ -364,10 +364,10 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
           <div class="block" id="std-size">
             <h3 data-i18n="s2SizeTitle">尺寸</h3>
             <div class="opts c5" id="size-opts">
-              <label class="opt size" id="size-opt-0"><input type="radio" name="size" id="f-size-0" value="0"><span class="fig"><img src="img/s1.jpg" alt="小花束抱在手里的大小示意"></span><b>小</b><small>直径 20–30cm</small><span class="price" data-size-price="0"></span></label>
-              <label class="opt size" id="size-opt-1"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意"></span><b>中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
-              <label class="opt size" id="size-opt-2"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意"></span><b>大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
-              <label class="opt size" id="size-opt-3"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意"></span><b data-i18n="sizeXL">巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
+              <label class="opt size" id="size-opt-0"><input type="radio" name="size" id="f-size-0" value="0"><span class="fig"><img src="img/s1.jpg" alt="小花束抱在手里的大小示意" data-i18n-alt="sizeFigSmall"></span><b>小</b><small>直径 20–30cm</small><span class="price" data-size-price="0"></span></label>
+              <label class="opt size" id="size-opt-1"><input type="radio" name="size" id="f-size-1" value="1"><span class="fig"><img src="img/s2.jpg" alt="中花束抱在手里的大小示意" data-i18n-alt="sizeFigMedium"></span><b>中</b><small>直径 30–40cm</small><span class="price" data-size-price="1"></span></label>
+              <label class="opt size" id="size-opt-2"><input type="radio" name="size" id="f-size-2" value="2"><span class="fig"><img src="img/s3.jpg" alt="大花束抱在手里的大小示意" data-i18n-alt="sizeFigLarge"></span><b>大</b><small>直径 40–50cm</small><span class="price" data-size-price="2"></span></label>
+              <label class="opt size" id="size-opt-3"><input type="radio" name="size" id="f-size-3" value="3"><span class="fig"><img src="img/s4.jpg" alt="巨型花束抱在手里的大小示意" data-i18n-alt="sizeFigXL"></span><b data-i18n="sizeXL">巨型</b><small>直径 50–60cm</small><span class="price" data-size-price="3"></span></label>
               <label class="opt size" id="size-opt-4" hidden><input type="radio" name="size" id="f-size-4" value="4"><b>99朵</b><small></small><span class="price" data-size-price="4"></span></label>
               <label class="opt size"><input type="radio" name="size" id="f-size-c" value="c"><b data-i18n="sizeBudget">更高预算</b><small data-i18n="sizeBudgetHint">告诉我们金额，花艺师按这个预算做</small><span class="price" data-i18n="budgetFromPrice">$230 起</span></label>
             </div>
@@ -514,7 +514,7 @@ footer{color:var(--muted);font-size:13px;padding-block:0 32px}
   </div>
 
   <div class="about-us" style="margin-top:28px">
-    <img src="img/about_services.jpg" alt="关于 La Rose Boutique：礼卡定制、艺术包装、专人配送、售后保障" style="width:100%;border-radius:14px;display:block">
+    <img src="img/about_services.jpg" alt="关于 La Rose Boutique：礼卡定制、艺术包装、专人配送、售后保障" data-i18n-alt="aboutImgAlt" style="width:100%;border-radius:14px;display:block">
   </div>
 </section>
 
@@ -677,6 +677,19 @@ var I18N={
   collCnPink:{zh:'女士系列 · 粉',en:'Ladies Series · Pink'},
   styleBox:{zh:'花盒',en:'Flower Box'},
   footerNote:{zh:'照片来自店里的作品。价格依据《订花指南》：纯玫瑰 $98 / 128 / 158 / 188，多花材 $128 / 168 / 198 / 228；满 $168、店铺 15 分钟车程内免费配送。鲜花制作完成后不支持退换，质量问题请收到后立即联系店主。',en:'Photos are of real work from the shop. Pricing follows our order guide: pure rose $98 / 128 / 158 / 188, mixed flowers $128 / 168 / 198 / 228; free delivery within 15 minutes of the shop on orders of $168+. Flowers cannot be returned or exchanged once made — please contact the owner right away if there is a quality issue.'},
+  refPreviewAlt:{zh:'你上传的参考图',en:'Your uploaded reference photo'},
+  sizeFigSmall:{zh:'小花束抱在手里的大小示意',en:'Size reference: small bouquet held in arms'},
+  sizeFigMedium:{zh:'中花束抱在手里的大小示意',en:'Size reference: medium bouquet held in arms'},
+  sizeFigLarge:{zh:'大花束抱在手里的大小示意',en:'Size reference: large bouquet held in arms'},
+  sizeFigXL:{zh:'巨型花束抱在手里的大小示意',en:'Size reference: XL bouquet held in arms'},
+  aboutImgAlt:{zh:'关于 La Rose Boutique：礼卡定制、艺术包装、专人配送、售后保障',en:'About La Rose Boutique: custom gift cards, artful wrapping, personal delivery, after-sale support'},
+  refImgAltRef:{zh:'顾客的参考图',en:"Customer's reference photo"},
+  refImgAltOrder:{zh:'订单图片',en:'Order photo'},
+  payZelleAlt:{zh:'Zelle 收款码',en:'Zelle payment QR code'},
+  payWechatAlt:{zh:'微信收款码',en:'WeChat payment QR code'},
+  payAlipayAlt:{zh:'支付宝收款码',en:'Alipay payment QR code'},
+  ownerWechatAlt:{zh:'店主微信',en:"Owner's WeChat"},
+  ownerIgAlt:{zh:'店主 Instagram',en:"Owner's Instagram"},
   navOrders:{zh:'查订单',en:'My Orders'},
   navCart:{zh:'购物车',en:'Cart'},
   stepLbl1:{zh:'想要什么样的',en:'What you want'},
@@ -916,6 +929,7 @@ function applyI18n(){
     else el.innerHTML=tr(key);
   });
   $$('[data-i18n-ph]').forEach(function(el){el.setAttribute('placeholder',tr(el.getAttribute('data-i18n-ph')))});
+  $$('[data-i18n-alt]').forEach(function(el){el.setAttribute('alt',tr(el.getAttribute('data-i18n-alt')))});
   $$('#f-slot option:not([data-i18n]), #cc-slot option:not([data-i18n])').forEach(function(el){el.textContent=trSlot(el.textContent)});
   $$('#f-zodiac option:not([data-i18n])').forEach(function(el){el.textContent=trZodiac(el.textContent)});
   var lb=$('#lang-toggle'); if(lb)lb.textContent=LANG==='en'?'中':'EN';
@@ -931,6 +945,7 @@ function setLang(l){
   if(typeof renderOwner==='function')renderOwner();
   if(typeof renderSeries==='function')renderSeries();
   if(typeof renderGradPicks==='function')renderGradPicks();
+  if(typeof renderStep1==='function')renderStep1();
   if(typeof CAROUSEL_REFRESH!=='undefined')CAROUSEL_REFRESH.forEach(function(fn){fn()});
 }
 
@@ -1364,7 +1379,7 @@ function orderBody(o){
   if(o.card)h+='<div class="hint">'+tr('orderCardLabel',{text:esc(o.card)})+'</div>';
   return h;
 }
-function img(o){var src=o.refImg||(o.cartItems&&o.cartItems[0]&&o.cartItems[0].img);return src?'<img class="thumb" src="'+src+'" alt="'+(o.refImg?'顾客的参考图':'订单图片')+'">':''}
+function img(o){var src=o.refImg||(o.cartItems&&o.cartItems[0]&&o.cartItems[0].img);return src?'<img class="thumb" src="'+src+'" alt="'+(o.refImg?tr('refImgAltRef'):tr('refImgAltOrder'))+'">':''}
 
 /* ---------- 付款信息（RMB 微信/支付宝、Zelle 都是手动转账，店主确认收款后订单才成立） ---------- */
 var PAY_CONTACT_PHONE='816-517-7319';
@@ -1375,10 +1390,10 @@ function payNoteHTML(o){
 function paymentInfoHTML(o){
   var h=payNoteHTML(o);
   if(o.pay==='zelle'){
-    h+='<div class="pay-qr"><img src="img/pay_zelle.jpg" alt="Zelle 收款码"><div class="hint">Yifan Wang · '+PAY_CONTACT_PHONE+'</div></div>';
+    h+='<div class="pay-qr"><img src="img/pay_zelle.jpg" alt="'+tr('payZelleAlt')+'"><div class="hint">Yifan Wang · '+PAY_CONTACT_PHONE+'</div></div>';
   }else{
-    h+='<div class="pay-qr two"><div><img src="img/pay_wechat.jpg" alt="微信收款码"><div class="hint">'+tr('payWechat')+'</div></div>'+
-       '<div><img src="img/pay_alipay.jpg" alt="支付宝收款码"><div class="hint">'+tr('payAlipay')+'</div></div></div>'+
+    h+='<div class="pay-qr two"><div><img src="img/pay_wechat.jpg" alt="'+tr('payWechatAlt')+'"><div class="hint">'+tr('payWechat')+'</div></div>'+
+       '<div><img src="img/pay_alipay.jpg" alt="'+tr('payAlipayAlt')+'"><div class="hint">'+tr('payAlipay')+'</div></div></div>'+
        '<p class="hint">'+tr('payEitherNote')+'</p>';
   }
   h+='<p class="hint">'+tr('payConfirmNote')+'</p>';
@@ -1387,10 +1402,10 @@ function paymentInfoHTML(o){
 function contactOwnerHTML(){
   return '<div class="owner-contact"><b>'+tr('contactTitle')+'</b>'+
     '<div class="hint">'+tr('contactWechatHint')+'</div>'+
-    '<img class="pay-qr-single" src="img/pay_wechat.jpg" alt="店主微信">'+
+    '<img class="pay-qr-single" src="img/pay_wechat.jpg" alt="'+tr('ownerWechatAlt')+'">'+
     '<div class="hint">'+tr('contactTextHint',{phone:PAY_CONTACT_PHONE})+'</div>'+
     '<div class="hint">Instagram: <a href="https://instagram.com/larose_826" target="_blank" rel="noopener">@larose_826</a></div>'+
-    '<img class="pay-qr-single" src="img/instagram.jpg" alt="店主 Instagram"></div>';
+    '<img class="pay-qr-single" src="img/instagram.jpg" alt="'+tr('ownerIgAlt')+'"></div>';
 }
 
 function renderOwner(){
